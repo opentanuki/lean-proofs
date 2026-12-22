@@ -10,19 +10,31 @@ import OpenTanuki.Tensor.Substitution
 import OpenTanuki.Border.Basic
 import OpenTanuki.Border.Transform
 import OpenTanuki.Border.Degeneration
+import OpenTanuki.Border.Approximation
 import OpenTanuki.Border.Specialization
 import OpenTanuki.Border.Flattening
 import OpenTanuki.Bilinear
 import OpenTanuki.Algebra.Structure
+import OpenTanuki.Algebra.Product
+import OpenTanuki.Algebra.Division
+import OpenTanuki.Algebra.Wedderburn
 import OpenTanuki.Polynomial.Waring
 import OpenTanuki.Standard.MatrixMultiplication
 import OpenTanuki.Standard.Exponent
+import OpenTanuki.Standard.Strassen
 import OpenTanuki.Standard.Convolution
 import OpenTanuki.Standard.CayleyDickson
 import OpenTanuki.Standard.Quotient
+import OpenTanuki.Standard.GroupAlgebra
 import OpenTanuki.Complexity.Pareto
 import OpenTanuki.Complexity.Dyadic
 import OpenTanuki.Complexity.StraightLine
+import OpenTanuki.Complexity.Construction
+import OpenTanuki.Complexity.TruncatedSeries
+import OpenTanuki.Complexity.Taylor
+import OpenTanuki.Complexity.BilinearRank
 import OpenTanuki.Complexity.Division
+import OpenTanuki.Complexity.RationalTaylor
+import OpenTanuki.Complexity.DivisionElimination
 
 /-! The shared framework for proofs of catalogue results. -/
