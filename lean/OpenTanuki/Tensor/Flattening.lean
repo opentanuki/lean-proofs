@@ -18,6 +18,13 @@ section MatrixRank
 
 variable {ι κ : Type*} [Fintype ι] [Fintype κ]
 
+/-- A scaled right inverse gives an inverse after mapping into any field where the scale is nonzero. -/
+theorem map_mul_inv_smul_eq_one {R : Type*} [CommSemiring R] (f : R →+* F)
+    (A B : Matrix (Fin q) (Fin q) R) {d : R} (h : A * B = d • 1) (hd : f d ≠ 0) :
+    A.map f * ((f d)⁻¹ • B.map f) = 1 := by
+  rw [Matrix.mul_smul, ← Matrix.map_mul, h, Matrix.map_smul' f d 1 (map_mul f),
+    Matrix.map_one f (map_zero f) (map_one f), smul_smul, inv_mul_cancel₀ hd, one_smul]
+
 omit [Fintype ι] in
 /-- The rank of a sum of matrices is at most the sum of the ranks. -/
 theorem matrix_rank_add_le (A B : Matrix ι κ F) : (A + B).rank ≤ A.rank + B.rank := by

@@ -8,7 +8,8 @@ constant `s` over every field. Its `q × q` minors are then polynomial equations
 secant variety whenever `s * r < q`. So a nonzero `q × q` minor of the flattening of `T`
 gives `q ≤ s * borderRank T`. The three ordinary flattenings and the Koszul flattenings of
 each mode are natural. An integer minor gives the same bound over fields where its value is
-nonzero, and a right inverse of a square submatrix certifies that its determinant is nonzero. -/
+nonzero. A scaled integer right inverse gives the bound over all fields where the scale is
+nonzero using a single matrix multiplication identity. -/
 
 universe u
 
@@ -95,6 +96,41 @@ theorem le_borderRank_of_mul_eq_one (Φ : NaturalFlattening.{u} m n k ι κ s) {
     (B : Matrix (Fin q) (Fin q) F) (h : (Φ.toFun T).submatrix rows cols * B = 1) :
     q ≤ s * borderRank T :=
   Φ.le_borderRank_of_det_ne_zero T rows cols (Matrix.det_ne_zero_of_right_inverse h)
+
+/-- The matrix of a natural flattening over the integers. -/
+def intMatrix (Φ : NaturalFlattening.{u} m n k ι κ s) (T : Tensor m n k ℤ) : Matrix ι κ ℤ :=
+  (Φ.toFun (fun i j o => ULift.up (T i j o) : Tensor m n k (ULift.{u} ℤ))).map ULift.down
+
+/-- Casting the integer matrix gives the flattening of the tensor with cast coefficients. -/
+theorem cast_intMatrix (Φ : NaturalFlattening.{u} m n k ι κ s) (T : Tensor m n k ℤ)
+    {R : Type u} [CommRing R] : (Φ.intMatrix T).map (Int.castRingHom R) =
+      Φ.toFun (fun i j o => (T i j o : R)) := by
+  let f : ULift.{u} ℤ →+* R := (Int.castRingHom R).comp ULift.ringEquiv.toRingHom
+  exact (Φ.map_ringHom f (fun i j o => ULift.up (T i j o))).symm
+
+/-- In `Type`, the integer matrix agrees with the flattening applied directly over `ℤ`. -/
+theorem intMatrix_eq (Φ : NaturalFlattening.{0} m n k ι κ s) (T : Tensor m n k ℤ) :
+    Φ.intMatrix T = Φ.toFun T :=
+  Φ.cast_intMatrix (R := ℤ) T
+
+/-- A scaled integer right inverse bounds border rank over every field where the scale is nonzero. -/
+theorem le_borderRank_of_int_mul_eq_smul_one (Φ : NaturalFlattening.{u} m n k ι κ s)
+    {F : Type u} [Field F] (T : Tensor m n k ℤ) (rows : Fin q → ι) (cols : Fin q → κ)
+    (B : Matrix (Fin q) (Fin q) ℤ) {d : ℤ}
+    (h : (Φ.intMatrix T).submatrix rows cols * B = d • 1) (hd : (d : F) ≠ 0) :
+    q ≤ s * borderRank (fun i j o => (T i j o : F)) := by
+  apply Φ.le_borderRank_of_mul_eq_one _ rows cols ((d : F)⁻¹ • B.map (Int.castRingHom F))
+  rw [← Φ.cast_intMatrix, Matrix.submatrix_map]
+  exact map_mul_inv_smul_eq_one (Int.castRingHom F) _ B h hd
+
+/-- A scaled integer right inverse also bounds tensor rank in those fields. -/
+theorem le_tensorRank_of_int_mul_eq_smul_one (Φ : NaturalFlattening.{u} m n k ι κ s)
+    {F : Type u} [Field F] (T : Tensor m n k ℤ) (rows : Fin q → ι) (cols : Fin q → κ)
+    (B : Matrix (Fin q) (Fin q) ℤ) {d : ℤ}
+    (h : (Φ.intMatrix T).submatrix rows cols * B = d • 1) (hd : (d : F) ≠ 0) :
+    q ≤ s * tensorRank (fun i j o => (T i j o : F)) :=
+  (Φ.le_borderRank_of_int_mul_eq_smul_one T rows cols B h hd).trans
+    (Nat.mul_le_mul_left s (borderRank_le_tensorRank _))
 
 /-- The selected minor of the flattening of an integer tensor, computed over the integers. -/
 noncomputable def intMinor (Φ : NaturalFlattening.{u} m n k ι κ s) (T : Tensor m n k ℤ)
