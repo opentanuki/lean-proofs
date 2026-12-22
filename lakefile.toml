@@ -1,0 +1,22 @@
+name = "machine-proofs"
+version = "0.1.0"
+defaultTargets = ["OpenTanuki", "Results"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "v4.35.0"
+
+# The shared framework: tensors, ranks, border ranks, lower-bound methods,
+# standard tensors and algebras, and models of arithmetic complexity.
+[[lean_lib]]
+name = "OpenTanuki"
+srcDir = "lean"
+moreLeanArgs = ["-DwarningAsError=true", "-DElab.async=false", "-s", "65536"]
+
+# One directory per object and one subdirectory per result, all imported by
+# results/Results.lean.
+[[lean_lib]]
+name = "Results"
+srcDir = "results"
+moreLeanArgs = ["-DwarningAsError=true", "-DElab.async=false", "-s", "65536"]
