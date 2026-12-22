@@ -22,5 +22,6 @@ import OpenTanuki.Standard.Quotient
 import OpenTanuki.Complexity.Pareto
 import OpenTanuki.Complexity.Dyadic
 import OpenTanuki.Complexity.StraightLine
+import OpenTanuki.Complexity.Division
 
 /-! The shared framework for proofs of catalogue results. -/
