@@ -1,12 +1,14 @@
 import OpenTanuki.Border.Basic
 import OpenTanuki.Tensor.Koszul
+import Mathlib.Algebra.Ring.ULift
 
 /-! Flattening lower bounds for border rank. A natural flattening is defined over every
 commutative ring, commutes with ring homomorphisms, and is a flattening method with
 constant `s` over every field. Its `q × q` minors are then polynomial equations of the
 secant variety whenever `s * r < q`. So a nonzero `q × q` minor of the flattening of `T`
 gives `q ≤ s * borderRank T`. The three ordinary flattenings and the Koszul flattenings of
-each mode are natural. -/
+each mode are natural. An integer minor gives the same bound over fields where its value is
+nonzero, and a right inverse of a square submatrix certifies that its determinant is nonzero. -/
 
 universe u
 
@@ -44,6 +46,15 @@ namespace NaturalFlattening
 
 variable {ι κ : Type} [Fintype ι] [Fintype κ] {s q : ℕ}
 
+/-- Taking a minor of a natural flattening commutes with a change of coefficient ring. -/
+theorem det_submatrix_map (Φ : NaturalFlattening.{u} m n k ι κ s)
+    {R S : Type u} [CommRing R] [CommRing S] (f : R →+* S) (T : Tensor m n k R)
+    (rows : Fin q → ι) (cols : Fin q → κ) :
+    ((Φ.toFun (fun i j o => f (T i j o))).submatrix rows cols).det =
+      f ((Φ.toFun T).submatrix rows cols).det := by
+  rw [Φ.map_ringHom, Matrix.submatrix_map]
+  exact (f.map_det _).symm
+
 /-- A nonzero `q × q` minor of a natural flattening of `T` gives `q ≤ s * borderRank T`. -/
 theorem le_borderRank_of_det_ne_zero (Φ : NaturalFlattening.{u} m n k ι κ s) {F : Type u}
     [Field F] (T : Tensor m n k F) (rows : Fin q → ι) (cols : Fin q → κ)
@@ -77,6 +88,48 @@ theorem le_borderRank_of_det_ne_zero (Φ : NaturalFlattening.{u} m n k ι κ s) 
     have h₂ := (Φ.method L).rank_le_of_decomposition (genericDecompositionOverFractions F m n k r)
     exact absurd (h₁.trans h₂) (not_le.mpr hlt)
   exact hdet (hval ▸ borderRankLE_borderRank T f hzero)
+
+/-- A right inverse of a `q × q` submatrix of a natural flattening gives `q ≤ s * borderRank T`. -/
+theorem le_borderRank_of_mul_eq_one (Φ : NaturalFlattening.{u} m n k ι κ s) {F : Type u}
+    [Field F] (T : Tensor m n k F) (rows : Fin q → ι) (cols : Fin q → κ)
+    (B : Matrix (Fin q) (Fin q) F) (h : (Φ.toFun T).submatrix rows cols * B = 1) :
+    q ≤ s * borderRank T :=
+  Φ.le_borderRank_of_det_ne_zero T rows cols (Matrix.det_ne_zero_of_right_inverse h)
+
+/-- The selected minor of the flattening of an integer tensor, computed over the integers. -/
+noncomputable def intMinor (Φ : NaturalFlattening.{u} m n k ι κ s) (T : Tensor m n k ℤ)
+    (rows : Fin q → ι) (cols : Fin q → κ) : ℤ :=
+  let lifted : Tensor m n k (ULift.{u} ℤ) := fun i j o => ULift.up (T i j o)
+  ((Φ.toFun lifted).submatrix rows cols).det.down
+
+/-- Casting the integer minor gives the same minor of the tensor with cast coefficients. -/
+theorem cast_intMinor (Φ : NaturalFlattening.{u} m n k ι κ s) (T : Tensor m n k ℤ)
+    (rows : Fin q → ι) (cols : Fin q → κ) {R : Type u} [CommRing R] :
+    (Φ.intMinor T rows cols : R) = ((Φ.toFun (fun i j o => (T i j o : R))).submatrix rows cols).det := by
+  let f : ULift.{u} ℤ →+* R := (Int.castRingHom R).comp ULift.ringEquiv.toRingHom
+  exact (Φ.det_submatrix_map f (fun i j o => ULift.up (T i j o)) rows cols).symm
+
+/-- The integer minor of a natural flattening in `Type` is its determinant over `ℤ`. -/
+theorem intMinor_eq_det (Φ : NaturalFlattening.{0} m n k ι κ s) (T : Tensor m n k ℤ)
+    (rows : Fin q → ι) (cols : Fin q → κ) :
+    Φ.intMinor T rows cols = ((Φ.toFun T).submatrix rows cols).det :=
+  Φ.cast_intMinor (R := ℤ) T rows cols
+
+/-- A single integer minor bounds border rank over every field in which its value is nonzero. -/
+theorem le_borderRank_of_int_minor (Φ : NaturalFlattening.{u} m n k ι κ s) {F : Type u} [Field F]
+    (T : Tensor m n k ℤ) (rows : Fin q → ι) (cols : Fin q → κ) {d : ℤ}
+    (hdet : Φ.intMinor T rows cols = d) (hd : (d : F) ≠ 0) :
+    q ≤ s * borderRank (fun i j o => (T i j o : F)) := by
+  apply Φ.le_borderRank_of_det_ne_zero _ rows cols
+  rwa [← Φ.cast_intMinor, hdet]
+
+/-- A single integer minor bounds tensor rank over every field in which its value is nonzero. -/
+theorem le_tensorRank_of_int_minor (Φ : NaturalFlattening.{u} m n k ι κ s) {F : Type u} [Field F]
+    (T : Tensor m n k ℤ) (rows : Fin q → ι) (cols : Fin q → κ) {d : ℤ}
+    (hdet : Φ.intMinor T rows cols = d) (hd : (d : F) ≠ 0) :
+    q ≤ s * tensorRank (fun i j o => (T i j o : F)) :=
+  (Φ.le_borderRank_of_int_minor T rows cols hdet hd).trans
+    (Nat.mul_le_mul_left s (borderRank_le_tensorRank _))
 
 /-- Compose a natural flattening with the cyclic permutation of the modes. -/
 def compCycle (Φ : NaturalFlattening.{u} n k m ι κ s) : NaturalFlattening.{u} m n k ι κ s where

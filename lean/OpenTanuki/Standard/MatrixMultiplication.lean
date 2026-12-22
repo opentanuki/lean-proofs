@@ -1,10 +1,12 @@
 import OpenTanuki.Tensor.Basic
+import OpenTanuki.Tensor.SparseDecomposition
 import Mathlib.Data.Matrix.Mul
 import Mathlib.Logic.Equiv.Fin.Basic
 
 /-! The matrix multiplication tensor `⟨m, n, p⟩`. A matrix is flattened row by row through
 `finProdFinEquiv`. The tensor has coefficient one at `((a, b), (b, c), (a, c))` and zero
-elsewhere, and its bilinear map is the product of an `m × n` and an `n × p` matrix. -/
+elsewhere, and its bilinear map is the product of an `m × n` and an `n × p` matrix.
+Its sparse slices list those coefficients for use with the decomposition checker. -/
 
 namespace OpenTanuki
 
@@ -28,6 +30,27 @@ def matMul (m n p : ℕ) : Tensor (m * n) (n * p) (m * p) R := fun x y z =>
     (matMul m n p : Tensor _ _ _ R) (finProdFinEquiv (a, b)) (finProdFinEquiv (b', c))
       (finProdFinEquiv (a', c')) = if a = a' ∧ b = b' ∧ c = c' then 1 else 0 := by
   simp [matMul]
+
+/-- The entries of each first-mode slice of the matrix multiplication tensor. -/
+def matMulSparse (m n p : ℕ) (x : Fin (m * n)) : SparseDecomposition.Slice (n * p) (m * p) R :=
+  let ab := finProdFinEquiv.symm x
+  (List.finRange p).map fun c => ((finProdFinEquiv (ab.2, c), finProdFinEquiv (ab.1, c)), 1)
+
+/-- The sparse slices give the matrix multiplication tensor. -/
+theorem toTensor_matMulSparse (m n p : ℕ) :
+    SparseDecomposition.toTensor (matMulSparse (R := R) m n p) = matMul m n p := by
+  funext x y z
+  obtain ⟨⟨a, b⟩, rfl⟩ := finProdFinEquiv.surjective x
+  obtain ⟨⟨b', c⟩, rfl⟩ := finProdFinEquiv.surjective y
+  obtain ⟨⟨a', c'⟩, rfl⟩ := finProdFinEquiv.surjective z
+  simp only [SparseDecomposition.toTensor, SparseDecomposition.coefficient, matMulSparse,
+    Equiv.symm_apply_apply, List.finRange, List.map_ofFn, List.sum_ofFn, Function.comp_apply,
+    matMul_apply, Prod.mk.injEq, Equiv.apply_eq_iff_eq]
+  rw [Finset.sum_eq_single c]
+  · simp [and_left_comm, and_comm]
+  · intro c'' _ hc
+    simp [hc]
+  · simp
 
 private theorem sum_fin_mul {k l : ℕ} (g : Fin (k * l) → R) :
     ∑ i, g i = ∑ a, ∑ b, g (finProdFinEquiv (a, b)) := by

@@ -5,8 +5,8 @@ import Mathlib.LinearAlgebra.Matrix.Rank
 tensors to matrices that is additive and sends every pure tensor to a matrix of
 rank at most `s`. It bounds the rank of `T` below by the rank of its matrix divided
 by `s`. The three ordinary flattenings have `s = 1`. Koszul flattenings, in
-`OpenTanuki.Tensor.Koszul`, are further instances. A nonzero minor of the matrix is a
-certificate for its rank, which Lean can check by computation. -/
+`OpenTanuki.Tensor.Koszul`, are further instances. A nonzero minor or a right inverse
+of a square submatrix certifies a lower bound on the rank of the matrix. -/
 
 namespace OpenTanuki
 
@@ -45,6 +45,15 @@ theorem le_rank_of_det_submatrix_ne_zero (A : Matrix ι κ F) (rows : Fin q → 
   have e := Matrix.rank_of_det_ne_zero h
   simp only [Fintype.card_fin] at e
   exact e ▸ Matrix.rank_submatrix_le A rows cols
+
+omit [Fintype ι] in
+/-- A right inverse of a square submatrix certifies the rank of the original matrix. -/
+theorem le_rank_of_mul_submatrix_eq_one {R : Type*} [CommSemiring R] [StrongRankCondition R]
+    (A : Matrix ι κ R) (rows : Fin q → ι) (cols : Fin q → κ) (B : Matrix (Fin q) (Fin q) R)
+    (h : A.submatrix rows cols * B = 1) : q ≤ A.rank := by
+  calc q = (A.submatrix rows cols * B).rank := by rw [h, Matrix.rank_one, Fintype.card_fin]
+    _ ≤ (A.submatrix rows cols).rank := Matrix.rank_mul_le_left _ _
+    _ ≤ A.rank := Matrix.rank_submatrix_le A rows cols
 
 end MatrixRank
 
@@ -100,6 +109,12 @@ theorem rank_le (h : FlatteningMethod Φ s) (T : Tensor m n k F) : (Φ T).rank �
 theorem le_of_det_ne_zero (h : FlatteningMethod Φ s) (T : Tensor m n k F) (rows : Fin q → ι)
     (cols : Fin q → κ) (hdet : ((Φ T).submatrix rows cols).det ≠ 0) : q ≤ s * tensorRank T :=
   (le_rank_of_det_submatrix_ne_zero _ rows cols hdet).trans (h.rank_le T)
+
+/-- A right inverse of a `q × q` submatrix of the flattening gives `q ≤ s * tensorRank T`. -/
+theorem le_of_mul_eq_one (h : FlatteningMethod Φ s) (T : Tensor m n k F) (rows : Fin q → ι)
+    (cols : Fin q → κ) (B : Matrix (Fin q) (Fin q) F) (hB : (Φ T).submatrix rows cols * B = 1) :
+    q ≤ s * tensorRank T :=
+  (le_rank_of_mul_submatrix_eq_one _ rows cols B hB).trans (h.rank_le T)
 
 /-- A flattening method for tensors with the modes cycled gives one for the original tensors. -/
 theorem comp_cycle {Φ : Tensor n k m F → Matrix ι κ F} (h : FlatteningMethod Φ s) :

@@ -1,5 +1,6 @@
 import OpenTanuki.Tensor.Basic
 import OpenTanuki.Tensor.Rank
+import OpenTanuki.Tensor.SparseDecomposition
 import OpenTanuki.Tensor.Transform
 import OpenTanuki.Tensor.Sum
 import OpenTanuki.Tensor.Kronecker
