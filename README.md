@@ -12,9 +12,10 @@ method.
 
 Each result has its own directory `results/<Object>/<Result>/`. It holds the Lean files of the
 proof and a `result.yml` that names the catalogue result and the theorems that state it. The
-library `Results` imports every result through `results/Results.lean`. The script
-`code/check_lean.py` builds both libraries and checks that every declaration depends only on the
-standard axioms. With `--replay` it also replays the proofs in Lean's kernel checker. The proofs
+library `Results` imports every result through `results/Results.lean`, and the library `Tests`
+applies the framework's certificates to concrete tensors through `tests/Tests.lean`. The script
+`code/check_lean.py` builds the three libraries and checks that every declaration depends only on
+the standard axioms. With `--replay` it also replays the proofs in Lean's kernel checker. The proofs
 use Lean 4.35.0 and Mathlib v4.35.0.
 
 ## Results

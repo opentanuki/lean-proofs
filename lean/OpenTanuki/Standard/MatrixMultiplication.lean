@@ -1,5 +1,6 @@
 import OpenTanuki.Tensor.Basic
 import OpenTanuki.Tensor.SparseDecomposition
+import OpenTanuki.Tensor.Transform
 import Mathlib.Data.Matrix.Mul
 import Mathlib.Logic.Equiv.Fin.Basic
 
@@ -55,6 +56,17 @@ theorem toTensor_matMulSparse (m n p : ℕ) :
 private theorem sum_fin_mul {k l : ℕ} (g : Fin (k * l) → R) :
     ∑ i, g i = ∑ a, ∑ b, g (finProdFinEquiv (a, b)) := by
   rw [← finProdFinEquiv.sum_comp, Fintype.sum_prod_type]
+
+/-- A first-mode slice of the restricted multiplication tensor acts by the selected matrix
+on each column. -/
+theorem matMul_mapFirst_apply {d : ℕ} (M : Matrix (Fin d) (Fin (m * n)) R)
+    (i : Fin d) (a : Fin m) (b : Fin n) (c c' : Fin p) :
+    ((matMul m n p).mapFirst M) i (finProdFinEquiv (b, c)) (finProdFinEquiv (a, c')) =
+      if c = c' then M i (finProdFinEquiv (a, b)) else 0 := by
+  rw [Tensor.mapFirst, sum_fin_mul]
+  by_cases hc : c = c'
+  · simp [hc, ite_and, mul_ite]
+  · simp [hc]
 
 /-- The bilinear map of `⟨m, n, p⟩` is matrix multiplication. -/
 theorem eval_matMul (A : Matrix (Fin m) (Fin n) R) (B : Matrix (Fin n) (Fin p) R) :

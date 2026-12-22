@@ -116,7 +116,9 @@ the library already covers well, with their local sources.
   argument order, and the use of `variable` blocks with `omit … in` where a section variable is
   unused.
 - No `sorry`, `admit`, `native_decide`, `axiom`, or `set_option` that weakens checking. Large finite
-  computations use `decide` or verified checkers.
+  computations use `decide` or verified checkers. Resource limits such as `maxHeartbeats` and
+  `maxRecDepth` may be raised to finite values where a proof needs it, scoped with `in` to the one
+  declaration that needs them; they are never set to `0`.
 - Warnings are errors (`-DwarningAsError=true` in `lakefile.toml`), including unused `simp` arguments
   and unused section variables, so prefer `simp only [...]` with exactly the lemmas used.
 - Statements are not weakened to make a proof go through. When a statement cannot be proved, the
@@ -127,8 +129,10 @@ the library already covers well, with their local sources.
 - The server's out-of-memory killer does not work. Run at most one Lean process per agent, and always
   cap it: `LEAN_NUM_THREADS=1 prlimit --as=14000000000 -- lake build <Module>` for a module, or
   `.lake/check.sh <file>` to elaborate one file whose imports are built.
-- `python3 code/check_lean.py --jobs 1 --memory 14` builds both libraries and audits the axioms of
-  every declaration and of every theorem named in a `result.yml`. `--replay` adds a kernel replay.
+- `python3 code/check_lean.py --jobs 1 --memory 14` builds the three libraries, `OpenTanuki`,
+  `Results`, and `Tests`, and audits the axioms of every declaration and of every theorem named in a
+  `result.yml`. `--replay` adds a kernel replay. A test that applies a certificate of the framework to
+  a concrete tensor goes in `tests/Tests/` and is imported from `tests/Tests.lean`.
 - Agents working in parallel use separate copies of the repository so that their Lake builds do not
   collide, and their work is merged back afterwards. A copy can reuse the compiled library by copying
   `.lake/build`.

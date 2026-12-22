@@ -1,14 +1,15 @@
 #!/usr/bin/env python3
-"""Build the framework and the results with Lake, audit their axioms, and optionally replay them.
+"""Build the framework, the results, and the tests with Lake, audit their axioms, and optionally replay them.
 
-The framework is the library OpenTanuki in lean/, and the results are the library Results in
-results/. Each result lives in results/<Object>/<Result>/ with a result.yml that names the
-catalogue result and the theorems that state it. This script requires that the two root modules
-import every module and that every result directory has a valid result.yml. It then builds both
+The framework is the library OpenTanuki in lean/, the results are the library Results in results/,
+and the tests, which apply the framework's certificates to concrete tensors, are the library Tests
+in tests/. Each result lives in results/<Object>/<Result>/ with a result.yml that names the
+catalogue result and the theorems that state it. This script requires that the three root modules
+import every module and that every result directory has a valid result.yml. It then builds the
 libraries and writes an audit to .lake/audit/Audit.lean. The audit checks the axioms of every
 declaration in every module and prints a report for each theorem named in a result.yml, and every
 report must list only propext, Classical.choice, and Quot.sound. With --replay the script also
-runs Lean's leanchecker on both libraries, starting from an empty environment.
+runs Lean's leanchecker on every library, starting from an empty environment.
 
     python3 code/check_lean.py --jobs 1 --memory 14
     python3 code/check_lean.py --jobs 1 --memory 14 --replay
@@ -23,7 +24,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-LIBRARIES = {"OpenTanuki": ROOT / "lean", "Results": ROOT / "results"}
+LIBRARIES = {"OpenTanuki": ROOT / "lean", "Results": ROOT / "results", "Tests": ROOT / "tests"}
 STANDARD = {"propext", "Classical.choice", "Quot.sound"}
 RESULT_ID = re.compile(r"^result:\s*(R\d{6})\s*$", re.M)
 OBJECT_ID = re.compile(r"^object:\s*(O\d{6})\s*$", re.M)
@@ -78,8 +79,8 @@ def result_theorems():
 def audit_source(modules, theorems):
     listed = ", ".join("`" + m for m in sorted(modules))
     reports = "\n".join(f"#print axioms {name}" for name in theorems)
-    return f"""import OpenTanuki
-import Results
+    imports = "\n".join(f"import {name}" for name in LIBRARIES)
+    return f"""{imports}
 import Lean.Util.CollectAxioms
 
 open Lean in
@@ -107,6 +108,9 @@ def run(command, jobs, memory, deep=False, **kwargs):
     env = dict(os.environ)
     if jobs:
         env["LEAN_NUM_THREADS"] = str(jobs)
+        env["LEAN_IMPORT_WORKERS"] = str(jobs)
+    if memory:
+        env.setdefault("LEAN_STACK_SIZE_KB", "65536")
 
     def limit():
         if deep:
@@ -142,7 +146,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--jobs", type=int, help="Lean worker threads, set through LEAN_NUM_THREADS")
     parser.add_argument("--memory", type=float, metavar="GIB", help="address-space limit for Lake and each Lean process")
-    parser.add_argument("--replay", action="store_true", help="also replay both libraries with leanchecker --fresh")
+    parser.add_argument("--replay", action="store_true", help="also replay every library with leanchecker --fresh")
     args = parser.parse_args()
     try:
         modules = set()
@@ -169,7 +173,7 @@ def main():
         if args.replay:
             for name in LIBRARIES:
                 run(["lake", "env", "leanchecker", "--fresh", name], args.jobs, args.memory, deep=True, check=True)
-            print("leanchecker replayed both libraries and their imports in a fresh environment.")
+            print("leanchecker replayed every library and its imports in a fresh environment.")
     except (ValueError, subprocess.CalledProcessError) as error:
         print(f"check_lean: {error}", file=sys.stderr)
         return 1

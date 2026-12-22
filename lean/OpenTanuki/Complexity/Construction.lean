@@ -70,7 +70,8 @@ theorem span_run_le_step (P : Program F n m) (ins : Instr F m) (x : Fin n → A)
     Submodule.span F (Set.range (P.run x)) ≤ Submodule.span F (Set.range ((P.step ins).run x)) :=
   Submodule.span_mono (fun _ ⟨i, hi⟩ => ⟨Fin.castSucc i, by simpa only [run, Fin.snoc_castSucc] using hi⟩)
 
-private theorem exists_linearCombination (a : Fin m → F) (s : Finset (Fin m)) (x : Fin m → A) :
+/-- A finite linear combination of input wires can be computed with zero multiplicative cost. -/
+theorem exists_linearCombination (a : Fin m → F) (s : Finset (Fin m)) (x : Fin m → A) :
     ∃ (l : ℕ) (Q : Program F m l) (o : Fin l), Q.cost Costs.multiplicative = 0 ∧
       Q.run x o = ∑ i ∈ s, a i • x i := by
   induction s using Finset.induction_on with

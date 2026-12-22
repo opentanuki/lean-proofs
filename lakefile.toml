@@ -1,11 +1,16 @@
 name = "machine-proofs"
 version = "0.1.0"
-defaultTargets = ["OpenTanuki", "Results"]
+defaultTargets = ["OpenTanuki", "Results", "Tests"]
 
 [[require]]
 name = "mathlib"
 git = "https://github.com/leanprover-community/mathlib4.git"
 rev = "v4.35.0"
+
+[[require]]
+name = "TauCeti"
+git = "https://github.com/TauCetiProject/TauCeti.git"
+rev = "1f9b4414105d86e487a4ac4c3d3397076a44d0d2"
 
 # The shared framework: tensors, ranks, border ranks, lower-bound methods,
 # standard tensors and algebras, and models of arithmetic complexity.
@@ -19,4 +24,11 @@ moreLeanArgs = ["-DwarningAsError=true", "-DElab.async=false", "-s", "65536"]
 [[lean_lib]]
 name = "Results"
 srcDir = "results"
+globs = ["Results", "ElementaryAbelianTwoGroupAlgebras.+", "FiniteFieldExtensions.+", "MatrixAlgebras.+", "TruncatedPolynomialAlgebras.+"]
+moreLeanArgs = ["-DwarningAsError=true", "-DElab.async=false", "-s", "65536"]
+
+# Certificates of the framework applied to concrete tensors, all imported by tests/Tests.lean.
+[[lean_lib]]
+name = "Tests"
+srcDir = "tests"
 moreLeanArgs = ["-DwarningAsError=true", "-DElab.async=false", "-s", "65536"]
