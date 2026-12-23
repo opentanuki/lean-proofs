@@ -1,0 +1,23 @@
+import OpenTanuki.Catalogue.StructuredProducts
+import Mathlib.Algebra.Field.ZMod
+
+/-! Over the field with three elements, a straight-line program for the product of two
+diagonal-plus-skew 5 × 5 matrices uses at least 25 operations, one for each of 25 linearly
+independent outputs. -/
+
+namespace MatrixAlgebras.R003104
+
+open OpenTanuki
+
+/-- Over the field with three elements, every program for the product of two diagonal-plus-skew 5 ×
+5 matrices uses at least 25 operations. -/
+theorem main :
+    25 ≤ StraightLine.totalComplexity
+      (Structured.diagSkewTimesDiagSkew (ZMod 3) 5).bilinearPolynomial :=
+  Structured.le_totalComplexity_productTensor (ZMod 3) _ _ _ _ _
+    ![0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24]
+    ![0, 0, 0, 0, 0, 1, 5, 1, 1, 1, 2, 2, 9, 2, 2, 3, 3, 3, 12, 3, 4, 4, 4, 4, 14]
+    ![0, 1, 2, 3, 4, 0, 5, 2, 3, 4, 0, 1, 9, 3, 4, 0, 1, 2, 12, 4, 0, 1, 2, 3, 14]
+    (by decide +kernel) (by decide +kernel)
+
+end MatrixAlgebras.R003104

@@ -1,0 +1,14 @@
+import StructuredMatrixProducts.R003010.Main
+
+/-! Over the field with two elements, the product of an upper triangular `4 × 4` matrix and a symmetric `4 × 4` matrix has border rank at least 17, by the certificate of `StructuredMatrixProducts.R003010`. -/
+
+namespace StructuredMatrixProducts.R003018
+
+open OpenTanuki
+
+/-- Over the field with two elements, the product of an upper triangular `4 × 4` matrix and a symmetric `4 × 4` matrix has border rank at least 17. -/
+theorem main :
+    17 ≤ borderRank (structuredProduct (R := (ZMod 2)) .upper .symmetric 4 4 4) :=
+  le_trans (by decide) (StructuredMatrixProducts.R003010.borderRank_ge (ZMod 2))
+
+end StructuredMatrixProducts.R003018

@@ -1,0 +1,7 @@
+# The catalogue record of the result.
+result: R000613
+# The catalogue record of the object.
+object: O000100
+# The theorems that state the result, by full name.
+theorems:
+  - MatrixAlgebras.R000613.main

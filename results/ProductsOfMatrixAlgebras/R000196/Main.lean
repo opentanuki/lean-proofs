@@ -1,0 +1,22 @@
+import OpenTanuki.Catalogue.SimultaneousProducts
+import Mathlib.Basic.Complex.Basic
+
+/-! Over the complex numbers, for every n ≥ 2, 125 independent products of n^4 × n^4 matrices have
+tensor rank at least 250n^8 - 125, the Alder–Strassen bound for a product of 125 matrix algebras. -/
+
+namespace ProductsOfMatrixAlgebras.R000196
+
+open OpenTanuki
+
+/-- Over the complex numbers, for every `n ≥ 2`, the simultaneous product of 125 pairs of `n^4 ×
+n^4` matrices has rank at least `250 n^8 - 125`. -/
+theorem main (n : ℕ) (hn : 2 ≤ n) :
+    250 * n ^ 8 - 125 ≤ tensorRank (Tensor.simMatMul ℂ 125 (n ^ 4)) := by
+  have h := le_tensorRank_simMatMul ℂ 125 (n ^ 4) (Nat.one_le_pow _ _ (by omega))
+  have e : (n ^ 4) ^ 2 = n ^ 8 := by ring
+  have h1 : 1 ≤ n ^ 8 := Nat.one_le_pow _ _ (by omega)
+  rw [e] at h
+  generalize n ^ 8 = N at h h1 ⊢
+  omega
+
+end ProductsOfMatrixAlgebras.R000196

@@ -1,0 +1,7 @@
+# The catalogue record of the result.
+result: R004711
+# The catalogue record of the object.
+object: O000252
+# The theorems that state the result, by full name.
+theorems:
+  - EvolutionAlgebras.R004711.main

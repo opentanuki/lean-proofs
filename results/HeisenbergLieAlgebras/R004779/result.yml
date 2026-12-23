@@ -1,0 +1,7 @@
+# The catalogue record of the result.
+result: R004779
+# The catalogue record of the object.
+object: O000204
+# The theorems that state the result, by full name.
+theorems:
+  - HeisenbergLieAlgebras.R004779.main

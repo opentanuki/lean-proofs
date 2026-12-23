@@ -1,0 +1,7 @@
+# The catalogue record of the result.
+result: R004697
+# The catalogue record of the object.
+object: O000250
+# The theorems that state the result, by full name.
+theorems:
+  - ZinbielAlgebrasZ44.R004697.main
