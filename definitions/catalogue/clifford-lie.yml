@@ -1,0 +1,107 @@
+# Lean definitions of the records of the share clifford-lie (index entries in the form of definitions/catalogue.yml).
+- {record: O000340, module: Catalogue.DegenerateCliffordAlgebras, declarations: [Catalogue.DegenerateCliffordAlgebras, Catalogue.DegenerateCliffordAlgebras.basis, Catalogue.DegenerateCliffordAlgebras.tensor, Catalogue.DegenerateCliffordAlgebras.sign, Catalogue.DegenerateCliffordAlgebras.square, Catalogue.DegenerateCliffordAlgebras.instRing, Catalogue.DegenerateCliffordAlgebras.instAlgebra]}
+- {record: M001200, module: Catalogue.DegenerateCliffordAlgebras, declarations: [Catalogue.degenerateCliffordProduct]}
+- {record: M001201, module: Catalogue.DegenerateCliffordAlgebras, declarations: [Catalogue.degenerateCliffordSquaring]}
+- {record: M001202, module: Catalogue.DegenerateCliffordAlgebras, declarations: [Catalogue.degenerateCliffordReversion]}
+- {record: M001203, module: Catalogue.DegenerateCliffordAlgebras, declarations: [Catalogue.degenerateCliffordOuterProduct]}
+- {record: M001204, module: Catalogue.DegenerateCliffordAlgebras, declarations: [Catalogue.degenerateCliffordInnerProduct, Catalogue.DegenerateCliffordAlgebras.sign]}
+- {record: M001205, module: Catalogue.DegenerateCliffordAlgebras, declarations: [Catalogue.degenerateCliffordSandwichProduct, Catalogue.degenerateCliffordReversion]}
+- {record: M001606, module: Catalogue.DegenerateCliffordAlgebras, declarations: [Catalogue.degenerateCliffordSquaredBulkNorm, Catalogue.DegenerateCliffordAlgebras.square]}
+- {record: M001607, module: Catalogue.DegenerateCliffordAlgebras, declarations: [Catalogue.degenerateCliffordInverse]}
+- {record: O000341, module: Catalogue.EvenCliffordAlgebras, declarations: [Catalogue.EvenCliffordAlgebras, Catalogue.EvenCliffordAlgebras.basis, Catalogue.EvenCliffordAlgebras.tensor, Catalogue.EvenCliffordAlgebras.instRing, Catalogue.EvenCliffordAlgebras.instAlgebra]}
+- {record: M001206, module: Catalogue.EvenCliffordAlgebras, declarations: [Catalogue.evenCliffordProduct]}
+- {record: M001207, module: Catalogue.EvenCliffordAlgebras, declarations: [Catalogue.evenCliffordSquaring]}
+- {record: M001208, module: Catalogue.EvenCliffordAlgebras, declarations: [Catalogue.evenCliffordReversion]}
+- {record: M001608, module: Catalogue.EvenCliffordAlgebras, declarations: [Catalogue.evenCliffordSquaredNorm]}
+- {record: M001609, module: Catalogue.EvenCliffordAlgebras, declarations: [Catalogue.evenCliffordInverse]}
+- {record: O000126, module: Catalogue.ExteriorAlgebras, declarations: [Catalogue.ExteriorAlgebras, Catalogue.ExteriorAlgebras.basis, Catalogue.ExteriorAlgebras.tensor, Catalogue.ExteriorAlgebras.instRing, Catalogue.ExteriorAlgebras.instAlgebra]}
+- {record: M000326, module: Catalogue.ExteriorAlgebras, declarations: [Catalogue.exteriorProduct]}
+- {record: M000690, module: Catalogue.ExteriorAlgebras, declarations: [Catalogue.exteriorAlgebraSquaring]}
+- {record: O000129, module: Catalogue.EvenExteriorAlgebras, declarations: [Catalogue.EvenExteriorAlgebras, Catalogue.EvenExteriorAlgebras.basis, Catalogue.EvenExteriorAlgebras.tensor, Catalogue.EvenExteriorAlgebras.instRing, Catalogue.EvenExteriorAlgebras.instAlgebra]}
+- {record: M000329, module: Catalogue.EvenExteriorAlgebras, declarations: [Catalogue.evenExteriorProduct]}
+- {record: M000699, module: Catalogue.EvenExteriorAlgebras, declarations: [Catalogue.evenExteriorAlgebraSquaring]}
+- {record: M001209, module: Catalogue.Maps.CliffordOuterProduct, declarations: [Catalogue.cliffordOuterProduct]}
+- {record: M001210, module: Catalogue.Maps.CliffordLeftContraction, declarations: [Catalogue.cliffordLeftContraction]}
+- {record: M001211, module: Catalogue.Maps.CliffordRightContraction, declarations: [Catalogue.cliffordRightContraction]}
+- {record: M001212, module: Catalogue.Maps.CliffordScalarProduct, declarations: [Catalogue.cliffordScalarProduct]}
+- {record: M001213, module: Catalogue.Maps.CliffordInnerProduct, declarations: [Catalogue.cliffordInnerProduct]}
+- {record: M000692, module: Catalogue.Maps.CliffordCommutator, declarations: [Catalogue.cliffordCommutator]}
+- {record: M000694, module: Catalogue.Maps.CliffordGradeInvolution, declarations: [Catalogue.cliffordGradeInvolution]}
+- {record: M000695, module: Catalogue.Maps.CliffordConjugation, declarations: [Catalogue.cliffordConjugation]}
+- {record: M001214, module: Catalogue.Maps.CliffordVersorSandwichProduct, declarations: [Catalogue.cliffordVersorSandwichProduct]}
+- {record: M001215, module: Catalogue.Maps.CliffordRotorSandwichProduct, declarations: [Catalogue.cliffordRotorSandwichProduct]}
+- {record: M001604, module: Catalogue.Maps.CliffordSquaredNorm, declarations: [Catalogue.cliffordSquaredNorm]}
+- {record: M001605, module: Catalogue.Maps.CliffordInverse, declarations: [Catalogue.cliffordInverse]}
+- {record: O000342, module: Catalogue.PauliAlgebra, declarations: [Catalogue.PauliAlgebra, Catalogue.PauliAlgebra.basis, Catalogue.PauliAlgebra.structureTensor_basis]}
+- {record: M001216, module: Catalogue.PauliAlgebra, declarations: [Catalogue.pauliAlgebraProduct]}
+- {record: M001217, module: Catalogue.PauliAlgebra, declarations: [Catalogue.pauliAlgebraSquaring]}
+- {record: M001218, module: Catalogue.PauliAlgebra, declarations: [Catalogue.pauliAlgebraReversion]}
+- {record: M001219, module: Catalogue.PauliAlgebra, declarations: [Catalogue.pauliAlgebraOuterProduct]}
+- {record: M001220, module: Catalogue.PauliAlgebra, declarations: [Catalogue.pauliAlgebraInnerProduct]}
+- {record: M001221, module: Catalogue.PauliAlgebra, declarations: [Catalogue.pauliAlgebraRotorSandwichProduct]}
+- {record: M001610, module: Catalogue.PauliAlgebra, declarations: [Catalogue.pauliAlgebraSquaredNorm]}
+- {record: M001611, module: Catalogue.PauliAlgebra, declarations: [Catalogue.pauliAlgebraInverse, Catalogue.PauliAlgebra.inverseFormula]}
+- {record: O000343, module: Catalogue.SpacetimeAlgebra, declarations: [Catalogue.SpacetimeAlgebra, Catalogue.SpacetimeAlgebra.basis, Catalogue.SpacetimeAlgebra.structureTensor_basis]}
+- {record: M001222, module: Catalogue.SpacetimeAlgebra, declarations: [Catalogue.spacetimeAlgebraProduct]}
+- {record: M001223, module: Catalogue.SpacetimeAlgebra, declarations: [Catalogue.spacetimeAlgebraSquaring]}
+- {record: M001224, module: Catalogue.SpacetimeAlgebra, declarations: [Catalogue.spacetimeAlgebraReversion]}
+- {record: M001225, module: Catalogue.SpacetimeAlgebra, declarations: [Catalogue.spacetimeAlgebraOuterProduct]}
+- {record: M001226, module: Catalogue.SpacetimeAlgebra, declarations: [Catalogue.spacetimeAlgebraInnerProduct]}
+- {record: M001227, module: Catalogue.SpacetimeAlgebra, declarations: [Catalogue.spacetimeAlgebraRotorSandwichProduct]}
+- {record: M001612, module: Catalogue.SpacetimeAlgebra, declarations: [Catalogue.spacetimeAlgebraSquaredNorm]}
+- {record: M001613, module: Catalogue.SpacetimeAlgebra, declarations: [Catalogue.spacetimeAlgebraInverse, Catalogue.SpacetimeAlgebra.inverseFormula]}
+- {record: O000344, module: Catalogue.DiracAlgebra, declarations: [Catalogue.DiracAlgebra, Catalogue.DiracAlgebra.basis, Catalogue.DiracAlgebra.structureTensor_basis]}
+- {record: M001228, module: Catalogue.DiracAlgebra, declarations: [Catalogue.diracAlgebraProduct]}
+- {record: M001229, module: Catalogue.DiracAlgebra, declarations: [Catalogue.diracAlgebraSquaring]}
+- {record: M001230, module: Catalogue.DiracAlgebra, declarations: [Catalogue.diracRepresentation, Catalogue.diracBladeMatrix, Catalogue.diracGammaMatrix]}
+- {record: M001614, module: Catalogue.DiracAlgebra, declarations: [Catalogue.diracAlgebraReversion]}
+- {record: M001615, module: Catalogue.DiracAlgebra, declarations: [Catalogue.diracAlgebraInverse]}
+- {record: O000345, module: Catalogue.ProjectiveGeometricAlgebra, declarations: [Catalogue.ProjectiveGeometricAlgebra, Catalogue.ProjectiveGeometricAlgebra.basis, Catalogue.ProjectiveGeometricAlgebra.structureTensor_basis]}
+- {record: M001231, module: Catalogue.ProjectiveGeometricAlgebra, declarations: [Catalogue.projectiveGeometricAlgebraProduct]}
+- {record: M001232, module: Catalogue.ProjectiveGeometricAlgebra, declarations: [Catalogue.projectiveGeometricAlgebraSquaring]}
+- {record: M001233, module: Catalogue.ProjectiveGeometricAlgebra, declarations: [Catalogue.projectiveGeometricAlgebraReversion]}
+- {record: M001234, module: Catalogue.ProjectiveGeometricAlgebra, declarations: [Catalogue.projectiveGeometricAlgebraOuterProduct]}
+- {record: M001235, module: Catalogue.ProjectiveGeometricAlgebra, declarations: [Catalogue.projectiveGeometricAlgebraInnerProduct]}
+- {record: M001236, module: Catalogue.ProjectiveGeometricAlgebra, declarations: [Catalogue.projectiveGeometricAlgebraRegressiveProduct, Catalogue.ProjectiveGeometricAlgebra.complement, Catalogue.ProjectiveGeometricAlgebra.complementInv, Catalogue.ProjectiveGeometricAlgebra.complementIndex]}
+- {record: M001237, module: Catalogue.ProjectiveGeometricAlgebra, declarations: [Catalogue.motorSandwichProductOnPlanes]}
+- {record: M001238, module: Catalogue.ProjectiveGeometricAlgebra, declarations: [Catalogue.motorSandwichProductOnPoints, Catalogue.ProjectiveGeometricAlgebra.trivectorIndex]}
+- {record: M001616, module: Catalogue.ProjectiveGeometricAlgebra, declarations: [Catalogue.projectiveGeometricAlgebraSquaredBulkNorm]}
+- {record: M001617, module: Catalogue.ProjectiveGeometricAlgebra, declarations: [Catalogue.projectiveGeometricAlgebraInverse, Catalogue.ProjectiveGeometricAlgebra.inverseFormula]}
+- {record: O000346, module: Catalogue.MotorAlgebra, declarations: [Catalogue.MotorAlgebra, Catalogue.MotorAlgebra.basis, Catalogue.MotorAlgebra.structureTensor_basis]}
+- {record: M001239, module: Catalogue.MotorAlgebra, declarations: [Catalogue.motorAlgebraProduct]}
+- {record: M001240, module: Catalogue.MotorAlgebra, declarations: [Catalogue.motorAlgebraSquaring]}
+- {record: M001241, module: Catalogue.MotorAlgebra, declarations: [Catalogue.motorAlgebraReversion]}
+- {record: M001618, module: Catalogue.MotorAlgebra, declarations: [Catalogue.motorAlgebraSquaredBulkNorm]}
+- {record: M001619, module: Catalogue.MotorAlgebra, declarations: [Catalogue.motorAlgebraInverse, Catalogue.MotorAlgebra.inverseFormula]}
+- {record: O000347, module: Catalogue.ConformalGeometricAlgebra, declarations: [Catalogue.ConformalGeometricAlgebra, Catalogue.ConformalGeometricAlgebra.basis, Catalogue.ConformalGeometricAlgebra.structureTensor_basis]}
+- {record: M001242, module: Catalogue.ConformalGeometricAlgebra, declarations: [Catalogue.conformalGeometricAlgebraProduct]}
+- {record: M001243, module: Catalogue.ConformalGeometricAlgebra, declarations: [Catalogue.conformalGeometricAlgebraSquaring]}
+- {record: M001244, module: Catalogue.ConformalGeometricAlgebra, declarations: [Catalogue.conformalGeometricAlgebraReversion]}
+- {record: M001245, module: Catalogue.ConformalGeometricAlgebra, declarations: [Catalogue.conformalGeometricAlgebraOuterProduct]}
+- {record: M001246, module: Catalogue.ConformalGeometricAlgebra, declarations: [Catalogue.conformalGeometricAlgebraLeftContraction]}
+- {record: M001247, module: Catalogue.ConformalGeometricAlgebra, declarations: [Catalogue.conformalGeometricAlgebraRotorSandwichProduct]}
+- {record: M001620, module: Catalogue.ConformalGeometricAlgebra, declarations: [Catalogue.conformalGeometricAlgebraSquaredNorm]}
+- {record: M001621, module: Catalogue.ConformalGeometricAlgebra, declarations: [Catalogue.conformalGeometricAlgebraInverse, Catalogue.ConformalGeometricAlgebra.inverseFormula, Catalogue.ConformalGeometricAlgebra.negateGradesOneFour]}
+- {record: O000320, module: Catalogue.GeneralLinearLieAlgebras, declarations: [Catalogue.GeneralLinearLieAlgebras, Catalogue.GeneralLinearLieAlgebras.basis, Catalogue.GeneralLinearLieAlgebras.tensor, Catalogue.GeneralLinearLieAlgebras.instLieRing, Catalogue.GeneralLinearLieAlgebras.instLieAlgebra]}
+- {record: O000200, module: Catalogue.SpecialLinearLieAlgebras, declarations: [Catalogue.SpecialLinearLieAlgebras, Catalogue.SpecialLinearLieAlgebras.basis, Catalogue.SpecialLinearLieAlgebras.basisMatrix, Catalogue.SpecialLinearLieAlgebras.instLieRing, Catalogue.SpecialLinearLieAlgebras.instLieAlgebra]}
+- {record: M000450, module: Catalogue.SpecialLinearLieAlgebras, declarations: [Catalogue.specialLinearLieBracket]}
+- {record: M000700, module: Catalogue.SpecialLinearLieAlgebras, declarations: [Catalogue.specialLinearLieKillingForm]}
+- {record: M000950, module: Catalogue.SpecialLinearLieAlgebras, declarations: [Catalogue.specialLinearLiePMap, Catalogue.SpecialLinearLieAlgebras.coord, Catalogue.SpecialLinearLieAlgebras.basisMatrix]}
+- {record: O000300, module: Catalogue.Sl2LieAlgebra, declarations: [Catalogue.Sl2LieAlgebra, Catalogue.Sl2LieAlgebra.basis]}
+- {record: M001011, module: Catalogue.Sl2LieAlgebra, declarations: [Catalogue.sl2LieBracket]}
+- {record: O000301, module: Catalogue.Sl3LieAlgebra, declarations: [Catalogue.Sl3LieAlgebra, Catalogue.Sl3LieAlgebra.basis]}
+- {record: M001012, module: Catalogue.Sl3LieAlgebra, declarations: [Catalogue.sl3LieBracket]}
+- {record: O000302, module: Catalogue.Sl4LieAlgebra, declarations: [Catalogue.Sl4LieAlgebra, Catalogue.Sl4LieAlgebra.basis]}
+- {record: M001013, module: Catalogue.Sl4LieAlgebra, declarations: [Catalogue.sl4LieBracket]}
+- {record: O000201, module: Catalogue.OrthogonalLieAlgebras, declarations: [Catalogue.OrthogonalLieAlgebras, Catalogue.OrthogonalLieAlgebras.basis, Catalogue.OrthogonalLieAlgebras.tensor, Catalogue.OrthogonalLieAlgebras.basisMatrix, Catalogue.OrthogonalLieAlgebras.coord, Catalogue.OrthogonalLieAlgebras.pair, Catalogue.OrthogonalLieAlgebras.pairs, Catalogue.OrthogonalLieAlgebras.instLieRing, Catalogue.OrthogonalLieAlgebras.instLieAlgebra]}
+- {record: M000451, module: Catalogue.OrthogonalLieAlgebras, declarations: [Catalogue.orthogonalLieBracket]}
+- {record: M000701, module: Catalogue.OrthogonalLieAlgebras, declarations: [Catalogue.orthogonalLieKillingForm]}
+- {record: M000951, module: Catalogue.OrthogonalLieAlgebras, declarations: [Catalogue.orthogonalLiePMap, Catalogue.OrthogonalLieAlgebras.coord, Catalogue.OrthogonalLieAlgebras.basisMatrix]}
+- {record: O000322, module: Catalogue.Su2LieAlgebra, declarations: [Catalogue.Su2LieAlgebra, Catalogue.Su2LieAlgebra.basis, Catalogue.Su2LieAlgebra.instLieRing, Catalogue.Su2LieAlgebra.instLieAlgebra, Catalogue.Su2LieAlgebra.pauliMatrix, Catalogue.Su2LieAlgebra.pauli_commutator]}
+- {record: M001113, module: Catalogue.Su2LieAlgebra, declarations: [Catalogue.su2LieBracket]}
+- {record: O000324, module: Catalogue.Se3LieAlgebra, declarations: [Catalogue.Se3LieAlgebra, Catalogue.Se3LieAlgebra.basis, Catalogue.Se3LieAlgebra.tensor, Catalogue.Se3LieAlgebra.component, Catalogue.Se3LieAlgebra.instLieRing, Catalogue.Se3LieAlgebra.instLieAlgebra]}
+- {record: M001115, module: Catalogue.Se3LieAlgebra, declarations: [Catalogue.se3LieBracket]}
+- {record: O000325, module: Catalogue.LorentzLieAlgebra, declarations: [Catalogue.LorentzLieAlgebra, Catalogue.LorentzLieAlgebra.basis, Catalogue.LorentzLieAlgebra.tensor, Catalogue.LorentzLieAlgebra.component, Catalogue.LorentzLieAlgebra.instLieRing, Catalogue.LorentzLieAlgebra.instLieAlgebra]}
+- {record: M001116, module: Catalogue.LorentzLieAlgebra, declarations: [Catalogue.lorentzLieBracket]}
+- {record: O000323, module: Catalogue.Su3LieAlgebra, declarations: [Catalogue.Su3LieAlgebra, Catalogue.Su3LieAlgebra.basis, Catalogue.Su3LieAlgebra.tensor, Catalogue.Su3LieAlgebra.permSign, Catalogue.Su3LieAlgebra.instLieRing, Catalogue.Su3LieAlgebra.instLieAlgebra]}
+- {record: M001114, module: Catalogue.Su3LieAlgebra, declarations: [Catalogue.su3LieBracket]}

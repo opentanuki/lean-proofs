@@ -1,0 +1,133 @@
+# The Lean definition of each record of the share `hypercomplex`: the module that holds it and the
+# full names of its declarations, with the main declaration first. Helpers shared by several of
+# these records are in `Catalogue.Support.Hypercomplex`, and the checks of each module against its
+# records are in `Catalogue.Tests`.
+- {record: O000006, module: Catalogue.CayleyDicksonAlgebras, declarations: [Catalogue.CayleyDicksonAlgebras, Catalogue.CayleyDicksonAlgebras.basis]}
+- {record: M000013, module: Catalogue.CayleyDicksonAlgebras, declarations: [Catalogue.cayleyDicksonMultiplication]}
+- {record: M000606, module: Catalogue.CayleyDicksonAlgebras, declarations: [Catalogue.cayleyDicksonSquaring]}
+- {record: M000607, module: Catalogue.CayleyDicksonAlgebras, declarations: [Catalogue.cayleyDicksonCommutator]}
+- {record: M000608, module: Catalogue.CayleyDicksonAlgebras, declarations: [Catalogue.cayleyDicksonAssociator, Catalogue.Hypercomplex.associatorMap]}
+- {record: M000609, module: Catalogue.CayleyDicksonAlgebras, declarations: [Catalogue.cayleyDicksonConjugation, Catalogue.Hypercomplex.diagonalMap]}
+- {record: M000610, module: Catalogue.CayleyDicksonAlgebras, declarations: [Catalogue.cayleyDicksonNorm]}
+- {record: M000611, module: Catalogue.CayleyDicksonAlgebras, declarations: [Catalogue.cayleyDicksonInverse]}
+- {record: O000010, module: Catalogue.Octonions, declarations: [Catalogue.Octonions, Catalogue.Octonions.basis, Catalogue.CayleyDicksonAlgebras]}
+- {record: M000017, module: Catalogue.Octonions, declarations: [Catalogue.octonionMultiplication, Catalogue.cayleyDicksonMultiplication]}
+- {record: M000616, module: Catalogue.Octonions, declarations: [Catalogue.octonionSquaring, Catalogue.cayleyDicksonSquaring]}
+- {record: M000617, module: Catalogue.Octonions, declarations: [Catalogue.octonionCommutator, Catalogue.cayleyDicksonCommutator]}
+- {record: M000618, module: Catalogue.Octonions, declarations: [Catalogue.octonionAssociator, Catalogue.cayleyDicksonAssociator, Catalogue.Hypercomplex.associatorMap]}
+- {record: M000619, module: Catalogue.Octonions, declarations: [Catalogue.octonionConjugation, Catalogue.cayleyDicksonConjugation, Catalogue.Hypercomplex.diagonalMap]}
+- {record: M000620, module: Catalogue.Octonions, declarations: [Catalogue.octonionNorm, Catalogue.cayleyDicksonNorm]}
+- {record: M000621, module: Catalogue.Octonions, declarations: [Catalogue.octonionInverse, Catalogue.cayleyDicksonInverse]}
+- {record: O000011, module: Catalogue.Sedenions, declarations: [Catalogue.Sedenions, Catalogue.Sedenions.basis, Catalogue.CayleyDicksonAlgebras]}
+- {record: M000018, module: Catalogue.Sedenions, declarations: [Catalogue.sedenionMultiplication, Catalogue.cayleyDicksonMultiplication]}
+- {record: M000622, module: Catalogue.Sedenions, declarations: [Catalogue.sedenionSquaring, Catalogue.cayleyDicksonSquaring]}
+- {record: M000623, module: Catalogue.Sedenions, declarations: [Catalogue.sedenionCommutator, Catalogue.cayleyDicksonCommutator]}
+- {record: M000624, module: Catalogue.Sedenions, declarations: [Catalogue.sedenionAssociator, Catalogue.cayleyDicksonAssociator, Catalogue.Hypercomplex.associatorMap]}
+- {record: M000625, module: Catalogue.Sedenions, declarations: [Catalogue.sedenionConjugation, Catalogue.cayleyDicksonConjugation, Catalogue.Hypercomplex.diagonalMap]}
+- {record: M000626, module: Catalogue.Sedenions, declarations: [Catalogue.sedenionNorm, Catalogue.cayleyDicksonNorm]}
+- {record: M000627, module: Catalogue.Sedenions, declarations: [Catalogue.sedenionInverse, Catalogue.cayleyDicksonInverse]}
+- {record: O000012, module: Catalogue.Trigintaduonions, declarations: [Catalogue.Trigintaduonions, Catalogue.Trigintaduonions.basis, Catalogue.CayleyDicksonAlgebras]}
+- {record: M000019, module: Catalogue.Trigintaduonions, declarations: [Catalogue.trigintaduonionMultiplication, Catalogue.cayleyDicksonMultiplication]}
+- {record: M000628, module: Catalogue.Trigintaduonions, declarations: [Catalogue.trigintaduonionSquaring, Catalogue.cayleyDicksonSquaring]}
+- {record: M000629, module: Catalogue.Trigintaduonions, declarations: [Catalogue.trigintaduonionCommutator, Catalogue.cayleyDicksonCommutator]}
+- {record: M000630, module: Catalogue.Trigintaduonions, declarations: [Catalogue.trigintaduonionAssociator, Catalogue.cayleyDicksonAssociator, Catalogue.Hypercomplex.associatorMap]}
+- {record: M000631, module: Catalogue.Trigintaduonions, declarations: [Catalogue.trigintaduonionConjugation, Catalogue.cayleyDicksonConjugation, Catalogue.Hypercomplex.diagonalMap]}
+- {record: M000632, module: Catalogue.Trigintaduonions, declarations: [Catalogue.trigintaduonionNorm, Catalogue.cayleyDicksonNorm]}
+- {record: M000633, module: Catalogue.Trigintaduonions, declarations: [Catalogue.trigintaduonionInverse, Catalogue.cayleyDicksonInverse]}
+- {record: O000007, module: Catalogue.CayleyDicksonLoops, declarations: [Catalogue.CayleyDicksonLoops, Catalogue.CayleyDicksonLoops.instMul, Catalogue.CayleyDicksonLoops.instOne, Catalogue.CayleyDicksonLoops.instMulOneClass, Catalogue.cdSignUnit, Catalogue.CayleyDicksonLoops.toCayleyDickson, Catalogue.CayleyDicksonLoops.toCayleyDickson_mul, Catalogue.CayleyDicksonLoops.bijective_mul_left, Catalogue.CayleyDicksonLoops.bijective_mul_right, Catalogue.CayleyDicksonLoops.indexEquiv, Catalogue.CayleyDicksonLoops.toIndex, Catalogue.CayleyDicksonLoops.ofIndex]}
+- {record: O000008, module: Catalogue.CayleyDicksonLoopAlgebras, declarations: [Catalogue.CayleyDicksonLoopAlgebras, Catalogue.CayleyDicksonLoopAlgebras.basis, Catalogue.CayleyDicksonLoopAlgebras.tensor, Catalogue.CayleyDicksonLoopAlgebras.basis_mul_basis]}
+- {record: M000014, module: Catalogue.CayleyDicksonLoopAlgebras, declarations: [Catalogue.cayleyDicksonLoopAlgebraMultiplication]}
+- {record: M000612, module: Catalogue.CayleyDicksonLoopAlgebras, declarations: [Catalogue.cayleyDicksonLoopAlgebraSquaring]}
+- {record: M000613, module: Catalogue.CayleyDicksonLoopAlgebras, declarations: [Catalogue.cayleyDicksonLoopAlgebraCommutator]}
+- {record: M000614, module: Catalogue.CayleyDicksonLoopAlgebras, declarations: [Catalogue.cayleyDicksonLoopAlgebraAssociator, Catalogue.Hypercomplex.associatorMap]}
+- {record: O000303, module: Catalogue.SplitOctonions, declarations: [Catalogue.SplitOctonions, Catalogue.SplitOctonions.basis, Catalogue.SplitOctonions.tensor, Catalogue.SplitOctonions.zornProduct, Catalogue.Hypercomplex.tensorOfBilin]}
+- {record: M001014, module: Catalogue.SplitOctonions, declarations: [Catalogue.splitOctonionMultiplication]}
+- {record: M001600, module: Catalogue.SplitOctonions, declarations: [Catalogue.splitOctonionSquaring]}
+- {record: M001601, module: Catalogue.SplitOctonions, declarations: [Catalogue.splitOctonionConjugation, Catalogue.Hypercomplex.structAlgLinear]}
+- {record: M001602, module: Catalogue.SplitOctonions, declarations: [Catalogue.splitOctonionNorm]}
+- {record: O000005, module: Catalogue.OctonionsCharacteristic2, declarations: [Catalogue.OctonionsCharacteristic2, Catalogue.OctonionsCharacteristic2.basis, Catalogue.OctonionsCharacteristic2.tensor, Catalogue.OctonionsCharacteristic2.zornProduct, Catalogue.Hypercomplex.tensorOfBilin]}
+- {record: M000003, module: Catalogue.OctonionsCharacteristic2, declarations: [Catalogue.octonionMultiplicationCharacteristic2]}
+- {record: M000600, module: Catalogue.OctonionsCharacteristic2, declarations: [Catalogue.octonionSquaringCharacteristic2]}
+- {record: M000601, module: Catalogue.OctonionsCharacteristic2, declarations: [Catalogue.octonionCommutatorCharacteristic2]}
+- {record: M000602, module: Catalogue.OctonionsCharacteristic2, declarations: [Catalogue.octonionAssociatorCharacteristic2, Catalogue.Hypercomplex.associatorMap]}
+- {record: M000603, module: Catalogue.OctonionsCharacteristic2, declarations: [Catalogue.octonionConjugationCharacteristic2, Catalogue.Hypercomplex.structAlgLinear]}
+- {record: M000604, module: Catalogue.OctonionsCharacteristic2, declarations: [Catalogue.octonionNormCharacteristic2]}
+- {record: M000605, module: Catalogue.OctonionsCharacteristic2, declarations: [Catalogue.octonionInverseCharacteristic2]}
+- {record: O000013, module: Catalogue.Pentarnions, declarations: [Catalogue.Pentarnions, Catalogue.Pentarnions.basis, Catalogue.Pentarnions.tensor, Catalogue.Pentarnions.product, Catalogue.Hypercomplex.tensorOfBilin]}
+- {record: M000021, module: Catalogue.Pentarnions, declarations: [Catalogue.pentarnionMultiplication]}
+- {record: M000022, module: Catalogue.Pentarnions, declarations: [Catalogue.pentarnionSquaring]}
+- {record: M000023, module: Catalogue.Pentarnions, declarations: [Catalogue.pentarnionCommutator]}
+- {record: M000024, module: Catalogue.Pentarnions, declarations: [Catalogue.pentarnionAssociator, Catalogue.Hypercomplex.associatorMap]}
+- {record: M000025, module: Catalogue.Pentarnions, declarations: [Catalogue.pentarnionConjugation, Catalogue.Hypercomplex.structAlgLinear]}
+- {record: M000026, module: Catalogue.Pentarnions, declarations: [Catalogue.pentarnionNorm]}
+- {record: M000027, module: Catalogue.Pentarnions, declarations: [Catalogue.pentarnionInverse]}
+- {record: O000014, module: Catalogue.Trionions, declarations: [Catalogue.Trionions, Catalogue.Trionions.basis, Catalogue.Trionions.tensor, Catalogue.Trionions.product, Catalogue.Hypercomplex.tensorOfBilin]}
+- {record: M000028, module: Catalogue.Trionions, declarations: [Catalogue.trionionMultiplication]}
+- {record: M000029, module: Catalogue.Trionions, declarations: [Catalogue.trionionSquaring]}
+- {record: M000030, module: Catalogue.Trionions, declarations: [Catalogue.trionionCommutator]}
+- {record: M000031, module: Catalogue.Trionions, declarations: [Catalogue.trionionAssociator, Catalogue.Hypercomplex.associatorMap]}
+- {record: M000032, module: Catalogue.Trionions, declarations: [Catalogue.trionionConjugation, Catalogue.Hypercomplex.structAlgLinear]}
+- {record: M000033, module: Catalogue.Trionions, declarations: [Catalogue.trionionNorm]}
+- {record: M000034, module: Catalogue.Trionions, declarations: [Catalogue.trionionInverse]}
+- {record: O000313, module: Catalogue.HyperbolicQuaternions, declarations: [Catalogue.HyperbolicQuaternions, Catalogue.HyperbolicQuaternions.basis, Catalogue.HyperbolicQuaternions.tensor, Catalogue.HyperbolicQuaternions.product, Catalogue.Hypercomplex.tensorOfBilin]}
+- {record: M001065, module: Catalogue.HyperbolicQuaternions, declarations: [Catalogue.hyperbolicQuaternionMultiplication]}
+- {record: M001066, module: Catalogue.HyperbolicQuaternions, declarations: [Catalogue.hyperbolicQuaternionSquaring]}
+- {record: M001067, module: Catalogue.HyperbolicQuaternions, declarations: [Catalogue.hyperbolicQuaternionConjugation, Catalogue.Hypercomplex.structAlgLinear]}
+- {record: M001068, module: Catalogue.HyperbolicQuaternions, declarations: [Catalogue.hyperbolicQuaternionNorm]}
+- {record: M001069, module: Catalogue.HyperbolicQuaternions, declarations: [Catalogue.hyperbolicQuaternionInverse]}
+- {record: O000305, module: Catalogue.DualNumbers, declarations: [Catalogue.DualNumbers, Catalogue.DualNumbers.basis]}
+- {record: M001020, module: Catalogue.DualNumbers, declarations: [Catalogue.dualNumberMultiplication]}
+- {record: M001021, module: Catalogue.DualNumbers, declarations: [Catalogue.dualNumberSquaring]}
+- {record: M001022, module: Catalogue.DualNumbers, declarations: [Catalogue.dualNumberConjugation, Catalogue.Hypercomplex.diagonalMap]}
+- {record: M001023, module: Catalogue.DualNumbers, declarations: [Catalogue.dualNumberNorm]}
+- {record: M001024, module: Catalogue.DualNumbers, declarations: [Catalogue.dualNumberInverse]}
+- {record: O000306, module: Catalogue.SplitComplexNumbers, declarations: [Catalogue.SplitComplexNumbers, Catalogue.SplitComplexNumbers.basis]}
+- {record: M001025, module: Catalogue.SplitComplexNumbers, declarations: [Catalogue.splitComplexMultiplication]}
+- {record: M001026, module: Catalogue.SplitComplexNumbers, declarations: [Catalogue.splitComplexSquaring]}
+- {record: M001027, module: Catalogue.SplitComplexNumbers, declarations: [Catalogue.splitComplexConjugation, Catalogue.Hypercomplex.diagonalMap]}
+- {record: M001028, module: Catalogue.SplitComplexNumbers, declarations: [Catalogue.splitComplexNorm]}
+- {record: M001029, module: Catalogue.SplitComplexNumbers, declarations: [Catalogue.splitComplexInverse]}
+- {record: O000308, module: Catalogue.MulticomplexNumbers, declarations: [Catalogue.MulticomplexNumbers, Catalogue.MulticomplexNumbers.basis, Catalogue.MulticomplexNumbers.tensor, Catalogue.MulticomplexNumbers.sign, Catalogue.MulticomplexNumbers.instCommRing, Catalogue.MulticomplexNumbers.instAlgebra]}
+- {record: M001037, module: Catalogue.MulticomplexNumbers, declarations: [Catalogue.multicomplexMultiplication]}
+- {record: M001038, module: Catalogue.MulticomplexNumbers, declarations: [Catalogue.multicomplexSquaring]}
+- {record: M001039, module: Catalogue.MulticomplexNumbers, declarations: [Catalogue.multicomplexConjugation, Catalogue.Hypercomplex.diagonalMap]}
+- {record: M001040, module: Catalogue.MulticomplexNumbers, declarations: [Catalogue.multicomplexNorm]}
+- {record: M001041, module: Catalogue.MulticomplexNumbers, declarations: [Catalogue.multicomplexInverse, Catalogue.MulticomplexNumbers.inv]}
+- {record: O000307, module: Catalogue.BicomplexNumbers, declarations: [Catalogue.BicomplexNumbers, Catalogue.BicomplexNumbers.basis, Catalogue.MulticomplexNumbers]}
+- {record: M001030, module: Catalogue.BicomplexNumbers, declarations: [Catalogue.bicomplexMultiplication]}
+- {record: M001031, module: Catalogue.BicomplexNumbers, declarations: [Catalogue.bicomplexSquaring]}
+- {record: M001032, module: Catalogue.BicomplexNumbers, declarations: [Catalogue.bicomplexConjugationType1, Catalogue.Hypercomplex.diagonalMap]}
+- {record: M001033, module: Catalogue.BicomplexNumbers, declarations: [Catalogue.bicomplexConjugationType2, Catalogue.Hypercomplex.diagonalMap]}
+- {record: M001034, module: Catalogue.BicomplexNumbers, declarations: [Catalogue.bicomplexConjugationType3, Catalogue.Hypercomplex.diagonalMap]}
+- {record: M001035, module: Catalogue.BicomplexNumbers, declarations: [Catalogue.bicomplexNorm]}
+- {record: M001036, module: Catalogue.BicomplexNumbers, declarations: [Catalogue.bicomplexInverse]}
+- {record: O000309, module: Catalogue.HyperDualNumbers, declarations: [Catalogue.HyperDualNumbers, Catalogue.HyperDualNumbers.basis, Catalogue.HyperDualNumbers.tensor, Catalogue.HyperDualNumbers.product, Catalogue.HyperDualNumbers.instCommRing, Catalogue.HyperDualNumbers.instAlgebra, Catalogue.Hypercomplex.tensorOfBilin]}
+- {record: M001042, module: Catalogue.HyperDualNumbers, declarations: [Catalogue.hyperDualMultiplication]}
+- {record: M001043, module: Catalogue.HyperDualNumbers, declarations: [Catalogue.hyperDualSquaring]}
+- {record: M001044, module: Catalogue.HyperDualNumbers, declarations: [Catalogue.hyperDualInverse]}
+- {record: O000310, module: Catalogue.SplitQuaternions, declarations: [Catalogue.SplitQuaternions, Catalogue.SplitQuaternions.basis]}
+- {record: M001045, module: Catalogue.SplitQuaternions, declarations: [Catalogue.splitQuaternionMultiplication]}
+- {record: M001046, module: Catalogue.SplitQuaternions, declarations: [Catalogue.splitQuaternionSquaring]}
+- {record: M001047, module: Catalogue.SplitQuaternions, declarations: [Catalogue.splitQuaternionConjugation]}
+- {record: M001048, module: Catalogue.SplitQuaternions, declarations: [Catalogue.splitQuaternionNorm]}
+- {record: M001049, module: Catalogue.SplitQuaternions, declarations: [Catalogue.splitQuaternionInverse]}
+- {record: O000311, module: Catalogue.Biquaternions, declarations: [Catalogue.Biquaternions, Catalogue.Biquaternions.basis, Catalogue.Quaternions, Catalogue.ComplexNumbers]}
+- {record: M001050, module: Catalogue.Biquaternions, declarations: [Catalogue.biquaternionMultiplication]}
+- {record: M001051, module: Catalogue.Biquaternions, declarations: [Catalogue.biquaternionSquaring]}
+- {record: M001052, module: Catalogue.Biquaternions, declarations: [Catalogue.biquaternionConjugation, Catalogue.quaternionConjugation]}
+- {record: M001053, module: Catalogue.Biquaternions, declarations: [Catalogue.biquaternionComplexConjugation, Catalogue.Hypercomplex.quaternionMap, Catalogue.complexConjugation]}
+- {record: M001054, module: Catalogue.Biquaternions, declarations: [Catalogue.biquaternionTotalConjugation, Catalogue.Hypercomplex.quaternionMap, Catalogue.complexConjugation, Catalogue.quaternionConjugation]}
+- {record: M001055, module: Catalogue.Biquaternions, declarations: [Catalogue.biquaternionNorm]}
+- {record: M001056, module: Catalogue.Biquaternions, declarations: [Catalogue.biquaternionInverse]}
+- {record: O000312, module: Catalogue.DualQuaternions, declarations: [Catalogue.DualQuaternions, Catalogue.DualQuaternions.basis, Catalogue.Quaternions, Catalogue.DualNumbers]}
+- {record: M001057, module: Catalogue.DualQuaternions, declarations: [Catalogue.dualQuaternionMultiplication]}
+- {record: M001058, module: Catalogue.DualQuaternions, declarations: [Catalogue.dualQuaternionSquaring]}
+- {record: M001059, module: Catalogue.DualQuaternions, declarations: [Catalogue.dualQuaternionConjugation, Catalogue.quaternionConjugation]}
+- {record: M001060, module: Catalogue.DualQuaternions, declarations: [Catalogue.dualQuaternionDualConjugation, Catalogue.Hypercomplex.quaternionMap, Catalogue.dualNumberConjugation]}
+- {record: M001061, module: Catalogue.DualQuaternions, declarations: [Catalogue.dualQuaternionCombinedConjugation, Catalogue.Hypercomplex.quaternionMap, Catalogue.dualNumberConjugation, Catalogue.quaternionConjugation]}
+- {record: M001062, module: Catalogue.DualQuaternions, declarations: [Catalogue.dualQuaternionNorm]}
+- {record: M001063, module: Catalogue.DualQuaternions, declarations: [Catalogue.dualQuaternionInverse, Catalogue.quaternionConjugation]}
+- {record: M001064, module: Catalogue.DualQuaternions, declarations: [Catalogue.dualQuaternionPointTransformation, Catalogue.quaternionConjugation, Catalogue.Quaternions.imPart]}
+- {record: M000037, module: Catalogue.Maps.QuaternionicInnerProduct, declarations: [Catalogue.quaternionicInnerProduct, Catalogue.QuaternionicInnerProduct.component, Catalogue.quaternionConjugation]}
+- {record: M000219, module: Catalogue.Maps.TwoCrossProductsWithACommonVector, declarations: [Catalogue.twoCrossProductsWithACommonVector]}
+- {record: M000011, module: Catalogue.Maps.PureQuaternionMultiplication, declarations: [Catalogue.pureQuaternionMultiplication, Catalogue.Quaternions.ofPure]}

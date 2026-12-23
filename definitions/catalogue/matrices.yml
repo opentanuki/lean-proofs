@@ -1,0 +1,115 @@
+# The Lean definition of each catalogue record of the share `matrices`: the module that
+# holds it and the full names of its declarations, with the main declaration first.
+- {record: O000326, module: Catalogue.HomogeneousTransformationMatrices, declarations: [Catalogue.HomogeneousTransformationMatrices, Catalogue.HomogeneousTransformationMatrices.basis]}
+- {record: M001117, module: Catalogue.HomogeneousTransformationMatrices, declarations: [Catalogue.homogeneousTransformationMultiplication]}
+- {record: M001118, module: Catalogue.HomogeneousTransformationMatrices, declarations: [Catalogue.homogeneousTransformationComposition, Catalogue.homogeneousMatrix]}
+- {record: M001119, module: Catalogue.HomogeneousTransformationMatrices, declarations: [Catalogue.homogeneousTransformationPointAction]}
+- {record: M001603, module: Catalogue.HomogeneousTransformationMatrices, declarations: [Catalogue.homogeneousTransformationInverse]}
+- {record: O000385, module: Catalogue.LinearizedPolynomialAlgebras, declarations: [Catalogue.LinearizedPolynomialAlgebras, Catalogue.LinearizedPolynomialAlgebras.basis, Catalogue.LinearizedPolynomialAlgebras.tensor]}
+- {record: M001388, module: Catalogue.LinearizedPolynomialAlgebras, declarations: [Catalogue.linearizedPolynomialComposition]}
+- {record: M001389, module: Catalogue.LinearizedPolynomialAlgebras, declarations: [Catalogue.linearizedPolynomialEvaluation, Catalogue.LinearizedPolynomialAlgebras.coeff, Catalogue.frobenius_pow_apply]}
+- {record: M001390, module: Catalogue.LinearizedPolynomialAlgebras, declarations: [Catalogue.gabidulinEncoding, Catalogue.frobenius_pow_apply]}
+- {record: M001109, module: Catalogue.Maps.BandMatrixMultiplication, declarations: [Catalogue.bandMatrixMultiplication, Catalogue.bandPositions]}
+- {record: M001108, module: Catalogue.Maps.BandMatrixVectorProduct, declarations: [Catalogue.bandMatrixVectorProduct, Catalogue.bandPositions]}
+- {record: M001104, module: Catalogue.Maps.CharacteristicPolynomial, declarations: [Catalogue.characteristicPolynomial]}
+- {record: M000203, module: Catalogue.Maps.DiagonalPlusSkewTimesDenseMatrixMultiplication, declarations: [Catalogue.diagonalPlusSkewTimesDenseMatrixMultiplication, Catalogue.diagonalPlusSkewTimesDenseMatrixMultiplication_apply, Catalogue.bilinearTensor_diagonalPlusSkewTimesDenseMatrixMultiplication]}
+- {record: M000223, module: Catalogue.Maps.DisplacementStructuredMatrixTimesDenseMatrix, declarations: [Catalogue.displacementStructuredMatrixTimesDenseMatrix, Catalogue.displacementStructuredMatrixTimesDenseMatrix_apply, Catalogue.sylvesterDisplacement, Catalogue.steinDisplacement]}
+- {record: M000213, module: Catalogue.Maps.GramProductOfADenseMatrix, declarations: [Catalogue.gramProductOfADenseMatrix, Catalogue.denseOfCoords, Catalogue.upperEntries]}
+- {record: M000217, module: Catalogue.Maps.GramProductOfADiagonalPlusSkewMatrix, declarations: [Catalogue.gramProductOfADiagonalPlusSkewMatrix, Catalogue.diagSkewOfCoords, Catalogue.upperEntries]}
+- {record: M000215, module: Catalogue.Maps.GramProductOfASymmetricMatrix, declarations: [Catalogue.gramProductOfASymmetricMatrix, Catalogue.symmetricOfCoords, Catalogue.upperEntries]}
+- {record: M000216, module: Catalogue.Maps.GramProductOfAZeroDiagonalSkewSymmetricMatrix, declarations: [Catalogue.gramProductOfAZeroDiagonalSkewSymmetricMatrix, Catalogue.skewOfCoords, Catalogue.upperEntries]}
+- {record: M000214, module: Catalogue.Maps.GramProductOfAnUpperTriangularMatrix, declarations: [Catalogue.gramProductOfAnUpperTriangularMatrix, Catalogue.upperOfCoords, Catalogue.upperEntries]}
+- {record: M000107, module: Catalogue.Maps.HankelMatrixVectorProduct, declarations: [Catalogue.hankelMatrixVectorProduct]}
+- {record: M001467, module: Catalogue.Maps.IteratedMatrixMultiplicationPolynomial, declarations: [Catalogue.iteratedMatrixMultiplicationPolynomial]}
+- {record: M001102, module: Catalogue.Maps.KroneckerProduct, declarations: [Catalogue.kroneckerProduct, Catalogue.kroneckerProduct_apply]}
+- {record: M001107, module: Catalogue.Maps.LdlFactorization, declarations: [Catalogue.ldlFactorization, Catalogue.borderedMinor, Catalogue.leadingMinor, Catalogue.symmetricOfCoords, Catalogue.lowerEntries]}
+- {record: M001106, module: Catalogue.Maps.LuFactorization, declarations: [Catalogue.luFactorization, Catalogue.borderedMinor, Catalogue.leadingMinor]}
+- {record: M001101, module: Catalogue.Maps.MatrixAdjugate, declarations: [Catalogue.matrixAdjugate, Catalogue.matrixAdjugate_eq]}
+- {record: M000635, module: Catalogue.Maps.MatrixCommutator, declarations: [Catalogue.matrixCommutator]}
+- {record: M000102, module: Catalogue.Maps.MatrixMultiplicationOneLayerBoundary, declarations: [Catalogue.matrixMultiplicationOneLayerBoundary]}
+- {record: M000222, module: Catalogue.Maps.MatrixMultiplicationWithFixedSparsityPatterns, declarations: [Catalogue.matrixMultiplicationWithFixedSparsityPatterns, Catalogue.sparsityOutputPositions, Catalogue.rowMajorPositions]}
+- {record: M001100, module: Catalogue.Maps.MatrixPermanent, declarations: [Catalogue.matrixPermanent, Catalogue.matrixPermanent_eq]}
+- {record: M001468, module: Catalogue.Maps.MatrixPower, declarations: [Catalogue.matrixPower]}
+- {record: M000221, module: Catalogue.Maps.MatrixProductsWithARowSwappedFactor, declarations: [Catalogue.matrixProductsWithARowSwappedFactor]}
+- {record: M000634, module: Catalogue.Maps.MatrixSquaring, declarations: [Catalogue.matrixSquaring, Catalogue.matrixSquaring_eq]}
+- {record: M000637, module: Catalogue.Maps.MatrixTrace, declarations: [Catalogue.matrixTrace]}
+- {record: M000636, module: Catalogue.Maps.MatrixTranspose, declarations: [Catalogue.matrixTranspose]}
+- {record: M000103, module: Catalogue.Maps.MatrixWeightedOneLayerBoundary, declarations: [Catalogue.matrixWeightedOneLayerBoundary]}
+- {record: M000109, module: Catalogue.Maps.MultilevelStructuredMatrixVectorProduct, declarations: [Catalogue.multilevelStructuredMatrixVectorProduct, Catalogue.mixedRadixDigit]}
+- {record: M000220, module: Catalogue.Maps.OuterProductAndIndependentInnerProduct, declarations: [Catalogue.outerProductAndIndependentInnerProduct]}
+- {record: M000111, module: Catalogue.Maps.Permanent3Polarization, declarations: [Catalogue.permanent3Polarization, Catalogue.permanent3Polarization_comm]}
+- {record: M000212, module: Catalogue.Maps.ProductOfTwoDiagonalPlusSkewMatrices, declarations: [Catalogue.productOfTwoDiagonalPlusSkewMatrices, Catalogue.productOfTwoDiagonalPlusSkewMatrices_apply, Catalogue.bilinearTensor_productOfTwoDiagonalPlusSkewMatrices]}
+- {record: M000208, module: Catalogue.Maps.ProductOfTwoSymmetricMatrices, declarations: [Catalogue.productOfTwoSymmetricMatrices, Catalogue.productOfTwoSymmetricMatrices_apply, Catalogue.bilinearTensor_productOfTwoSymmetricMatrices]}
+- {record: M000211, module: Catalogue.Maps.ProductOfTwoZeroDiagonalSkewSymmetricMatrices, declarations: [Catalogue.productOfTwoZeroDiagonalSkewSymmetricMatrices, Catalogue.productOfTwoZeroDiagonalSkewSymmetricMatrices_apply, Catalogue.bilinearTensor_productOfTwoZeroDiagonalSkewSymmetricMatrices]}
+- {record: M000104, module: Catalogue.Maps.SparseMatrixVectorProduct, declarations: [Catalogue.sparseMatrixVectorProduct, Catalogue.sparseMatrixVectorProduct_apply, Catalogue.sparseMatVecTensor]}
+- {record: M000105, module: Catalogue.Maps.SymmetricMatrixVectorProduct, declarations: [Catalogue.symmetricMatrixVectorProduct, Catalogue.symmetricMatrixVectorProduct_apply, Catalogue.upperCoord]}
+- {record: M000201, module: Catalogue.Maps.SymmetricTimesDenseMatrixMultiplication, declarations: [Catalogue.symmetricTimesDenseMatrixMultiplication, Catalogue.symmetricTimesDenseMatrixMultiplication_apply, Catalogue.bilinearTensor_symmetricTimesDenseMatrixMultiplication]}
+- {record: M000210, module: Catalogue.Maps.SymmetricTimesDiagonalPlusSkewMatrixMultiplication, declarations: [Catalogue.symmetricTimesDiagonalPlusSkewMatrixMultiplication, Catalogue.symmetricTimesDiagonalPlusSkewMatrixMultiplication_apply, Catalogue.bilinearTensor_symmetricTimesDiagonalPlusSkewMatrixMultiplication]}
+- {record: M000209, module: Catalogue.Maps.SymmetricTimesZeroDiagonalSkewSymmetricMatrixMultiplication, declarations: [Catalogue.symmetricTimesZeroDiagonalSkewSymmetricMatrixMultiplication, Catalogue.symmetricTimesZeroDiagonalSkewSymmetricMatrixMultiplication_apply, Catalogue.bilinearTensor_symmetricTimesZeroDiagonalSkewSymmetricMatrixMultiplication]}
+- {record: M000106, module: Catalogue.Maps.ToeplitzMatrixVectorProduct, declarations: [Catalogue.toeplitzMatrixVectorProduct]}
+- {record: M000108, module: Catalogue.Maps.ToeplitzPlusHankelMatrixVectorProduct, declarations: [Catalogue.toeplitzPlusHankelMatrixVectorProduct]}
+- {record: M000218, module: Catalogue.Maps.ToeplitzTimesDenseMatrixMultiplication, declarations: [Catalogue.toeplitzTimesDenseMatrixMultiplication]}
+- {record: M001111, module: Catalogue.Maps.TridiagonalMatrixMultiplication, declarations: [Catalogue.tridiagonalMatrixMultiplication, Catalogue.bandPositions]}
+- {record: M001110, module: Catalogue.Maps.TridiagonalMatrixVectorProduct, declarations: [Catalogue.tridiagonalMatrixVectorProduct, Catalogue.bandPositions]}
+- {record: M000200, module: Catalogue.Maps.UpperTriangularTimesDenseMatrixMultiplication, declarations: [Catalogue.upperTriangularTimesDenseMatrixMultiplication, Catalogue.upperTriangularTimesDenseMatrixMultiplication_apply, Catalogue.bilinearTensor_upperTriangularTimesDenseMatrixMultiplication]}
+- {record: M000207, module: Catalogue.Maps.UpperTriangularTimesDiagonalPlusSkewMatrixMultiplication, declarations: [Catalogue.upperTriangularTimesDiagonalPlusSkewMatrixMultiplication, Catalogue.upperTriangularTimesDiagonalPlusSkewMatrixMultiplication_apply, Catalogue.bilinearTensor_upperTriangularTimesDiagonalPlusSkewMatrixMultiplication]}
+- {record: M000204, module: Catalogue.Maps.UpperTriangularTimesLowerTriangularMatrixMultiplication, declarations: [Catalogue.upperTriangularTimesLowerTriangularMatrixMultiplication, Catalogue.upperTriangularTimesLowerTriangularMatrixMultiplication_apply, Catalogue.bilinearTensor_upperTriangularTimesLowerTriangularMatrixMultiplication]}
+- {record: M000205, module: Catalogue.Maps.UpperTriangularTimesSymmetricMatrixMultiplication, declarations: [Catalogue.upperTriangularTimesSymmetricMatrixMultiplication, Catalogue.upperTriangularTimesSymmetricMatrixMultiplication_apply, Catalogue.bilinearTensor_upperTriangularTimesSymmetricMatrixMultiplication]}
+- {record: M000206, module: Catalogue.Maps.UpperTriangularTimesZeroDiagonalSkewSymmetricMatrixMultiplication, declarations: [Catalogue.upperTriangularTimesZeroDiagonalSkewSymmetricMatrixMultiplication, Catalogue.upperTriangularTimesZeroDiagonalSkewSymmetricMatrixMultiplication_apply, Catalogue.bilinearTensor_upperTriangularTimesZeroDiagonalSkewSymmetricMatrixMultiplication]}
+- {record: M000110, module: Catalogue.Maps.VandermondeMatrixVectorProduct, declarations: [Catalogue.vandermondeMatrixVectorProduct]}
+- {record: M000202, module: Catalogue.Maps.ZeroDiagonalSkewSymmetricTimesDenseMatrixMultiplication, declarations: [Catalogue.zeroDiagonalSkewSymmetricTimesDenseMatrixMultiplication, Catalogue.zeroDiagonalSkewSymmetricTimesDenseMatrixMultiplication_apply, Catalogue.bilinearTensor_zeroDiagonalSkewSymmetricTimesDenseMatrixMultiplication]}
+- {record: O000105, module: Catalogue.MatrixAlgebrasOverFieldExtensions, declarations: [Catalogue.MatrixAlgebrasOverFieldExtensions, Catalogue.MatrixAlgebrasOverFieldExtensions.basis, Catalogue.matrixBasisOver]}
+- {record: M000040, module: Catalogue.MatrixAlgebrasOverFieldExtensions, declarations: [Catalogue.matrixTransposeOverFieldExtensions]}
+- {record: M000041, module: Catalogue.MatrixAlgebrasOverFieldExtensions, declarations: [Catalogue.matrixTraceOverFieldExtensions]}
+- {record: M000304, module: Catalogue.MatrixAlgebrasOverFieldExtensions, declarations: [Catalogue.matrixMultiplicationOverFieldExtensions]}
+- {record: M000651, module: Catalogue.MatrixAlgebrasOverFieldExtensions, declarations: [Catalogue.matrixSquaringOverFieldExtensions]}
+- {record: M000652, module: Catalogue.MatrixAlgebrasOverFieldExtensions, declarations: [Catalogue.matrixCommutatorOverFieldExtensions]}
+- {record: M000653, module: Catalogue.MatrixAlgebrasOverFieldExtensions, declarations: [Catalogue.matrixDeterminantOverFieldExtensions, Catalogue.quotientDeterminant, Catalogue.quotientMatrixOfCoords, Catalogue.mapQuotientBasis]}
+- {record: M000654, module: Catalogue.MatrixAlgebrasOverFieldExtensions, declarations: [Catalogue.matrixInverseOverFieldExtensions, Catalogue.quotientInverse, Catalogue.quotientInverseAt, Catalogue.quotientMatrixOfCoords, Catalogue.mapQuotientBasis]}
+- {record: O000410, module: Catalogue.MatrixAlgebrasOverQuaternions, declarations: [Catalogue.MatrixAlgebrasOverQuaternions, Catalogue.MatrixAlgebrasOverQuaternions.basis, Catalogue.matrixBasisOver]}
+- {record: M001550, module: Catalogue.MatrixAlgebrasOverQuaternions, declarations: [Catalogue.quaternionMatrixMultiplication]}
+- {record: M001551, module: Catalogue.MatrixAlgebrasOverQuaternions, declarations: [Catalogue.quaternionMatrixVectorProduct, Catalogue.quaternionMatrixVectorProduct_apply]}
+- {record: M001552, module: Catalogue.MatrixAlgebrasOverQuaternions, declarations: [Catalogue.quaternionMatrixConjugateTranspose]}
+- {record: M001553, module: Catalogue.MatrixAlgebrasOverQuaternions, declarations: [Catalogue.quaternionMatrixInverse, Catalogue.quaternionMatrixInverseAt, Catalogue.quaternionLeftMultiplicationMatrix]}
+- {record: O000104, module: Catalogue.MatrixAlgebrasOverTruncatedPolynomialRings, declarations: [Catalogue.MatrixAlgebrasOverTruncatedPolynomialRings, Catalogue.MatrixAlgebrasOverTruncatedPolynomialRings.basis, Catalogue.TruncatedCoefficients, Catalogue.TruncatedCoefficients.basis, Catalogue.matrixBasisOver]}
+- {record: M000038, module: Catalogue.MatrixAlgebrasOverTruncatedPolynomialRings, declarations: [Catalogue.matrixTransposeOverTruncatedPolynomials]}
+- {record: M000039, module: Catalogue.MatrixAlgebrasOverTruncatedPolynomialRings, declarations: [Catalogue.matrixTraceOverTruncatedPolynomials, Catalogue.TruncatedCoefficients.basis]}
+- {record: M000303, module: Catalogue.MatrixAlgebrasOverTruncatedPolynomialRings, declarations: [Catalogue.matrixMultiplicationOverTruncatedPolynomials]}
+- {record: M000647, module: Catalogue.MatrixAlgebrasOverTruncatedPolynomialRings, declarations: [Catalogue.matrixSquaringOverTruncatedPolynomials]}
+- {record: M000648, module: Catalogue.MatrixAlgebrasOverTruncatedPolynomialRings, declarations: [Catalogue.matrixCommutatorOverTruncatedPolynomials]}
+- {record: M000649, module: Catalogue.MatrixAlgebrasOverTruncatedPolynomialRings, declarations: [Catalogue.matrixDeterminantOverTruncatedPolynomials, Catalogue.quotientDeterminant, Catalogue.quotientMatrixOfCoords, Catalogue.mapQuotientBasis]}
+- {record: M000650, module: Catalogue.MatrixAlgebrasOverTruncatedPolynomialRings, declarations: [Catalogue.matrixInverseOverTruncatedPolynomials, Catalogue.quotientInverse, Catalogue.quotientInverseAt, Catalogue.quotientMatrixOfCoords, Catalogue.mapQuotientBasis]}
+- {record: O000107, module: Catalogue.PrimaryMatrixCentralizerAlgebras, declarations: [Catalogue.PrimaryMatrixCentralizerAlgebras, Catalogue.PrimaryMatrixCentralizerAlgebras.basis, Catalogue.PrimaryMatrixCentralizerAlgebras.tensor, Catalogue.PrimaryMatrixCentralizerAlgebras.indices, Catalogue.PrimaryMatrixCentralizerAlgebras.length_indices]}
+- {record: M000306, module: Catalogue.PrimaryMatrixCentralizerAlgebras, declarations: [Catalogue.primaryMatrixCentralizerMultiplication]}
+- {record: M000657, module: Catalogue.PrimaryMatrixCentralizerAlgebras, declarations: [Catalogue.primaryMatrixCentralizerSquaring]}
+- {record: M000658, module: Catalogue.PrimaryMatrixCentralizerAlgebras, declarations: [Catalogue.primaryMatrixCentralizerCommutator]}
+- {record: O000106, module: Catalogue.ProductsOfMatrixAlgebras, declarations: [Catalogue.ProductsOfMatrixAlgebras, Catalogue.ProductsOfMatrixAlgebras.basis, Catalogue.ProductsOfMatrixAlgebras.basis_apply, Catalogue.ProductsOfMatrixAlgebras.basis_repr]}
+- {record: M000101, module: Catalogue.ProductsOfMatrixAlgebras, declarations: [Catalogue.simultaneousMatrixMultiplication]}
+- {record: M000305, module: Catalogue.ProductsOfMatrixAlgebras, declarations: [Catalogue.multiplicationInProductsOfMatrixAlgebras]}
+- {record: M000655, module: Catalogue.ProductsOfMatrixAlgebras, declarations: [Catalogue.squaringInProductsOfMatrixAlgebras]}
+- {record: M000656, module: Catalogue.ProductsOfMatrixAlgebras, declarations: [Catalogue.commutatorInProductsOfMatrixAlgebras]}
+- {record: M001000, module: Catalogue.ProductsOfMatrixAlgebras, declarations: [Catalogue.simultaneousMatrixMultiplicationPowerSide, Catalogue.simultaneousMatrixMultiplication]}
+- {record: M001001, module: Catalogue.ProductsOfMatrixAlgebras, declarations: [Catalogue.multiplicationInProductsOfScalarAnd2x2MatrixAlgebras, Catalogue.scalarAndTwoByTwoSizes, Catalogue.sum_scalarAndTwoByTwoSizes]}
+- {record: O000234, module: Catalogue.QuasiassociativeMatrixMutations, declarations: [Catalogue.QuasiassociativeMatrixMutations, Catalogue.QuasiassociativeMatrixMutations.basis, Catalogue.QuasiassociativeMatrixMutations.tensor, Catalogue.QuasiassociativeMatrixMutations.toMatrix_mul, Catalogue.QuasiassociativeMatrixMutations.identity, Catalogue.QuasiassociativeMatrixMutations.identity_mul, Catalogue.QuasiassociativeMatrixMutations.mul_identity]}
+- {record: M000484, module: Catalogue.QuasiassociativeMatrixMutations, declarations: [Catalogue.mutatedMatrixProduct]}
+- {record: M000742, module: Catalogue.QuasiassociativeMatrixMutations, declarations: [Catalogue.mutatedMatrixSquaring]}
+- {record: M000743, module: Catalogue.QuasiassociativeMatrixMutations, declarations: [Catalogue.mutatedMatrixCommutator]}
+- {record: M000744, module: Catalogue.QuasiassociativeMatrixMutations, declarations: [Catalogue.mutatedMatrixAssociator]}
+- {record: O000108, module: Catalogue.SandwichMatrixAlgebras, declarations: [Catalogue.SandwichMatrixAlgebras, Catalogue.SandwichMatrixAlgebras.basis, Catalogue.SandwichMatrixAlgebras.tensor, Catalogue.SandwichMatrixAlgebras.toMatrix_mul, Catalogue.SandwichMatrixAlgebras.instNonUnitalRing, Catalogue.SandwichMatrixAlgebras.not_exists_identity]}
+- {record: M000307, module: Catalogue.SandwichMatrixAlgebras, declarations: [Catalogue.sandwichMatrixMultiplication]}
+- {record: M000659, module: Catalogue.SandwichMatrixAlgebras, declarations: [Catalogue.sandwichMatrixSquaring]}
+- {record: M000660, module: Catalogue.SandwichMatrixAlgebras, declarations: [Catalogue.sandwichMatrixCommutator]}
+- {record: O000102, module: Catalogue.StrictlyUpperTriangularMatrixAlgebras, declarations: [Catalogue.StrictlyUpperTriangularMatrixAlgebras, Catalogue.StrictlyUpperTriangularMatrixAlgebras.basis, Catalogue.strictlyUpperTriangularSubalgebra, Catalogue.strictCoord, Catalogue.StrictlyUpperTriangularMatrixAlgebras.basis_apply, Catalogue.StrictlyUpperTriangularMatrixAlgebras.basis_mul_basis]}
+- {record: M000301, module: Catalogue.StrictlyUpperTriangularMatrixAlgebras, declarations: [Catalogue.strictlyUpperTriangularMatrixMultiplication]}
+- {record: M000643, module: Catalogue.StrictlyUpperTriangularMatrixAlgebras, declarations: [Catalogue.strictlyUpperTriangularMatrixSquaring]}
+- {record: M000644, module: Catalogue.StrictlyUpperTriangularMatrixAlgebras, declarations: [Catalogue.strictlyUpperTriangularMatrixCommutator]}
+- {record: O000103, module: Catalogue.TwoBlockUpperTriangularMatrixAlgebras, declarations: [Catalogue.TwoBlockUpperTriangularMatrixAlgebras, Catalogue.TwoBlockUpperTriangularMatrixAlgebras.basis, Catalogue.twoBlockPattern, Catalogue.twoBlockCoord, Catalogue.length_twoBlockPositions, Catalogue.TwoBlockUpperTriangularMatrixAlgebras.basis_apply]}
+- {record: M000302, module: Catalogue.TwoBlockUpperTriangularMatrixAlgebras, declarations: [Catalogue.twoBlockUpperTriangularMatrixMultiplication]}
+- {record: M000645, module: Catalogue.TwoBlockUpperTriangularMatrixAlgebras, declarations: [Catalogue.twoBlockUpperTriangularMatrixSquaring]}
+- {record: M000646, module: Catalogue.TwoBlockUpperTriangularMatrixAlgebras, declarations: [Catalogue.twoBlockUpperTriangularMatrixCommutator]}
+- {record: O000101, module: Catalogue.UpperTriangularMatrixAlgebras, declarations: [Catalogue.UpperTriangularMatrixAlgebras, Catalogue.UpperTriangularMatrixAlgebras.basis, Catalogue.upperCoord, Catalogue.UpperTriangularMatrixAlgebras.basis_apply, Catalogue.UpperTriangularMatrixAlgebras.basis_mul_basis]}
+- {record: M000300, module: Catalogue.UpperTriangularMatrixAlgebras, declarations: [Catalogue.upperTriangularMatrixMultiplication]}
+- {record: M000640, module: Catalogue.UpperTriangularMatrixAlgebras, declarations: [Catalogue.upperTriangularMatrixSquaring]}
+- {record: M000641, module: Catalogue.UpperTriangularMatrixAlgebras, declarations: [Catalogue.upperTriangularMatrixCommutator]}
+- {record: M000642, module: Catalogue.UpperTriangularMatrixAlgebras, declarations: [Catalogue.upperTriangularMatrixInverse, Catalogue.upperOfCoords, Catalogue.upperEntries]}
+- {record: M001105, module: Catalogue.UpperTriangularMatrixAlgebras, declarations: [Catalogue.triangularSolve, Catalogue.upperOfCoords, Catalogue.denseOfCoords]}

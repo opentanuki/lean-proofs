@@ -1,0 +1,114 @@
+# The Lean definitions of the records of the combinatorial share: the module that holds each
+# record and the full names of its declarations, with the main declaration first. Shared
+# definitions such as `Catalogue.ListMonoid` and `Catalogue.pmul` are in
+# `Catalogue.Support.Combinatorial`, and the checks of each module are in `Catalogue.Tests`.
+- {record: O000286, module: Catalogue.BooleanUnionSemilatticeAlgebras, declarations: [Catalogue.BooleanUnionSemilatticeAlgebras, Catalogue.BooleanUnionSemilatticeAlgebras.basis, Catalogue.BooleanUnionSemilatticeAlgebras.monoid]}
+- {record: M000536, module: Catalogue.BooleanUnionSemilatticeAlgebras, declarations: [Catalogue.booleanSemilatticeMultiplication]}
+- {record: M000872, module: Catalogue.BooleanUnionSemilatticeAlgebras, declarations: [Catalogue.booleanSemilatticeSquaring]}
+- {record: M000911, module: Catalogue.BooleanUnionSemilatticeAlgebras, declarations: [Catalogue.booleanSemilatticeFourierTransform]}
+- {record: O000296, module: Catalogue.FullTransformationMonoidAlgebras, declarations: [Catalogue.FullTransformationMonoidAlgebras, Catalogue.FullTransformationMonoidAlgebras.basis, Catalogue.FullTransformationMonoidAlgebras.monoid, Catalogue.FullTransformationMonoidAlgebras.IsTotal]}
+- {record: M000546, module: Catalogue.FullTransformationMonoidAlgebras, declarations: [Catalogue.fullTransformationMonoidMultiplication]}
+- {record: M000891, module: Catalogue.FullTransformationMonoidAlgebras, declarations: [Catalogue.fullTransformationMonoidSquaring]}
+- {record: M000892, module: Catalogue.FullTransformationMonoidAlgebras, declarations: [Catalogue.fullTransformationMonoidCommutator]}
+- {record: O000295, module: Catalogue.PartialTransformationMonoidAlgebras, declarations: [Catalogue.PartialTransformationMonoidAlgebras, Catalogue.PartialTransformationMonoidAlgebras.basis, Catalogue.PartialTransformationMonoidAlgebras.monoid, Catalogue.PartialTransformationMonoidAlgebras.Admissible]}
+- {record: M000545, module: Catalogue.PartialTransformationMonoidAlgebras, declarations: [Catalogue.partialTransformationMonoidMultiplication]}
+- {record: M000889, module: Catalogue.PartialTransformationMonoidAlgebras, declarations: [Catalogue.partialTransformationMonoidSquaring]}
+- {record: M000890, module: Catalogue.PartialTransformationMonoidAlgebras, declarations: [Catalogue.partialTransformationMonoidCommutator]}
+- {record: O000287, module: Catalogue.CatalanMonoidAlgebras, declarations: [Catalogue.CatalanMonoidAlgebras, Catalogue.CatalanMonoidAlgebras.basis, Catalogue.CatalanMonoidAlgebras.monoid, Catalogue.CatalanMonoidAlgebras.IsCatalan]}
+- {record: M000537, module: Catalogue.CatalanMonoidAlgebras, declarations: [Catalogue.catalanMonoidMultiplication]}
+- {record: M000873, module: Catalogue.CatalanMonoidAlgebras, declarations: [Catalogue.catalanMonoidSquaring]}
+- {record: M000874, module: Catalogue.CatalanMonoidAlgebras, declarations: [Catalogue.catalanMonoidCommutator]}
+- {record: O000288, module: Catalogue.RookMonoidAlgebras, declarations: [Catalogue.RookMonoidAlgebras, Catalogue.RookMonoidAlgebras.basis, Catalogue.RookMonoidAlgebras.monoid, Catalogue.RookMonoidAlgebras.IsInjective]}
+- {record: M000538, module: Catalogue.RookMonoidAlgebras, declarations: [Catalogue.rookMonoidMultiplication]}
+- {record: M000875, module: Catalogue.RookMonoidAlgebras, declarations: [Catalogue.rookMonoidSquaring]}
+- {record: M000876, module: Catalogue.RookMonoidAlgebras, declarations: [Catalogue.rookMonoidCommutator]}
+- {record: M000912, module: Catalogue.RookMonoidAlgebras, declarations: [Catalogue.rookMonoidAntiInvolution]}
+- {record: O000289, module: Catalogue.PlanarRookMonoidAlgebras, declarations: [Catalogue.PlanarRookMonoidAlgebras, Catalogue.PlanarRookMonoidAlgebras.basis, Catalogue.PlanarRookMonoidAlgebras.monoid, Catalogue.PlanarRookMonoidAlgebras.IsPlanar]}
+- {record: M000539, module: Catalogue.PlanarRookMonoidAlgebras, declarations: [Catalogue.planarRookMonoidMultiplication]}
+- {record: M000877, module: Catalogue.PlanarRookMonoidAlgebras, declarations: [Catalogue.planarRookMonoidSquaring]}
+- {record: M000878, module: Catalogue.PlanarRookMonoidAlgebras, declarations: [Catalogue.planarRookMonoidCommutator]}
+- {record: M000913, module: Catalogue.PlanarRookMonoidAlgebras, declarations: [Catalogue.planarRookMonoidAntiInvolution]}
+- {record: O000290, module: Catalogue.PartialRotationMonoidAlgebras, declarations: [Catalogue.PartialRotationMonoidAlgebras, Catalogue.PartialRotationMonoidAlgebras.basis, Catalogue.PartialRotationMonoidAlgebras.monoid, Catalogue.PartialRotationMonoidAlgebras.IsRotation]}
+- {record: M000540, module: Catalogue.PartialRotationMonoidAlgebras, declarations: [Catalogue.partialRotationMonoidMultiplication]}
+- {record: M000879, module: Catalogue.PartialRotationMonoidAlgebras, declarations: [Catalogue.partialRotationMonoidSquaring]}
+- {record: M000880, module: Catalogue.PartialRotationMonoidAlgebras, declarations: [Catalogue.partialRotationMonoidCommutator]}
+- {record: M000914, module: Catalogue.PartialRotationMonoidAlgebras, declarations: [Catalogue.partialRotationMonoidAntiInvolution]}
+- {record: M000900, module: Catalogue.Maps.TemperleyLiebAntiInvolution, declarations: [Catalogue.temperleyLiebAntiInvolution, Catalogue.TemperleyLiebAlgebras.mirror, Catalogue.TemperleyLiebAlgebras.mirrorPoint]}
+- {record: M000801, module: Catalogue.Maps.TemperleyLiebCommutator, declarations: [Catalogue.temperleyLiebCommutator]}
+- {record: O000259, module: Catalogue.BrauerAlgebras, declarations: [Catalogue.BrauerAlgebras, Catalogue.BrauerAlgebras.basis, Catalogue.BrauerAlgebras.tensor, Catalogue.BrauerAlgebras.diagram, Catalogue.BrauerAlgebras.diagrams, Catalogue.BrauerAlgebras.partnerList, Catalogue.BrauerAlgebras.matchingsAux]}
+- {record: M000509, module: Catalogue.BrauerAlgebras, declarations: [Catalogue.brauerMultiplication]}
+- {record: M000804, module: Catalogue.BrauerAlgebras, declarations: [Catalogue.brauerSquaring]}
+- {record: M000805, module: Catalogue.BrauerAlgebras, declarations: [Catalogue.brauerCommutator]}
+- {record: M000902, module: Catalogue.BrauerAlgebras, declarations: [Catalogue.brauerAntiInvolution]}
+- {record: O000258, module: Catalogue.MotzkinAlgebras, declarations: [Catalogue.MotzkinAlgebras, Catalogue.MotzkinAlgebras.basis, Catalogue.MotzkinAlgebras.tensor, Catalogue.MotzkinAlgebras.diagram, Catalogue.MotzkinAlgebras.stack, Catalogue.MotzkinAlgebras.follow, Catalogue.MotzkinAlgebras.loops, Catalogue.MotzkinAlgebras.loopMin, Catalogue.MotzkinAlgebras.words, Catalogue.MotzkinAlgebras.wordLE, Catalogue.MotzkinAlgebras.wordsAux, Catalogue.MotzkinAlgebras.diagramOfWord, Catalogue.MotzkinAlgebras.arcsAux, Catalogue.motzkinNumber]}
+- {record: M000508, module: Catalogue.MotzkinAlgebras, declarations: [Catalogue.motzkinMultiplication]}
+- {record: M000802, module: Catalogue.MotzkinAlgebras, declarations: [Catalogue.motzkinSquaring]}
+- {record: M000803, module: Catalogue.MotzkinAlgebras, declarations: [Catalogue.motzkinCommutator]}
+- {record: M000901, module: Catalogue.MotzkinAlgebras, declarations: [Catalogue.motzkinAntiInvolution]}
+- {record: O000260, module: Catalogue.PartitionAlgebras, declarations: [Catalogue.PartitionAlgebras, Catalogue.PartitionAlgebras.basis, Catalogue.PartitionAlgebras.tensor, Catalogue.PartitionAlgebras.diagram, Catalogue.PartitionAlgebras.diagrams, Catalogue.PartitionAlgebras.rgsAux, Catalogue.PartitionAlgebras.stack, Catalogue.PartitionAlgebras.middleComponents, Catalogue.PartitionAlgebras.outerLabels, Catalogue.PartitionAlgebras.components, Catalogue.PartitionAlgebras.linked, Catalogue.PartitionAlgebras.normalize]}
+- {record: M000510, module: Catalogue.PartitionAlgebras, declarations: [Catalogue.partitionAlgebraMultiplication]}
+- {record: M000806, module: Catalogue.PartitionAlgebras, declarations: [Catalogue.partitionAlgebraSquaring]}
+- {record: M000807, module: Catalogue.PartitionAlgebras, declarations: [Catalogue.partitionAlgebraCommutator]}
+- {record: M000903, module: Catalogue.PartitionAlgebras, declarations: [Catalogue.partitionAlgebraAntiInvolution, Catalogue.PartitionAlgebras.mirror]}
+- {record: O000285, module: Catalogue.IncidenceAlgebrasPreorders, declarations: [Catalogue.IncidenceAlgebrasPreorders, Catalogue.IncidenceAlgebrasPreorders.basis, Catalogue.IncidenceAlgebrasPreorders.subalgebra, Catalogue.IncidenceAlgebrasPreorders.pairs, Catalogue.IncidenceAlgebrasPreorders.equivFun, Catalogue.IncidenceAlgebrasPreorders.pairIndex]}
+- {record: M000535, module: Catalogue.IncidenceAlgebrasPreorders, declarations: [Catalogue.preorderIncidenceMultiplication]}
+- {record: M000869, module: Catalogue.IncidenceAlgebrasPreorders, declarations: [Catalogue.preorderIncidenceSquaring]}
+- {record: M000870, module: Catalogue.IncidenceAlgebrasPreorders, declarations: [Catalogue.preorderIncidenceCommutator]}
+- {record: M000871, module: Catalogue.IncidenceAlgebrasPreorders, declarations: [Catalogue.preorderIncidenceInverse, Catalogue.IncidenceAlgebrasPreorders.pairIndex]}
+- {record: M001004, module: Catalogue.IncidenceAlgebrasPreorders, declarations: [Catalogue.booleanLatticeIncidenceMultiplication, Catalogue.IncidenceAlgebrasPreorders.subsetRel]}
+- {record: O000283, module: Catalogue.HammingSchemeBoseMesnerAlgebras, declarations: [Catalogue.HammingSchemeBoseMesnerAlgebras, Catalogue.HammingSchemeBoseMesnerAlgebras.basis, Catalogue.HammingSchemeBoseMesnerAlgebras.tensor, Catalogue.HammingSchemeBoseMesnerAlgebras.intersectionNumber, Catalogue.HammingSchemeBoseMesnerAlgebras.dist, Catalogue.HammingSchemeBoseMesnerAlgebras.wordAt]}
+- {record: M000533, module: Catalogue.HammingSchemeBoseMesnerAlgebras, declarations: [Catalogue.hammingBoseMesnerMultiplication]}
+- {record: M000866, module: Catalogue.HammingSchemeBoseMesnerAlgebras, declarations: [Catalogue.hammingBoseMesnerSquaring]}
+- {record: M000908, module: Catalogue.HammingSchemeBoseMesnerAlgebras, declarations: [Catalogue.hammingBoseMesnerHadamardProduct]}
+- {record: M000909, module: Catalogue.HammingSchemeBoseMesnerAlgebras, declarations: [Catalogue.hammingBoseMesnerFourierTransform, Catalogue.HammingSchemeBoseMesnerAlgebras.krawtchouk]}
+- {record: O000284, module: Catalogue.HammingTerwilligerAlgebras, declarations: [Catalogue.HammingTerwilligerAlgebras, Catalogue.HammingTerwilligerAlgebras.basis, Catalogue.HammingTerwilligerAlgebras.tensor, Catalogue.HammingTerwilligerAlgebras.structureConstant, Catalogue.HammingTerwilligerAlgebras.representative, Catalogue.HammingTerwilligerAlgebras.quads, Catalogue.HammingTerwilligerAlgebras.wordPairs, Catalogue.HammingTerwilligerAlgebras.params, Catalogue.HammingTerwilligerAlgebras.suppSize]}
+- {record: M000534, module: Catalogue.HammingTerwilligerAlgebras, declarations: [Catalogue.hammingTerwilligerMultiplication]}
+- {record: M000867, module: Catalogue.HammingTerwilligerAlgebras, declarations: [Catalogue.hammingTerwilligerSquaring]}
+- {record: M000868, module: Catalogue.HammingTerwilligerAlgebras, declarations: [Catalogue.hammingTerwilligerCommutator]}
+- {record: M000910, module: Catalogue.HammingTerwilligerAlgebras, declarations: [Catalogue.hammingTerwilligerAntiInvolution]}
+- {record: O000263, module: Catalogue.SchurAlgebras, declarations: [Catalogue.SchurAlgebras, Catalogue.SchurAlgebras.basis, Catalogue.SchurAlgebras.tensor, Catalogue.SchurAlgebras.structureConstant, Catalogue.SchurAlgebras.representative, Catalogue.SchurAlgebras.matrices, Catalogue.SchurAlgebras.orbitMatrix]}
+- {record: M000513, module: Catalogue.SchurAlgebras, declarations: [Catalogue.schurAlgebraMultiplication]}
+- {record: M000812, module: Catalogue.SchurAlgebras, declarations: [Catalogue.schurAlgebraSquaring]}
+- {record: M000813, module: Catalogue.SchurAlgebras, declarations: [Catalogue.schurAlgebraCommutator]}
+- {record: M000906, module: Catalogue.SchurAlgebras, declarations: [Catalogue.schurAlgebraAntiInvolution, Catalogue.SchurAlgebras.transpose]}
+- {record: O000262, module: Catalogue.NilcoxeterAlgebras, declarations: [Catalogue.NilcoxeterAlgebras, Catalogue.NilcoxeterAlgebras.basis, Catalogue.NilcoxeterAlgebras.tensor, Catalogue.NilcoxeterAlgebras.instRing, Catalogue.NilcoxeterAlgebras.instAlgebra]}
+- {record: M000512, module: Catalogue.NilcoxeterAlgebras, declarations: [Catalogue.nilcoxeterMultiplication]}
+- {record: M000810, module: Catalogue.NilcoxeterAlgebras, declarations: [Catalogue.nilcoxeterSquaring]}
+- {record: M000811, module: Catalogue.NilcoxeterAlgebras, declarations: [Catalogue.nilcoxeterCommutator]}
+- {record: M000905, module: Catalogue.NilcoxeterAlgebras, declarations: [Catalogue.nilcoxeterAntiInvolution]}
+- {record: O000261, module: Catalogue.IwahoriHeckeAlgebras, declarations: [Catalogue.IwahoriHeckeAlgebras, Catalogue.IwahoriHeckeAlgebras.basis, Catalogue.IwahoriHeckeAlgebras.tensor, Catalogue.IwahoriHeckeAlgebras.leftAction, Catalogue.IwahoriHeckeAlgebras.reducedWord, Catalogue.IwahoriHeckeAlgebras.simpleAction]}
+- {record: M000511, module: Catalogue.IwahoriHeckeAlgebras, declarations: [Catalogue.iwahoriHeckeMultiplication]}
+- {record: M000808, module: Catalogue.IwahoriHeckeAlgebras, declarations: [Catalogue.iwahoriHeckeSquaring]}
+- {record: M000809, module: Catalogue.IwahoriHeckeAlgebras, declarations: [Catalogue.iwahoriHeckeCommutator]}
+- {record: M000904, module: Catalogue.IwahoriHeckeAlgebras, declarations: [Catalogue.iwahoriHeckeAntiInvolution]}
+- {record: M001003, module: Catalogue.IwahoriHeckeAlgebras, declarations: [Catalogue.iwahoriHeckeMultiplicationTypeA, Catalogue.IwahoriHeckeAlgebras.TypeA.Algebra, Catalogue.IwahoriHeckeAlgebras.TypeA.basis, Catalogue.IwahoriHeckeAlgebras.TypeA.tensor, Catalogue.IwahoriHeckeAlgebras.TypeA.structurePoly, Catalogue.IwahoriHeckeAlgebras.TypeA.leftAction, Catalogue.IwahoriHeckeAlgebras.TypeA.simpleAction, Catalogue.IwahoriHeckeAlgebras.TypeA.leftDescent, Catalogue.IwahoriHeckeAlgebras.TypeA.swapValues, Catalogue.IwahoriHeckeAlgebras.TypeA.inversions, Catalogue.IwahoriHeckeAlgebras.TypeA.perms, Catalogue.IwahoriHeckeAlgebras.TypeA.padd, Catalogue.IwahoriHeckeAlgebras.TypeA.pmulQSubOne, Catalogue.IwahoriHeckeAlgebras.TypeA.trim]}
+- {record: O000294, module: Catalogue.FreeLeftRegularBandAlgebras, declarations: [Catalogue.FreeLeftRegularBandAlgebras, Catalogue.FreeLeftRegularBandAlgebras.basis, Catalogue.FreeLeftRegularBandAlgebras.monoid, Catalogue.FreeLeftRegularBandAlgebras.elems, Catalogue.FreeLeftRegularBandAlgebras.mul]}
+- {record: M000544, module: Catalogue.FreeLeftRegularBandAlgebras, declarations: [Catalogue.freeLeftRegularBandMultiplication]}
+- {record: M000887, module: Catalogue.FreeLeftRegularBandAlgebras, declarations: [Catalogue.freeLeftRegularBandSquaring]}
+- {record: M000888, module: Catalogue.FreeLeftRegularBandAlgebras, declarations: [Catalogue.freeLeftRegularBandCommutator]}
+- {record: O000292, module: Catalogue.WreathRookMonoidAlgebras, declarations: [Catalogue.WreathRookMonoidAlgebras, Catalogue.WreathRookMonoidAlgebras.basis, Catalogue.WreathRookMonoidAlgebras.monoid, Catalogue.WreathRookMonoidAlgebras.letters, Catalogue.WreathRookMonoidAlgebras.mul, Catalogue.WreathRookMonoidAlgebras.act, Catalogue.WreathRookMonoidAlgebras.IsInjective]}
+- {record: M000542, module: Catalogue.WreathRookMonoidAlgebras, declarations: [Catalogue.wreathRookMonoidMultiplication]}
+- {record: M000883, module: Catalogue.WreathRookMonoidAlgebras, declarations: [Catalogue.wreathRookMonoidSquaring]}
+- {record: M000884, module: Catalogue.WreathRookMonoidAlgebras, declarations: [Catalogue.wreathRookMonoidCommutator]}
+- {record: M000916, module: Catalogue.WreathRookMonoidAlgebras, declarations: [Catalogue.wreathRookMonoidAntiInvolution, Catalogue.WreathRookMonoidAlgebras.inv]}
+- {record: O000291, module: Catalogue.PartialCyclicShiftMonoidAlgebras, declarations: [Catalogue.PartialCyclicShiftMonoidAlgebras, Catalogue.PartialCyclicShiftMonoidAlgebras.basis, Catalogue.PartialCyclicShiftMonoidAlgebras.tensor, Catalogue.PartialCyclicShiftMonoidAlgebras.elems, Catalogue.PartialCyclicShiftMonoidAlgebras.IsCyclicShift]}
+- {record: M000541, module: Catalogue.PartialCyclicShiftMonoidAlgebras, declarations: [Catalogue.partialCyclicShiftMonoidMultiplication]}
+- {record: M000881, module: Catalogue.PartialCyclicShiftMonoidAlgebras, declarations: [Catalogue.partialCyclicShiftMonoidSquaring]}
+- {record: M000882, module: Catalogue.PartialCyclicShiftMonoidAlgebras, declarations: [Catalogue.partialCyclicShiftMonoidCommutator]}
+- {record: M000915, module: Catalogue.PartialCyclicShiftMonoidAlgebras, declarations: [Catalogue.partialCyclicShiftMonoidAntiInvolution]}
+- {record: O000293, module: Catalogue.FaceSemigroupAlgebrasLineArrangements, declarations: [Catalogue.FaceSemigroupAlgebrasLineArrangements, Catalogue.FaceSemigroupAlgebrasLineArrangements.basis, Catalogue.FaceSemigroupAlgebrasLineArrangements.tensor, Catalogue.FaceSemigroupAlgebrasLineArrangements.faces, Catalogue.FaceSemigroupAlgebrasLineArrangements.mul, Catalogue.FaceSemigroupAlgebrasLineArrangements.raySign, Catalogue.FaceSemigroupAlgebrasLineArrangements.sectorSign, Catalogue.FaceSemigroupAlgebrasLineArrangements.angleDiff]}
+- {record: M000543, module: Catalogue.FaceSemigroupAlgebrasLineArrangements, declarations: [Catalogue.lineArrangementFaceMultiplication]}
+- {record: M000885, module: Catalogue.FaceSemigroupAlgebrasLineArrangements, declarations: [Catalogue.lineArrangementFaceSquaring]}
+- {record: M000886, module: Catalogue.FaceSemigroupAlgebrasLineArrangements, declarations: [Catalogue.lineArrangementFaceCommutator]}
+- {record: O000298, module: Catalogue.SolomonTitsAlgebras, declarations: [Catalogue.SolomonTitsAlgebras, Catalogue.SolomonTitsAlgebras.basis, Catalogue.SolomonTitsAlgebras.tensor, Catalogue.SolomonTitsAlgebras.elems, Catalogue.SolomonTitsAlgebras.IsPacked, Catalogue.SolomonTitsAlgebras.mul]}
+- {record: M000548, module: Catalogue.SolomonTitsAlgebras, declarations: [Catalogue.solomonTitsMultiplication]}
+- {record: M000895, module: Catalogue.SolomonTitsAlgebras, declarations: [Catalogue.solomonTitsSquaring]}
+- {record: M000896, module: Catalogue.SolomonTitsAlgebras, declarations: [Catalogue.solomonTitsCommutator]}
+- {record: O000297, module: Catalogue.KiselmanMonoidAlgebras, declarations: [Catalogue.KiselmanMonoidAlgebras, Catalogue.KiselmanMonoidAlgebras.basis, Catalogue.KiselmanMonoidAlgebras.tensor, Catalogue.KiselmanMonoidAlgebras.elems, Catalogue.KiselmanMonoidAlgebras.canonicalAux, Catalogue.KiselmanMonoidAlgebras.IsCanonical, Catalogue.KiselmanMonoidAlgebras.mul, Catalogue.KiselmanMonoidAlgebras.normalize, Catalogue.KiselmanMonoidAlgebras.reduceStep]}
+- {record: M000547, module: Catalogue.KiselmanMonoidAlgebras, declarations: [Catalogue.kiselmanMonoidMultiplication]}
+- {record: M000893, module: Catalogue.KiselmanMonoidAlgebras, declarations: [Catalogue.kiselmanMonoidSquaring]}
+- {record: M000894, module: Catalogue.KiselmanMonoidAlgebras, declarations: [Catalogue.kiselmanMonoidCommutator]}
+- {record: O000264, module: Catalogue.ZeroSchurAlgebras, declarations: [Catalogue.ZeroSchurAlgebras, Catalogue.ZeroSchurAlgebras.basis, Catalogue.ZeroSchurAlgebras.tensor, Catalogue.ZeroSchurAlgebras.star, Catalogue.ZeroSchurAlgebras.genericCorner, Catalogue.ZeroSchurAlgebras.corner, Catalogue.ZeroSchurAlgebras.rowSums, Catalogue.ZeroSchurAlgebras.colSums]}
+- {record: M000514, module: Catalogue.ZeroSchurAlgebras, declarations: [Catalogue.zeroSchurMultiplication]}
+- {record: M000814, module: Catalogue.ZeroSchurAlgebras, declarations: [Catalogue.zeroSchurSquaring]}
+- {record: M000815, module: Catalogue.ZeroSchurAlgebras, declarations: [Catalogue.zeroSchurCommutator]}

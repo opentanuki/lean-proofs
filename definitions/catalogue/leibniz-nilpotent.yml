@@ -1,0 +1,103 @@
+# The Lean definition of each record of the share leibniz-nilpotent: the module that holds it and
+# the full names of its declarations, with the main declaration first. Helpers shared by these
+# records are in `Catalogue.Support.LeibnizNilpotent`, and the checks of each module against its
+# records are in `Catalogue.Tests`.
+- {record: O000204, module: Catalogue.HeisenbergLieAlgebras, declarations: [Catalogue.HeisenbergLieAlgebras, Catalogue.HeisenbergLieAlgebras.basis, Catalogue.HeisenbergLieAlgebras.tensor, Catalogue.HeisenbergLieAlgebras.instLieRing, Catalogue.HeisenbergLieAlgebras.instLieAlgebra]}
+- {record: M000454, module: Catalogue.HeisenbergLieAlgebras, declarations: [Catalogue.heisenbergLieBracket]}
+- {record: O000247, module: Catalogue.LeibnizAlgebrasL34, declarations: [Catalogue.LeibnizAlgebrasL34, Catalogue.LeibnizAlgebrasL34.basis, Catalogue.LeibnizAlgebrasL34.tensor]}
+- {record: M000497, module: Catalogue.LeibnizAlgebrasL34, declarations: [Catalogue.leibnizL34Multiplication]}
+- {record: M000760, module: Catalogue.LeibnizAlgebrasL34, declarations: [Catalogue.leibnizL34Squaring]}
+- {record: M000761, module: Catalogue.LeibnizAlgebrasL34, declarations: [Catalogue.leibnizL34Commutator, Catalogue.commutatorMap]}
+- {record: M000762, module: Catalogue.LeibnizAlgebrasL34, declarations: [Catalogue.leibnizL34Associator, Catalogue.associatorMap]}
+- {record: O000248, module: Catalogue.ZinbielAlgebraZ42, declarations: [Catalogue.ZinbielAlgebraZ42, Catalogue.ZinbielAlgebraZ42.basis, Catalogue.ZinbielAlgebraZ42.tensor]}
+- {record: M000498, module: Catalogue.ZinbielAlgebraZ42, declarations: [Catalogue.zinbielZ42Multiplication]}
+- {record: M000763, module: Catalogue.ZinbielAlgebraZ42, declarations: [Catalogue.zinbielZ42Squaring]}
+- {record: M000764, module: Catalogue.ZinbielAlgebraZ42, declarations: [Catalogue.zinbielZ42Commutator, Catalogue.commutatorMap]}
+- {record: M000765, module: Catalogue.ZinbielAlgebraZ42, declarations: [Catalogue.zinbielZ42Associator, Catalogue.associatorMap]}
+- {record: O000249, module: Catalogue.ZinbielAlgebraZ43, declarations: [Catalogue.ZinbielAlgebraZ43, Catalogue.ZinbielAlgebraZ43.basis, Catalogue.ZinbielAlgebraZ43.tensor]}
+- {record: M000499, module: Catalogue.ZinbielAlgebraZ43, declarations: [Catalogue.zinbielZ43Multiplication]}
+- {record: M000766, module: Catalogue.ZinbielAlgebraZ43, declarations: [Catalogue.zinbielZ43Squaring]}
+- {record: M000767, module: Catalogue.ZinbielAlgebraZ43, declarations: [Catalogue.zinbielZ43Commutator, Catalogue.commutatorMap]}
+- {record: M000768, module: Catalogue.ZinbielAlgebraZ43, declarations: [Catalogue.zinbielZ43Associator, Catalogue.associatorMap]}
+- {record: O000250, module: Catalogue.ZinbielAlgebrasZ44, declarations: [Catalogue.ZinbielAlgebrasZ44, Catalogue.ZinbielAlgebrasZ44.basis, Catalogue.ZinbielAlgebrasZ44.tensor, Catalogue.ZinbielAlgebrasZ44.instNonUnitalRing]}
+- {record: M000500, module: Catalogue.ZinbielAlgebrasZ44, declarations: [Catalogue.zinbielZ44Multiplication]}
+- {record: M000769, module: Catalogue.ZinbielAlgebrasZ44, declarations: [Catalogue.zinbielZ44Squaring]}
+- {record: M000770, module: Catalogue.ZinbielAlgebrasZ44, declarations: [Catalogue.zinbielZ44Commutator, Catalogue.commutatorMap]}
+- {record: O000251, module: Catalogue.ZinbielAlgebrasZ45, declarations: [Catalogue.ZinbielAlgebrasZ45, Catalogue.ZinbielAlgebrasZ45.basis, Catalogue.ZinbielAlgebrasZ45.tensor, Catalogue.ZinbielAlgebrasZ45.instNonUnitalRing]}
+- {record: M000501, module: Catalogue.ZinbielAlgebrasZ45, declarations: [Catalogue.zinbielZ45Multiplication]}
+- {record: M000771, module: Catalogue.ZinbielAlgebrasZ45, declarations: [Catalogue.zinbielZ45Squaring]}
+- {record: M000772, module: Catalogue.ZinbielAlgebrasZ45, declarations: [Catalogue.zinbielZ45Commutator, Catalogue.commutatorMap]}
+- {record: O000244, module: Catalogue.OneParametricFiliformLeibnizAlgebras, declarations: [Catalogue.OneParametricFiliformLeibnizAlgebras, Catalogue.OneParametricFiliformLeibnizAlgebras.basis, Catalogue.OneParametricFiliformLeibnizAlgebras.tensor]}
+- {record: M000494, module: Catalogue.OneParametricFiliformLeibnizAlgebras, declarations: [Catalogue.filiformLeibnizMultiplication]}
+- {record: M000751, module: Catalogue.OneParametricFiliformLeibnizAlgebras, declarations: [Catalogue.filiformLeibnizSquaring]}
+- {record: M000752, module: Catalogue.OneParametricFiliformLeibnizAlgebras, declarations: [Catalogue.filiformLeibnizCommutator, Catalogue.commutatorMap]}
+- {record: M000753, module: Catalogue.OneParametricFiliformLeibnizAlgebras, declarations: [Catalogue.filiformLeibnizAssociator, Catalogue.associatorMap]}
+- {record: O000245, module: Catalogue.NullFiliformLeibnizAlgebras, declarations: [Catalogue.NullFiliformLeibnizAlgebras, Catalogue.NullFiliformLeibnizAlgebras.basis, Catalogue.NullFiliformLeibnizAlgebras.tensor]}
+- {record: M000495, module: Catalogue.NullFiliformLeibnizAlgebras, declarations: [Catalogue.nullFiliformLeibnizMultiplication]}
+- {record: M000754, module: Catalogue.NullFiliformLeibnizAlgebras, declarations: [Catalogue.nullFiliformLeibnizSquaring]}
+- {record: M000755, module: Catalogue.NullFiliformLeibnizAlgebras, declarations: [Catalogue.nullFiliformLeibnizCommutator, Catalogue.commutatorMap]}
+- {record: M000756, module: Catalogue.NullFiliformLeibnizAlgebras, declarations: [Catalogue.nullFiliformLeibnizAssociator, Catalogue.associatorMap]}
+- {record: O000246, module: Catalogue.NullFiliformZinbielAlgebras, declarations: [Catalogue.NullFiliformZinbielAlgebras, Catalogue.NullFiliformZinbielAlgebras.basis, Catalogue.NullFiliformZinbielAlgebras.tensor]}
+- {record: M000496, module: Catalogue.NullFiliformZinbielAlgebras, declarations: [Catalogue.nullFiliformZinbielMultiplication]}
+- {record: M000757, module: Catalogue.NullFiliformZinbielAlgebras, declarations: [Catalogue.nullFiliformZinbielSquaring]}
+- {record: M000758, module: Catalogue.NullFiliformZinbielAlgebras, declarations: [Catalogue.nullFiliformZinbielCommutator, Catalogue.commutatorMap]}
+- {record: M000759, module: Catalogue.NullFiliformZinbielAlgebras, declarations: [Catalogue.nullFiliformZinbielAssociator, Catalogue.associatorMap]}
+- {record: O000243, module: Catalogue.DifferentiationNovikovAlgebras, declarations: [Catalogue.DifferentiationNovikovAlgebras, Catalogue.DifferentiationNovikovAlgebras.basis, Catalogue.DifferentiationNovikovAlgebras.tensor]}
+- {record: M000493, module: Catalogue.DifferentiationNovikovAlgebras, declarations: [Catalogue.differentiationNovikovProduct]}
+- {record: M000748, module: Catalogue.DifferentiationNovikovAlgebras, declarations: [Catalogue.differentiationNovikovSquaring]}
+- {record: M000749, module: Catalogue.DifferentiationNovikovAlgebras, declarations: [Catalogue.differentiationNovikovCommutator, Catalogue.commutatorMap]}
+- {record: M000750, module: Catalogue.DifferentiationNovikovAlgebras, declarations: [Catalogue.differentiationNovikovAssociator, Catalogue.associatorMap]}
+- {record: O000256, module: Catalogue.TwoStepNilpotentAlgebrasOneDimensionalSquare, declarations: [Catalogue.TwoStepNilpotentAlgebrasOneDimensionalSquare, Catalogue.TwoStepNilpotentAlgebrasOneDimensionalSquare.basis, Catalogue.TwoStepNilpotentAlgebrasOneDimensionalSquare.tensor, Catalogue.TwoStepNilpotentAlgebrasOneDimensionalSquare.instNonUnitalRing]}
+- {record: M000506, module: Catalogue.TwoStepNilpotentAlgebrasOneDimensionalSquare, declarations: [Catalogue.twoStepNilpotentMultiplication]}
+- {record: M000781, module: Catalogue.TwoStepNilpotentAlgebrasOneDimensionalSquare, declarations: [Catalogue.twoStepNilpotentSquaring]}
+- {record: M000782, module: Catalogue.TwoStepNilpotentAlgebrasOneDimensionalSquare, declarations: [Catalogue.twoStepNilpotentCommutator, Catalogue.commutatorMap]}
+- {record: M001002, module: Catalogue.Maps.TwoStepNilpotentBilinearMultiplication, declarations: [Catalogue.twoStepNilpotentBilinearMultiplication, Catalogue.twoStepNilpotentBilinearTensor]}
+- {record: O000211, module: Catalogue.TruncatedPositiveWittAlgebras, declarations: [Catalogue.TruncatedPositiveWittAlgebras, Catalogue.TruncatedPositiveWittAlgebras.basis, Catalogue.TruncatedPositiveWittAlgebras.tensor, Catalogue.TruncatedPositiveWittAlgebras.instLieRing, Catalogue.TruncatedPositiveWittAlgebras.instLieAlgebra]}
+- {record: M000461, module: Catalogue.TruncatedPositiveWittAlgebras, declarations: [Catalogue.truncatedPositiveWittBracket]}
+- {record: O000209, module: Catalogue.FiliformLieAlgebrasM2, declarations: [Catalogue.FiliformLieAlgebrasM2, Catalogue.FiliformLieAlgebrasM2.basis, Catalogue.FiliformLieAlgebrasM2.tensor, Catalogue.FiliformLieAlgebrasM2.listed, Catalogue.FiliformLieAlgebrasM2.instLieRing, Catalogue.FiliformLieAlgebrasM2.instLieAlgebra]}
+- {record: M000459, module: Catalogue.FiliformLieAlgebrasM2, declarations: [Catalogue.filiformLieBracketM2]}
+- {record: O000210, module: Catalogue.FiliformLieAlgebrasM1, declarations: [Catalogue.FiliformLieAlgebrasM1, Catalogue.FiliformLieAlgebrasM1.basis, Catalogue.FiliformLieAlgebrasM1.tensor, Catalogue.FiliformLieAlgebrasM1.listed, Catalogue.FiliformLieAlgebrasM1.instLieRing, Catalogue.FiliformLieAlgebrasM1.instLieAlgebra]}
+- {record: M000460, module: Catalogue.FiliformLieAlgebrasM1, declarations: [Catalogue.filiformLieBracketM1]}
+- {record: O000205, module: Catalogue.CurrentHeisenbergLieAlgebras, declarations: [Catalogue.CurrentHeisenbergLieAlgebras, Catalogue.CurrentHeisenbergLieAlgebras.basis, Catalogue.CurrentHeisenbergLieAlgebras.tensor, Catalogue.CurrentHeisenbergLieAlgebras.instLieRing, Catalogue.CurrentHeisenbergLieAlgebras.instLieAlgebra]}
+- {record: M000455, module: Catalogue.CurrentHeisenbergLieAlgebras, declarations: [Catalogue.currentHeisenbergLieBracket]}
+- {record: O000206, module: Catalogue.AlmostAbelianLieAlgebras, declarations: [Catalogue.AlmostAbelianLieAlgebras, Catalogue.AlmostAbelianLieAlgebras.basis, Catalogue.AlmostAbelianLieAlgebras.tensor, Catalogue.AlmostAbelianLieAlgebras.instLieRing, Catalogue.AlmostAbelianLieAlgebras.instLieAlgebra]}
+- {record: M000456, module: Catalogue.AlmostAbelianLieAlgebras, declarations: [Catalogue.almostAbelianLieBracket]}
+- {record: O000208, module: Catalogue.GraphLieAlgebras, declarations: [Catalogue.GraphLieAlgebras, Catalogue.GraphLieAlgebras.basis, Catalogue.GraphLieAlgebras.tensor, Catalogue.GraphLieAlgebras.edges, Catalogue.GraphLieAlgebras.edgeSign, Catalogue.GraphLieAlgebras.instLieRing, Catalogue.GraphLieAlgebras.instLieAlgebra]}
+- {record: M000458, module: Catalogue.GraphLieAlgebras, declarations: [Catalogue.graphLieBracket]}
+- {record: O000216, module: Catalogue.ZassenhausAlgebras, declarations: [Catalogue.ZassenhausAlgebras, Catalogue.ZassenhausAlgebras.basis, Catalogue.ZassenhausAlgebras.tensor, Catalogue.ZassenhausAlgebras.instLieRing, Catalogue.ZassenhausAlgebras.instLieAlgebra]}
+- {record: M000466, module: Catalogue.ZassenhausAlgebras, declarations: [Catalogue.zassenhausBracket]}
+- {record: O000217, module: Catalogue.SymplecticBlockLieAlgebras, declarations: [Catalogue.SymplecticBlockLieAlgebras, Catalogue.SymplecticBlockLieAlgebras.basis, Catalogue.SymplecticBlockLieAlgebras.tensor, Catalogue.SymplecticBlockLieAlgebras.vec, Catalogue.SymplecticBlockLieAlgebras.omega, Catalogue.digitsVec]}
+- {record: M000467, module: Catalogue.SymplecticBlockLieAlgebras, declarations: [Catalogue.symplecticBlockLieBracket]}
+- {record: O000214, module: Catalogue.KaplanskyTypeFourLieAlgebras, declarations: [Catalogue.KaplanskyTypeFourLieAlgebras, Catalogue.KaplanskyTypeFourLieAlgebras.basis, Catalogue.KaplanskyTypeFourLieAlgebras.tensor, Catalogue.KaplanskyTypeFourLieAlgebras.gamma, Catalogue.KaplanskyTypeFourLieAlgebras.quadForm, Catalogue.KaplanskyTypeFourLieAlgebras.polar, Catalogue.KaplanskyTypeFourLieAlgebras.vec, Catalogue.digitsVec]}
+- {record: M000464, module: Catalogue.KaplanskyTypeFourLieAlgebras, declarations: [Catalogue.kaplanskyTypeFourLieBracket]}
+- {record: O000281, module: Catalogue.AlexanderQuandleAlgebras, declarations: [Catalogue.AlexanderQuandleAlgebras, Catalogue.AlexanderQuandleAlgebras.basis, Catalogue.AlexanderQuandle]}
+- {record: M000531, module: Catalogue.AlexanderQuandleAlgebras, declarations: [Catalogue.alexanderQuandleMultiplication]}
+- {record: M000860, module: Catalogue.AlexanderQuandleAlgebras, declarations: [Catalogue.alexanderQuandleSquaring, Catalogue.AlexanderQuandleAlgebras.basis]}
+- {record: M000861, module: Catalogue.AlexanderQuandleAlgebras, declarations: [Catalogue.alexanderQuandleCommutator, Catalogue.commutatorMap]}
+- {record: M000862, module: Catalogue.AlexanderQuandleAlgebras, declarations: [Catalogue.alexanderQuandleAssociator, Catalogue.associatorMap]}
+- {record: O000282, module: Catalogue.ConjugationQuandleAlgebras, declarations: [Catalogue.ConjugationQuandleAlgebras, Catalogue.ConjugationQuandleAlgebras.basis, Catalogue.ConjugationQuandle]}
+- {record: M000532, module: Catalogue.ConjugationQuandleAlgebras, declarations: [Catalogue.conjugationQuandleMultiplication]}
+- {record: M000863, module: Catalogue.ConjugationQuandleAlgebras, declarations: [Catalogue.conjugationQuandleSquaring, Catalogue.ConjugationQuandleAlgebras.basis]}
+- {record: M000864, module: Catalogue.ConjugationQuandleAlgebras, declarations: [Catalogue.conjugationQuandleCommutator, Catalogue.commutatorMap]}
+- {record: M000865, module: Catalogue.ConjugationQuandleAlgebras, declarations: [Catalogue.conjugationQuandleAssociator, Catalogue.associatorMap]}
+- {record: O000218, module: Catalogue.GeneralLinearLieSuperalgebras, declarations: [Catalogue.GeneralLinearLieSuperalgebras, Catalogue.GeneralLinearLieSuperalgebras.basis, Catalogue.GeneralLinearLieSuperalgebras.tensor, Catalogue.GeneralLinearLieSuperalgebras.unit, Catalogue.GeneralLinearLieSuperalgebras.unitParity, Catalogue.GeneralLinearLieSuperalgebras.parity, Catalogue.GeneralLinearLieSuperalgebras.row, Catalogue.GeneralLinearLieSuperalgebras.col]}
+- {record: M000468, module: Catalogue.GeneralLinearLieSuperalgebras, declarations: [Catalogue.generalLinearLieSuperbracket]}
+- {record: O000219, module: Catalogue.OrthosymplecticLieSuperalgebras, declarations: [Catalogue.OrthosymplecticLieSuperalgebras, Catalogue.OrthosymplecticLieSuperalgebras.basis, Catalogue.OrthosymplecticLieSuperalgebras.tensor, Catalogue.OrthosymplecticLieSuperalgebras.basisMat, Catalogue.OrthosymplecticLieSuperalgebras.coord, Catalogue.OrthosymplecticLieSuperalgebras.parity, Catalogue.OrthosymplecticLieSuperalgebras.upperPairs, Catalogue.OrthosymplecticLieSuperalgebras.tri, Catalogue.OrthosymplecticLieSuperalgebras.unitMat, Catalogue.OrthosymplecticLieSuperalgebras.entry]}
+- {record: M000469, module: Catalogue.OrthosymplecticLieSuperalgebras, declarations: [Catalogue.orthosymplecticLieSuperbracket]}
+- {record: O000220, module: Catalogue.QueerLieSuperalgebras, declarations: [Catalogue.QueerLieSuperalgebras, Catalogue.QueerLieSuperalgebras.basis, Catalogue.QueerLieSuperalgebras.tensor, Catalogue.QueerLieSuperalgebras.basisMat, Catalogue.QueerLieSuperalgebras.coord, Catalogue.QueerLieSuperalgebras.parity, Catalogue.QueerLieSuperalgebras.pos, Catalogue.QueerLieSuperalgebras.unitMat]}
+- {record: M000470, module: Catalogue.QueerLieSuperalgebras, declarations: [Catalogue.queerLieSuperbracket]}
+- {record: O000212, module: Catalogue.TriangularLieAlgebras, declarations: [Catalogue.TriangularLieAlgebras, Catalogue.TriangularLieAlgebras.basis, Catalogue.TriangularLieAlgebras.tensor, Catalogue.TriangularLieAlgebras.dim, Catalogue.TriangularLieAlgebras.pairs, Catalogue.TriangularLieAlgebras.basisMat, Catalogue.TriangularLieAlgebras.coord, Catalogue.TriangularLieAlgebras.unitMat, Catalogue.TriangularLieAlgebras.entry]}
+- {record: M000462, module: Catalogue.TriangularLieAlgebras, declarations: [Catalogue.triangularLieBracket]}
+- {record: M000952, module: Catalogue.TriangularLieAlgebras, declarations: [Catalogue.triangularLiePMap, Catalogue.TriangularLieAlgebras.basisMat, Catalogue.TriangularLieAlgebras.coord]}
+- {record: O000215, module: Catalogue.JacobsonWittAlgebras, declarations: [Catalogue.JacobsonWittAlgebras, Catalogue.JacobsonWittAlgebras.basis, Catalogue.JacobsonWittAlgebras.tensor, Catalogue.JacobsonWittAlgebras.part, Catalogue.JacobsonWittAlgebras.der, Catalogue.JacobsonWittAlgebras.expo, Catalogue.digitsVec]}
+- {record: M000465, module: Catalogue.JacobsonWittAlgebras, declarations: [Catalogue.jacobsonWittBracket]}
+- {record: M000953, module: Catalogue.JacobsonWittAlgebras, declarations: [Catalogue.jacobsonWittPMap, Catalogue.JacobsonWittAlgebras.applyDer, Catalogue.JacobsonWittAlgebras.variable_]}
+- {record: O000213, module: Catalogue.NilpotentLieAlgebrasLieAlgdb, declarations: [Catalogue.NilpotentLieAlgebrasLieAlgdb, Catalogue.NilpotentLieAlgebrasLieAlgdb.basis, Catalogue.NilpotentLieAlgebrasLieAlgdb.tensor, Catalogue.NilpotentLieAlgebrasLieAlgdb.lookup, Catalogue.NilpotentLieAlgebrasLieAlgdb.deGraaf]}
+- {record: M000463, module: Catalogue.NilpotentLieAlgebrasLieAlgdb, declarations: [Catalogue.nilpotentLieAlgdbBracket]}
+- {record: O000242, module: Catalogue.TruncatedFreePreLieAlgebras, declarations: [Catalogue.TruncatedFreePreLieAlgebras, Catalogue.TruncatedFreePreLieAlgebras.basis, Catalogue.TruncatedFreePreLieAlgebras.tensor, Catalogue.TruncatedFreePreLieAlgebras.basisTrees, Catalogue.TruncatedFreePreLieAlgebras.treesOfSize, Catalogue.TruncatedFreePreLieAlgebras.graftAll, Catalogue.TruncatedFreePreLieAlgebras.graft, Catalogue.TruncatedFreePreLieAlgebras.normalize, Catalogue.TruncatedFreePreLieAlgebras.subtrees, Catalogue.TruncatedFreePreLieAlgebras.splitAux, Catalogue.TruncatedFreePreLieAlgebras.lexGE, Catalogue.TruncatedFreePreLieAlgebras.dedupAdj]}
+- {record: M000492, module: Catalogue.TruncatedFreePreLieAlgebras, declarations: [Catalogue.truncatedPreLieGrafting]}
+- {record: M000745, module: Catalogue.TruncatedFreePreLieAlgebras, declarations: [Catalogue.truncatedPreLieSquaring]}
+- {record: M000746, module: Catalogue.TruncatedFreePreLieAlgebras, declarations: [Catalogue.truncatedPreLieCommutator, Catalogue.commutatorMap]}
+- {record: M000747, module: Catalogue.TruncatedFreePreLieAlgebras, declarations: [Catalogue.truncatedPreLieAssociator, Catalogue.associatorMap]}
+- {record: O000207, module: Catalogue.FreeNilpotentLieAlgebras, declarations: [Catalogue.FreeNilpotentLieAlgebras, Catalogue.FreeNilpotentLieAlgebras.basis, Catalogue.FreeNilpotentLieAlgebras.tensor, Catalogue.FreeNilpotentLieAlgebras.hallList, Catalogue.FreeNilpotentLieAlgebras.newOfDegree, Catalogue.FreeNilpotentLieAlgebras.secondOK, Catalogue.FreeNilpotentLieAlgebras.bracket, Catalogue.FreeNilpotentLieAlgebras.Tree, Catalogue.FreeNilpotentLieAlgebras.Tree.deg]}
+- {record: M000457, module: Catalogue.FreeNilpotentLieAlgebras, declarations: [Catalogue.freeNilpotentLieBracket]}

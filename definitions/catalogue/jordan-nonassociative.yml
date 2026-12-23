@@ -1,0 +1,113 @@
+# The Lean definitions of the records of the share jordan-nonassociative, in the form of
+# definitions/catalogue.yml. Helpers shared by these records, such as `Catalogue.associatorMap`,
+# `Catalogue.jordanTripleMap`, and `Catalogue.quadraticRepresentationPolynomial`, are in
+# `Catalogue.Support.JordanNonassociative`.
+- {record: O000252, module: Catalogue.EvolutionAlgebras, declarations: [Catalogue.EvolutionAlgebras, Catalogue.EvolutionAlgebras.basis, Catalogue.EvolutionAlgebras.tensor]}
+- {record: M000502, module: Catalogue.EvolutionAlgebras, declarations: [Catalogue.evolutionAlgebraMultiplication]}
+- {record: M000773, module: Catalogue.EvolutionAlgebras, declarations: [Catalogue.evolutionAlgebraSquaring]}
+- {record: M000774, module: Catalogue.EvolutionAlgebras, declarations: [Catalogue.evolutionAlgebraAssociator]}
+- {record: M000957, module: Catalogue.EvolutionAlgebras, declarations: [Catalogue.evolutionAlgebraEvolutionOperator]}
+- {record: O000253, module: Catalogue.MendelianGameticAlgebras, declarations: [Catalogue.MendelianGameticAlgebras, Catalogue.MendelianGameticAlgebras.basis, OpenTanuki.Tensor.gametic]}
+- {record: M000503, module: Catalogue.MendelianGameticAlgebras, declarations: [Catalogue.mendelianGameticMultiplication]}
+- {record: M000775, module: Catalogue.MendelianGameticAlgebras, declarations: [Catalogue.mendelianGameticSquaring]}
+- {record: M000776, module: Catalogue.MendelianGameticAlgebras, declarations: [Catalogue.mendelianGameticAssociator]}
+- {record: M000954, module: Catalogue.MendelianGameticAlgebras, declarations: [Catalogue.mendelianGameticWeight]}
+- {record: O000254, module: Catalogue.MendelianZygoticAlgebras, declarations: [Catalogue.MendelianZygoticAlgebras, Catalogue.MendelianZygoticAlgebras.basis, Catalogue.MendelianZygoticAlgebras.tensor, OpenTanuki.Tensor.zygotic]}
+- {record: M000504, module: Catalogue.MendelianZygoticAlgebras, declarations: [Catalogue.mendelianZygoticMultiplication]}
+- {record: M000777, module: Catalogue.MendelianZygoticAlgebras, declarations: [Catalogue.mendelianZygoticSquaring]}
+- {record: M000778, module: Catalogue.MendelianZygoticAlgebras, declarations: [Catalogue.mendelianZygoticAssociator]}
+- {record: M000955, module: Catalogue.MendelianZygoticAlgebras, declarations: [Catalogue.mendelianZygoticWeight]}
+- {record: O000255, module: Catalogue.BernsteinAlgebrasOneAnnihilatingCoordinate, declarations: [Catalogue.BernsteinAlgebrasOneAnnihilatingCoordinate, Catalogue.BernsteinAlgebrasOneAnnihilatingCoordinate.basis, Catalogue.BernsteinAlgebrasOneAnnihilatingCoordinate.tensor, Catalogue.BernsteinAlgebrasOneAnnihilatingCoordinate.form, Catalogue.BernsteinAlgebrasOneAnnihilatingCoordinate.IsPeirce]}
+- {record: M000505, module: Catalogue.BernsteinAlgebrasOneAnnihilatingCoordinate, declarations: [Catalogue.bernsteinAlgebraMultiplication]}
+- {record: M000779, module: Catalogue.BernsteinAlgebrasOneAnnihilatingCoordinate, declarations: [Catalogue.bernsteinAlgebraSquaring]}
+- {record: M000780, module: Catalogue.BernsteinAlgebrasOneAnnihilatingCoordinate, declarations: [Catalogue.bernsteinAlgebraAssociator]}
+- {record: M000956, module: Catalogue.BernsteinAlgebrasOneAnnihilatingCoordinate, declarations: [Catalogue.bernsteinAlgebraWeight]}
+- {record: O000222, module: Catalogue.NortonSakumaAlgebra3a, declarations: [Catalogue.NortonSakumaAlgebra3a, Catalogue.NortonSakumaAlgebra3a.basis, Catalogue.NortonSakumaAlgebra3a.tensor]}
+- {record: M000472, module: Catalogue.NortonSakumaAlgebra3a, declarations: [Catalogue.nortonSakuma3aMultiplication]}
+- {record: M000706, module: Catalogue.NortonSakumaAlgebra3a, declarations: [Catalogue.nortonSakuma3aSquaring]}
+- {record: M000707, module: Catalogue.NortonSakumaAlgebra3a, declarations: [Catalogue.nortonSakuma3aAssociator]}
+- {record: O000235, module: Catalogue.KaplanskyJordanSuperalgebraK3, declarations: [Catalogue.KaplanskyJordanSuperalgebraK3, Catalogue.KaplanskyJordanSuperalgebraK3.basis, Catalogue.KaplanskyJordanSuperalgebraK3.parity, Catalogue.KaplanskyJordanSuperalgebraK3.tensor]}
+- {record: M000485, module: Catalogue.KaplanskyJordanSuperalgebraK3, declarations: [Catalogue.kaplanskySuperalgebraMultiplication]}
+- {record: O000236, module: Catalogue.JordanSuperalgebrasDt, declarations: [Catalogue.JordanSuperalgebrasDt, Catalogue.JordanSuperalgebrasDt.basis, Catalogue.JordanSuperalgebrasDt.parity, Catalogue.JordanSuperalgebrasDt.tensor]}
+- {record: M000486, module: Catalogue.JordanSuperalgebrasDt, declarations: [Catalogue.jordanSuperalgebraDtMultiplication]}
+- {record: O000237, module: Catalogue.KacJordanSuperalgebraK10, declarations: [Catalogue.KacJordanSuperalgebraK10, Catalogue.KacJordanSuperalgebraK10.basis, Catalogue.KacJordanSuperalgebraK10.parity, Catalogue.KacJordanSuperalgebraK10.tensor, Catalogue.KacJordanSuperalgebraK10.listed]}
+- {record: M000487, module: Catalogue.KacJordanSuperalgebraK10, declarations: [Catalogue.kacSuperalgebraMultiplication]}
+- {record: O000238, module: Catalogue.JordanSuperalgebrasOfSuperforms, declarations: [Catalogue.JordanSuperalgebrasOfSuperforms, Catalogue.JordanSuperalgebrasOfSuperforms.basis, Catalogue.JordanSuperalgebrasOfSuperforms.parity, Catalogue.JordanSuperalgebrasOfSuperforms.tensor, Catalogue.JordanSuperalgebrasOfSuperforms.form]}
+- {record: M000488, module: Catalogue.JordanSuperalgebrasOfSuperforms, declarations: [Catalogue.superformJordanSuperalgebraMultiplication]}
+- {record: O000239, module: Catalogue.ChengKacJordanSuperalgebras, declarations: [Catalogue.ChengKacJordanSuperalgebras, Catalogue.ChengKacJordanSuperalgebras.basis, Catalogue.ChengKacJordanSuperalgebras.parity, Catalogue.ChengKacJordanSuperalgebras.tensor, Catalogue.ChengKacJordanSuperalgebras.coeff, Catalogue.ChengKacJordanSuperalgebras.cross, Catalogue.truncMulCoeff, Catalogue.truncDerivMulCoeff]}
+- {record: M000489, module: Catalogue.ChengKacJordanSuperalgebras, declarations: [Catalogue.chengKacSuperalgebraMultiplication]}
+- {record: O000240, module: Catalogue.KantorDoublesGrassmannPoisson, declarations: [Catalogue.KantorDoublesGrassmannPoisson, Catalogue.KantorDoublesGrassmannPoisson.basis, Catalogue.KantorDoublesGrassmannPoisson.parity, Catalogue.KantorDoublesGrassmannPoisson.tensor, Catalogue.KantorDoublesGrassmannPoisson.grassmannCoeff, Catalogue.KantorDoublesGrassmannPoisson.partialSign, Catalogue.KantorDoublesGrassmannPoisson.bracketCoeff, Catalogue.KantorDoublesGrassmannPoisson.length]}
+- {record: M000490, module: Catalogue.KantorDoublesGrassmannPoisson, declarations: [Catalogue.kantorDoubleGrassmannMultiplication]}
+- {record: O000241, module: Catalogue.JordanSuperalgebrasVectorType, declarations: [Catalogue.JordanSuperalgebrasVectorType, Catalogue.JordanSuperalgebrasVectorType.basis, Catalogue.JordanSuperalgebrasVectorType.parity, Catalogue.JordanSuperalgebrasVectorType.tensor, Catalogue.JordanSuperalgebrasVectorType.coeff, Catalogue.truncMulCoeff, Catalogue.truncDerivMulCoeff]}
+- {record: M000491, module: Catalogue.JordanSuperalgebrasVectorType, declarations: [Catalogue.vectorTypeJordanSuperalgebraMultiplication]}
+- {record: M001557, module: Catalogue.Maps.JordanSpinFactorTrace, declarations: [Catalogue.jordanSpinFactorTrace]}
+- {record: M000735, module: Catalogue.Maps.JordanSpinFactorAssociator, declarations: [Catalogue.jordanSpinFactorAssociator]}
+- {record: M001559, module: Catalogue.Maps.JordanSpinFactorInverse, declarations: [Catalogue.jordanSpinFactorInverse]}
+- {record: M000736, module: Catalogue.Maps.JordanSpinFactorQuadraticRepresentation, declarations: [Catalogue.jordanSpinFactorQuadraticRepresentation]}
+- {record: M000737, module: Catalogue.Maps.JordanSpinFactorTripleProduct, declarations: [Catalogue.jordanSpinFactorTripleProduct]}
+- {record: O000229, module: Catalogue.JordanAlgebrasFullMatrices, declarations: [Catalogue.JordanAlgebrasFullMatrices, Catalogue.JordanAlgebrasFullMatrices.basis, Catalogue.JordanAlgebrasFullMatrices.tensor, Catalogue.JordanAlgebrasFullMatrices.basisMatrix, Catalogue.JordanAlgebrasFullMatrices.coord]}
+- {record: M000479, module: Catalogue.JordanAlgebrasFullMatrices, declarations: [Catalogue.matrixJordanProduct]}
+- {record: M000722, module: Catalogue.JordanAlgebrasFullMatrices, declarations: [Catalogue.matrixJordanSquaring]}
+- {record: M000723, module: Catalogue.JordanAlgebrasFullMatrices, declarations: [Catalogue.matrixJordanAssociator]}
+- {record: M000725, module: Catalogue.JordanAlgebrasFullMatrices, declarations: [Catalogue.matrixJordanTripleProduct]}
+- {record: M000724, module: Catalogue.JordanAlgebrasFullMatrices, declarations: [Catalogue.matrixJordanQuadraticRepresentation]}
+- {record: O000233, module: Catalogue.JordanAlgebrasUpperTriangularMatrices, declarations: [Catalogue.JordanAlgebrasUpperTriangularMatrices, Catalogue.JordanAlgebrasUpperTriangularMatrices.basis, Catalogue.JordanAlgebrasUpperTriangularMatrices.tensor, Catalogue.JordanAlgebrasUpperTriangularMatrices.basisMatrix, Catalogue.JordanAlgebrasUpperTriangularMatrices.coord, Catalogue.JordanAlgebrasUpperTriangularMatrices.positions]}
+- {record: M000483, module: Catalogue.JordanAlgebrasUpperTriangularMatrices, declarations: [Catalogue.triangularJordanProduct]}
+- {record: M000738, module: Catalogue.JordanAlgebrasUpperTriangularMatrices, declarations: [Catalogue.triangularJordanSquaring]}
+- {record: M000739, module: Catalogue.JordanAlgebrasUpperTriangularMatrices, declarations: [Catalogue.triangularJordanAssociator]}
+- {record: M000741, module: Catalogue.JordanAlgebrasUpperTriangularMatrices, declarations: [Catalogue.triangularJordanTripleProduct]}
+- {record: M000740, module: Catalogue.JordanAlgebrasUpperTriangularMatrices, declarations: [Catalogue.triangularJordanQuadraticRepresentation]}
+- {record: O000228, module: Catalogue.JordanAlgebrasSymmetricMatrices, declarations: [Catalogue.JordanAlgebrasSymmetricMatrices, Catalogue.JordanAlgebrasSymmetricMatrices.basis, Catalogue.JordanAlgebrasSymmetricMatrices.tensor, Catalogue.JordanAlgebrasSymmetricMatrices.basisMatrix, Catalogue.JordanAlgebrasSymmetricMatrices.coord, Catalogue.hermitianBasisMatrix, Catalogue.hermitianCoord, Catalogue.hermitianPosition]}
+- {record: M000478, module: Catalogue.JordanAlgebrasSymmetricMatrices, declarations: [Catalogue.symmetricMatrixJordanProduct]}
+- {record: M000718, module: Catalogue.JordanAlgebrasSymmetricMatrices, declarations: [Catalogue.symmetricMatrixJordanSquaring]}
+- {record: M000719, module: Catalogue.JordanAlgebrasSymmetricMatrices, declarations: [Catalogue.symmetricMatrixJordanAssociator]}
+- {record: M000721, module: Catalogue.JordanAlgebrasSymmetricMatrices, declarations: [Catalogue.symmetricMatrixJordanTripleProduct]}
+- {record: M000720, module: Catalogue.JordanAlgebrasSymmetricMatrices, declarations: [Catalogue.symmetricMatrixJordanQuadraticRepresentation]}
+- {record: M001554, module: Catalogue.JordanAlgebrasSymmetricMatrices, declarations: [Catalogue.symmetricMatrixJordanTrace, Catalogue.JordanAlgebrasSymmetricMatrices.toMatrix]}
+- {record: M001555, module: Catalogue.JordanAlgebrasSymmetricMatrices, declarations: [Catalogue.symmetricMatrixJordanDeterminant, Catalogue.JordanAlgebrasSymmetricMatrices.toMatrix]}
+- {record: M001556, module: Catalogue.JordanAlgebrasSymmetricMatrices, declarations: [Catalogue.symmetricMatrixJordanInverse, Catalogue.JordanAlgebrasSymmetricMatrices.inverseOf, Catalogue.JordanAlgebrasSymmetricMatrices.toMatrix, Catalogue.JordanAlgebrasSymmetricMatrices.coord]}
+- {record: O000230, module: Catalogue.JordanAlgebrasComplexHermitianMatrices, declarations: [Catalogue.JordanAlgebrasComplexHermitianMatrices, Catalogue.JordanAlgebrasComplexHermitianMatrices.basis, Catalogue.JordanAlgebrasComplexHermitianMatrices.tensor, Catalogue.JordanAlgebrasComplexHermitianMatrices.basisMatrix, Catalogue.JordanAlgebrasComplexHermitianMatrices.coord, Catalogue.JordanAlgebrasComplexHermitianMatrices.unit, Catalogue.JordanAlgebrasComplexHermitianMatrices.component, Catalogue.hermitianBasisMatrix, Catalogue.hermitianCoord, Catalogue.hermitianPosition]}
+- {record: M000480, module: Catalogue.JordanAlgebrasComplexHermitianMatrices, declarations: [Catalogue.hermitianMatrixJordanProduct]}
+- {record: M000726, module: Catalogue.JordanAlgebrasComplexHermitianMatrices, declarations: [Catalogue.hermitianMatrixJordanSquaring]}
+- {record: M000727, module: Catalogue.JordanAlgebrasComplexHermitianMatrices, declarations: [Catalogue.hermitianMatrixJordanAssociator]}
+- {record: M000729, module: Catalogue.JordanAlgebrasComplexHermitianMatrices, declarations: [Catalogue.hermitianMatrixJordanTripleProduct]}
+- {record: M000728, module: Catalogue.JordanAlgebrasComplexHermitianMatrices, declarations: [Catalogue.hermitianMatrixJordanQuadraticRepresentation]}
+- {record: M001560, module: Catalogue.JordanAlgebrasComplexHermitianMatrices, declarations: [Catalogue.hermitianMatrixJordanTrace, Catalogue.JordanAlgebrasComplexHermitianMatrices.toMatrix]}
+- {record: M001561, module: Catalogue.JordanAlgebrasComplexHermitianMatrices, declarations: [Catalogue.hermitianMatrixJordanDeterminant, Catalogue.JordanAlgebrasComplexHermitianMatrices.toMatrix]}
+- {record: M001562, module: Catalogue.JordanAlgebrasComplexHermitianMatrices, declarations: [Catalogue.hermitianMatrixJordanInverse, Catalogue.JordanAlgebrasComplexHermitianMatrices.inverseOf, Catalogue.JordanAlgebrasComplexHermitianMatrices.toMatrix, Catalogue.JordanAlgebrasComplexHermitianMatrices.coord]}
+- {record: O000411, module: Catalogue.JordanAlgebrasQuaternionHermitianMatrices, declarations: [Catalogue.JordanAlgebrasQuaternionHermitianMatrices, Catalogue.JordanAlgebrasQuaternionHermitianMatrices.basis, Catalogue.JordanAlgebrasQuaternionHermitianMatrices.tensor, Catalogue.JordanAlgebrasQuaternionHermitianMatrices.basisMatrix, Catalogue.JordanAlgebrasQuaternionHermitianMatrices.coord, Catalogue.JordanAlgebrasQuaternionHermitianMatrices.unit, Catalogue.JordanAlgebrasQuaternionHermitianMatrices.component, Catalogue.hermitianBasisMatrix, Catalogue.hermitianCoord, Catalogue.hermitianPosition]}
+- {record: M001626, module: Catalogue.JordanAlgebrasQuaternionHermitianMatrices, declarations: [Catalogue.quaternionHermitianMatrixJordanProduct]}
+- {record: M001627, module: Catalogue.JordanAlgebrasQuaternionHermitianMatrices, declarations: [Catalogue.quaternionHermitianMatrixJordanSquaring]}
+- {record: M001628, module: Catalogue.JordanAlgebrasQuaternionHermitianMatrices, declarations: [Catalogue.quaternionHermitianMatrixJordanQuadraticRepresentation]}
+- {record: M001629, module: Catalogue.JordanAlgebrasQuaternionHermitianMatrices, declarations: [Catalogue.quaternionHermitianMatrixJordanTrace, Catalogue.JordanAlgebrasQuaternionHermitianMatrices.toMatrix]}
+- {record: M001630, module: Catalogue.JordanAlgebrasQuaternionHermitianMatrices, declarations: [Catalogue.quaternionHermitianMatrixJordanDeterminant, Catalogue.JordanAlgebrasQuaternionHermitianMatrices.mooreDet, Catalogue.JordanAlgebrasQuaternionHermitianMatrices.cycleProduct, Catalogue.JordanAlgebrasQuaternionHermitianMatrices.cycleLength, Catalogue.JordanAlgebrasQuaternionHermitianMatrices.IsCycleMin, Catalogue.JordanAlgebrasQuaternionHermitianMatrices.toMatrix]}
+- {record: M001631, module: Catalogue.JordanAlgebrasQuaternionHermitianMatrices, declarations: [Catalogue.quaternionHermitianMatrixJordanInverse, Catalogue.JordanAlgebrasQuaternionHermitianMatrices.mooreDet, Catalogue.JordanAlgebrasQuaternionHermitianMatrices.toMatrix, Catalogue.JordanAlgebrasQuaternionHermitianMatrices.coord]}
+- {record: O000231, module: Catalogue.HermitianJordanAlgebrasRankThree, declarations: [Catalogue.HermitianJordanAlgebrasRankThree, Catalogue.HermitianJordanAlgebrasRankThree.basis, Catalogue.HermitianJordanAlgebrasRankThree.tensor, Catalogue.HermitianJordanAlgebrasRankThree.jordanCoords, Catalogue.HermitianJordanAlgebrasRankThree.coord, Catalogue.HermitianJordanAlgebrasRankThree.matMul, Catalogue.HermitianJordanAlgebrasRankThree.entry, Catalogue.HermitianJordanAlgebrasRankThree.coordAt, Catalogue.HermitianJordanAlgebrasRankThree.cdConj, Catalogue.HermitianJordanAlgebrasRankThree.cdMul, OpenTanuki.cdSign]}
+- {record: M000481, module: Catalogue.HermitianJordanAlgebrasRankThree, declarations: [Catalogue.hermitianRankThreeJordanProduct]}
+- {record: M000730, module: Catalogue.HermitianJordanAlgebrasRankThree, declarations: [Catalogue.hermitianRankThreeJordanSquaring]}
+- {record: M000731, module: Catalogue.HermitianJordanAlgebrasRankThree, declarations: [Catalogue.hermitianRankThreeJordanAssociator]}
+- {record: M000733, module: Catalogue.HermitianJordanAlgebrasRankThree, declarations: [Catalogue.hermitianRankThreeJordanTripleProduct]}
+- {record: M000732, module: Catalogue.HermitianJordanAlgebrasRankThree, declarations: [Catalogue.hermitianRankThreeJordanQuadraticRepresentation]}
+- {record: M001563, module: Catalogue.HermitianJordanAlgebrasRankThree, declarations: [Catalogue.hermitianRankThreeJordanTrace, Catalogue.HermitianJordanAlgebrasRankThree.coordAt]}
+- {record: M001564, module: Catalogue.HermitianJordanAlgebrasRankThree, declarations: [Catalogue.hermitianRankThreeJordanDeterminant, Catalogue.HermitianJordanAlgebrasRankThree.det, Catalogue.HermitianJordanAlgebrasRankThree.norm, Catalogue.HermitianJordanAlgebrasRankThree.entry]}
+- {record: M001565, module: Catalogue.HermitianJordanAlgebrasRankThree, declarations: [Catalogue.hermitianRankThreeJordanInverse, Catalogue.HermitianJordanAlgebrasRankThree.inverse, Catalogue.HermitianJordanAlgebrasRankThree.sharp, Catalogue.HermitianJordanAlgebrasRankThree.det, Catalogue.HermitianJordanAlgebrasRankThree.jordanCoords]}
+- {record: O000227, module: Catalogue.NortonAlgebrasHammingGraphs, declarations: [Catalogue.NortonAlgebrasHammingGraphs, Catalogue.NortonAlgebrasHammingGraphs.basis, Catalogue.NortonAlgebrasHammingGraphs.tensor, Catalogue.NortonAlgebrasHammingGraphs.word, Catalogue.NortonAlgebrasHammingGraphs.words, Catalogue.NortonAlgebrasHammingGraphs.add, Catalogue.NortonAlgebrasHammingGraphs.weight]}
+- {record: M000477, module: Catalogue.NortonAlgebrasHammingGraphs, declarations: [Catalogue.nortonHammingProduct]}
+- {record: M000716, module: Catalogue.NortonAlgebrasHammingGraphs, declarations: [Catalogue.nortonHammingSquaring]}
+- {record: M000717, module: Catalogue.NortonAlgebrasHammingGraphs, declarations: [Catalogue.nortonHammingAssociator]}
+- {record: O000224, module: Catalogue.NortonAlgebrasJohnsonGraphs, declarations: [Catalogue.NortonAlgebrasJohnsonGraphs, Catalogue.NortonAlgebrasJohnsonGraphs.basis, Catalogue.NortonAlgebrasJohnsonGraphs.tensor, Catalogue.NortonAlgebrasJohnsonGraphs.proj, Catalogue.NortonAlgebrasJohnsonGraphs.extend, Catalogue.NortonAlgebrasJohnsonGraphs.edgeValue, Catalogue.NortonAlgebrasJohnsonGraphs.coordAt, Catalogue.NortonAlgebrasJohnsonGraphs.coordEdges]}
+- {record: M000474, module: Catalogue.NortonAlgebrasJohnsonGraphs, declarations: [Catalogue.nortonJohnsonProduct]}
+- {record: M000710, module: Catalogue.NortonAlgebrasJohnsonGraphs, declarations: [Catalogue.nortonJohnsonSquaring]}
+- {record: M000711, module: Catalogue.NortonAlgebrasJohnsonGraphs, declarations: [Catalogue.nortonJohnsonAssociator]}
+- {record: O000223, module: Catalogue.MatsuoAlgebras, declarations: [Catalogue.MatsuoAlgebras, Catalogue.MatsuoAlgebras.basis, Catalogue.MatsuoAlgebras.tensor, Catalogue.MatsuoAlgebras.PointLineSpace]}
+- {record: M000473, module: Catalogue.MatsuoAlgebras, declarations: [Catalogue.matsuoAlgebraMultiplication]}
+- {record: M000708, module: Catalogue.MatsuoAlgebras, declarations: [Catalogue.matsuoAlgebraSquaring]}
+- {record: M000709, module: Catalogue.MatsuoAlgebras, declarations: [Catalogue.matsuoAlgebraAssociator]}
+- {record: O000226, module: Catalogue.NortonAlgebrasBilinearFormsGraphs, declarations: [Catalogue.NortonAlgebrasBilinearFormsGraphs, Catalogue.NortonAlgebrasBilinearFormsGraphs.basis, Catalogue.NortonAlgebrasBilinearFormsGraphs.tensor, Catalogue.NortonAlgebrasBilinearFormsGraphs.matrix, Catalogue.NortonAlgebrasBilinearFormsGraphs.dim, Catalogue.NortonAlgebrasBilinearFormsGraphs.rankMatrices, Catalogue.NortonAlgebrasBilinearFormsGraphs.ofList, Catalogue.NortonAlgebrasBilinearFormsGraphs.entryLists]}
+- {record: M000476, module: Catalogue.NortonAlgebrasBilinearFormsGraphs, declarations: [Catalogue.nortonBilinearFormsProduct]}
+- {record: M000714, module: Catalogue.NortonAlgebrasBilinearFormsGraphs, declarations: [Catalogue.nortonBilinearFormsSquaring]}
+- {record: M000715, module: Catalogue.NortonAlgebrasBilinearFormsGraphs, declarations: [Catalogue.nortonBilinearFormsAssociator]}
+- {record: O000225, module: Catalogue.NortonAlgebrasGrassmannGraphs, declarations: [Catalogue.NortonAlgebrasGrassmannGraphs, Catalogue.NortonAlgebrasGrassmannGraphs.basis, Catalogue.NortonAlgebrasGrassmannGraphs.tensor, Catalogue.NortonAlgebrasGrassmannGraphs.spanCoeff, Catalogue.NortonAlgebrasGrassmannGraphs.alpha, Catalogue.NortonAlgebrasGrassmannGraphs.beta, Catalogue.NortonAlgebrasGrassmannGraphs.gaussBinom, Catalogue.NortonAlgebrasGrassmannGraphs.OnLine, Catalogue.NortonAlgebrasGrassmannGraphs.points, Catalogue.NortonAlgebrasGrassmannGraphs.entryLists]}
+- {record: M000475, module: Catalogue.NortonAlgebrasGrassmannGraphs, declarations: [Catalogue.nortonGrassmannProduct]}
+- {record: M000712, module: Catalogue.NortonAlgebrasGrassmannGraphs, declarations: [Catalogue.nortonGrassmannSquaring]}
+- {record: M000713, module: Catalogue.NortonAlgebrasGrassmannGraphs, declarations: [Catalogue.nortonGrassmannAssociator]}

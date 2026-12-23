@@ -1,0 +1,121 @@
+# The Lean definitions of the records of the share polynomial-crypto, in the form of
+# definitions/catalogue.yml: the module that holds each record and the full names of its
+# declarations, with the main declaration first.
+- {record: O000395, module: Catalogue.UnivariatePolynomialQuotients, declarations: [Catalogue.UnivariatePolynomialQuotients, Catalogue.UnivariatePolynomialQuotients.basis]}
+- {record: M001454, module: Catalogue.UnivariatePolynomialQuotients, declarations: [Catalogue.univariatePolynomialQuotientMultiplication]}
+- {record: M001455, module: Catalogue.UnivariatePolynomialQuotients, declarations: [Catalogue.univariatePolynomialQuotientSquaring]}
+- {record: M001456, module: Catalogue.UnivariatePolynomialQuotients, declarations: [Catalogue.univariatePolynomialQuotientInverse]}
+- {record: M001457, module: Catalogue.UnivariatePolynomialQuotients, declarations: [Catalogue.modularComposition]}
+- {record: M001624, module: Catalogue.UnivariatePolynomialQuotients, declarations: [Catalogue.univariatePolynomialQuotientNorm]}
+- {record: M001625, module: Catalogue.UnivariatePolynomialQuotients, declarations: [Catalogue.univariatePolynomialQuotientTrace]}
+- {record: O000110, module: Catalogue.TruncatedPolynomialAlgebras, declarations: [Catalogue.TruncatedPolynomialAlgebras, Catalogue.TruncatedPolynomialAlgebras.basis]}
+- {record: M000310, module: Catalogue.TruncatedPolynomialAlgebras, declarations: [Catalogue.truncatedPolynomialMultiplication]}
+- {record: M000661, module: Catalogue.TruncatedPolynomialAlgebras, declarations: [Catalogue.truncatedPolynomialSquaring]}
+- {record: M000662, module: Catalogue.TruncatedPolynomialAlgebras, declarations: [Catalogue.truncatedPolynomialInverse, Catalogue.truncatedInverseCoeff]}
+- {record: M001458, module: Catalogue.TruncatedPolynomialAlgebras, declarations: [Catalogue.powerSeriesComposition]}
+- {record: M001459, module: Catalogue.TruncatedPolynomialAlgebras, declarations: [Catalogue.powerSeriesExponential, Catalogue.TruncatedPolynomialAlgebras.seriesCoords, Catalogue.TruncatedPolynomialAlgebras.idealElement]}
+- {record: M001460, module: Catalogue.TruncatedPolynomialAlgebras, declarations: [Catalogue.powerSeriesLogarithm, Catalogue.TruncatedPolynomialAlgebras.seriesCoords, Catalogue.TruncatedPolynomialAlgebras.idealElement]}
+- {record: M001461, module: Catalogue.TruncatedPolynomialAlgebras, declarations: [Catalogue.powerSeriesSquareRoot, Catalogue.TruncatedPolynomialAlgebras.seriesCoords, Catalogue.TruncatedPolynomialAlgebras.idealElement]}
+- {record: M001462, module: Catalogue.TruncatedPolynomialAlgebras, declarations: [Catalogue.powerSeriesPower, Catalogue.TruncatedPolynomialAlgebras.seriesCoords, Catalogue.TruncatedPolynomialAlgebras.idealElement]}
+- {record: O000111, module: Catalogue.ConstacyclicConvolutionAlgebras, declarations: [Catalogue.ConstacyclicConvolutionAlgebras, Catalogue.ConstacyclicConvolutionAlgebras.basis]}
+- {record: M000311, module: Catalogue.ConstacyclicConvolutionAlgebras, declarations: [Catalogue.constacyclicConvolution]}
+- {record: M000042, module: Catalogue.ConstacyclicConvolutionAlgebras, declarations: [Catalogue.constacyclicConvolutionInverse]}
+- {record: M000663, module: Catalogue.ConstacyclicConvolutionAlgebras, declarations: [Catalogue.constacyclicConvolutionSquaring]}
+- {record: O000118, module: Catalogue.FiniteFieldExtensions, declarations: [Catalogue.FiniteFieldExtensions, Catalogue.FiniteFieldExtensions.basis]}
+- {record: M000318, module: Catalogue.FiniteFieldExtensions, declarations: [Catalogue.finiteFieldMultiplication]}
+- {record: M000672, module: Catalogue.FiniteFieldExtensions, declarations: [Catalogue.finiteFieldSquaring]}
+- {record: M000673, module: Catalogue.FiniteFieldExtensions, declarations: [Catalogue.finiteFieldFrobenius]}
+- {record: M000674, module: Catalogue.FiniteFieldExtensions, declarations: [Catalogue.finiteFieldTrace]}
+- {record: M000675, module: Catalogue.FiniteFieldExtensions, declarations: [Catalogue.finiteFieldNorm]}
+- {record: M000676, module: Catalogue.FiniteFieldExtensions, declarations: [Catalogue.finiteFieldInverse]}
+- {record: O000128, module: Catalogue.AlgebrasWithStructureConstants, declarations: [Catalogue.AlgebrasWithStructureConstants, Catalogue.AlgebrasWithStructureConstants.basis]}
+- {record: M000328, module: Catalogue.AlgebrasWithStructureConstants, declarations: [Catalogue.structureConstantMultiplication]}
+- {record: M000696, module: Catalogue.AlgebrasWithStructureConstants, declarations: [Catalogue.structureConstantSquaring]}
+- {record: M000697, module: Catalogue.AlgebrasWithStructureConstants, declarations: [Catalogue.structureConstantCommutator]}
+- {record: M000698, module: Catalogue.AlgebrasWithStructureConstants, declarations: [Catalogue.structureConstantAssociator]}
+- {record: O000221, module: Catalogue.FiniteSemifields, declarations: [Catalogue.FiniteSemifields, Catalogue.FiniteSemifields.basis, Catalogue.IsSemifieldTensor]}
+- {record: M000471, module: Catalogue.FiniteSemifields, declarations: [Catalogue.finiteSemifieldMultiplication]}
+- {record: M000703, module: Catalogue.FiniteSemifields, declarations: [Catalogue.finiteSemifieldSquaring]}
+- {record: M000704, module: Catalogue.FiniteSemifields, declarations: [Catalogue.finiteSemifieldCommutator]}
+- {record: M000705, module: Catalogue.FiniteSemifields, declarations: [Catalogue.finiteSemifieldAssociator]}
+- {record: O000376, module: Catalogue.AesColumnRing, declarations: [Catalogue.AesColumnRing, Catalogue.AesColumnRing.basis, Catalogue.AesColumnRing.columnBasis, Catalogue.AesColumnRing.ofBytes]}
+- {record: M001355, module: Catalogue.AesColumnRing, declarations: [Catalogue.aesColumnRingMultiplication]}
+- {record: M001356, module: Catalogue.AesColumnRing, declarations: [Catalogue.aesMixColumns, Catalogue.AesColumnRing.ofBytes]}
+- {record: M001357, module: Catalogue.AesColumnRing, declarations: [Catalogue.aesInverseMixColumns, Catalogue.AesColumnRing.ofBytes]}
+- {record: O000377, module: Catalogue.GhashField, declarations: [Catalogue.GhashField, Catalogue.GhashField.basis, Catalogue.GhashField.ofBlock]}
+- {record: M001358, module: Catalogue.GhashField, declarations: [Catalogue.ghashFieldMultiplication]}
+- {record: M001359, module: Catalogue.GhashField, declarations: [Catalogue.ghashFieldSquaring]}
+- {record: M001360, module: Catalogue.GhashField, declarations: [Catalogue.ghash]}
+- {record: O000378, module: Catalogue.BinaryExtensionFields, declarations: [Catalogue.BinaryExtensionFields, Catalogue.BinaryExtensionFields.basis]}
+- {record: M001361, module: Catalogue.BinaryExtensionFields, declarations: [Catalogue.binaryFieldMultiplication]}
+- {record: M001362, module: Catalogue.BinaryExtensionFields, declarations: [Catalogue.binaryFieldSquaring]}
+- {record: M001363, module: Catalogue.BinaryExtensionFields, declarations: [Catalogue.binaryFieldInverse]}
+- {record: M001364, module: Catalogue.BinaryExtensionFields, declarations: [Catalogue.binaryFieldTrace]}
+- {record: M001365, module: Catalogue.BinaryExtensionFields, declarations: [Catalogue.carryLessMultiplication]}
+- {record: O000379, module: Catalogue.PairingQuadraticExtensionFields, declarations: [Catalogue.PairingQuadraticExtensionFields, Catalogue.PairingQuadraticExtensionFields.basis]}
+- {record: M001366, module: Catalogue.PairingQuadraticExtensionFields, declarations: [Catalogue.fp2Multiplication]}
+- {record: M001367, module: Catalogue.PairingQuadraticExtensionFields, declarations: [Catalogue.fp2Squaring]}
+- {record: M001368, module: Catalogue.PairingQuadraticExtensionFields, declarations: [Catalogue.fp2Inverse]}
+- {record: M001369, module: Catalogue.PairingQuadraticExtensionFields, declarations: [Catalogue.fp2Conjugation]}
+- {record: M001370, module: Catalogue.PairingQuadraticExtensionFields, declarations: [Catalogue.fp2Norm]}
+- {record: O000380, module: Catalogue.PairingSexticExtensionFields, declarations: [Catalogue.PairingSexticExtensionFields, Catalogue.PairingSexticExtensionFields.basis, Catalogue.PairingSexticExtensionFields.basisOverQuadratic]}
+- {record: M001371, module: Catalogue.PairingSexticExtensionFields, declarations: [Catalogue.fp6Multiplication]}
+- {record: M001372, module: Catalogue.PairingSexticExtensionFields, declarations: [Catalogue.fp6Squaring]}
+- {record: M001373, module: Catalogue.PairingSexticExtensionFields, declarations: [Catalogue.fp6Inverse]}
+- {record: O000381, module: Catalogue.PairingDegree12ExtensionFields, declarations: [Catalogue.PairingDegree12ExtensionFields, Catalogue.PairingDegree12ExtensionFields.basis, Catalogue.PairingDegree12ExtensionFields.basisOverSextic]}
+- {record: M001374, module: Catalogue.PairingDegree12ExtensionFields, declarations: [Catalogue.fp12Multiplication]}
+- {record: M001375, module: Catalogue.PairingDegree12ExtensionFields, declarations: [Catalogue.fp12Squaring]}
+- {record: M001376, module: Catalogue.PairingDegree12ExtensionFields, declarations: [Catalogue.fp12CyclotomicSquaring]}
+- {record: M001377, module: Catalogue.PairingDegree12ExtensionFields, declarations: [Catalogue.fp12Inverse]}
+- {record: M001378, module: Catalogue.PairingDegree12ExtensionFields, declarations: [Catalogue.fp12Frobenius]}
+- {record: M001623, module: Catalogue.PairingDegree12ExtensionFields, declarations: [Catalogue.fp12Conjugation]}
+- {record: O000382, module: Catalogue.MlKemPolynomialRing, declarations: [Catalogue.MlKemPolynomialRing, Catalogue.MlKemPolynomialRing.basis]}
+- {record: M001379, module: Catalogue.MlKemPolynomialRing, declarations: [Catalogue.mlKemRingMultiplication]}
+- {record: M001380, module: Catalogue.MlKemPolynomialRing, declarations: [Catalogue.mlKemNtt, Catalogue.MlKemPolynomialRing.gamma]}
+- {record: M001382, module: Catalogue.MlKemPolynomialRing, declarations: [Catalogue.mlKemNttDomainMultiplication, Catalogue.MlKemPolynomialRing.gamma]}
+- {record: M001381, module: Catalogue.Maps.MlKemInverseNtt, declarations: [Catalogue.mlKemInverseNtt]}
+- {record: O000383, module: Catalogue.MlDsaPolynomialRing, declarations: [Catalogue.MlDsaPolynomialRing, Catalogue.MlDsaPolynomialRing.basis]}
+- {record: M001383, module: Catalogue.MlDsaPolynomialRing, declarations: [Catalogue.mlDsaRingMultiplication]}
+- {record: M001384, module: Catalogue.MlDsaPolynomialRing, declarations: [Catalogue.mlDsaNtt, Catalogue.MlDsaPolynomialRing.root]}
+- {record: M001385, module: Catalogue.Maps.MlDsaInverseNtt, declarations: [Catalogue.mlDsaInverseNtt]}
+- {record: O000384, module: Catalogue.NtruConvolutionRings, declarations: [Catalogue.NtruConvolutionRings, Catalogue.NtruConvolutionRings.basis]}
+- {record: M001386, module: Catalogue.NtruConvolutionRings, declarations: [Catalogue.ntruRingMultiplication]}
+- {record: M001387, module: Catalogue.NtruConvolutionRings, declarations: [Catalogue.ntruRingInverse]}
+- {record: M001397, module: Catalogue.Maps.VectorialBooleanFunction, declarations: [Catalogue.vectorialBooleanFunction, Catalogue.anfCoeff]}
+- {record: M001398, module: Catalogue.Maps.PresentSBox, declarations: [Catalogue.presentSBox, Catalogue.presentSBoxTable]}
+- {record: M001399, module: Catalogue.Maps.KeccakChi, declarations: [Catalogue.keccakChi]}
+- {record: M001400, module: Catalogue.Maps.BinaryLinearLayer, declarations: [Catalogue.binaryLinearLayer]}
+- {record: M001402, module: Catalogue.Maps.KeccakTheta, declarations: [Catalogue.keccakTheta, Catalogue.keccakPosition]}
+- {record: M000020, module: Catalogue.Maps.PolynomialMultiplication, declarations: [Catalogue.polynomialMultiplication]}
+- {record: M001450, module: Catalogue.Maps.PolynomialEvaluation, declarations: [Catalogue.polynomialEvaluation]}
+- {record: M001451, module: Catalogue.Maps.FixedPolynomialEvaluation, declarations: [Catalogue.fixedPolynomialEvaluation]}
+- {record: M001452, module: Catalogue.Maps.PolynomialDivisionWithRemainder, declarations: [Catalogue.polynomialDivisionWithRemainder]}
+- {record: M001453, module: Catalogue.Maps.PolynomialInterpolation, declarations: [Catalogue.polynomialInterpolation]}
+- {record: M001463, module: Catalogue.Maps.MultivariatePolynomialMultiplication, declarations: [Catalogue.multivariatePolynomialMultiplication, Catalogue.MultivariatePolynomialMultiplication.tensor, Catalogue.lexDigit]}
+- {record: M001465, module: Catalogue.Maps.ElementarySymmetricPolynomials, declarations: [Catalogue.elementarySymmetricPolynomials]}
+- {record: M001470, module: Catalogue.Maps.Monomial, declarations: [Catalogue.monomial]}
+- {record: M001391, module: Catalogue.Maps.ReedSolomonEvaluationEncoding, declarations: [Catalogue.reedSolomonEvaluationEncoding]}
+- {record: M001392, module: Catalogue.Maps.ReedSolomonGeneratorEncoding, declarations: [Catalogue.reedSolomonGeneratorEncoding, Catalogue.reedSolomonGenerator]}
+- {record: M001393, module: Catalogue.Maps.ReedSolomonSystematicEncoding, declarations: [Catalogue.reedSolomonSystematicEncoding]}
+- {record: M001394, module: Catalogue.Maps.ReedSolomonSyndromes, declarations: [Catalogue.reedSolomonSyndromes]}
+- {record: M001395, module: Catalogue.Maps.BchEncoding, declarations: [Catalogue.bchEncoding, Catalogue.bchGenerator]}
+- {record: M001396, module: Catalogue.Maps.BchSyndromes, declarations: [Catalogue.bchSyndromes]}
+- {record: M001401, module: Catalogue.Maps.MdsMatrixMultiplication, declarations: [Catalogue.mdsMatrixMultiplication]}
+- {record: M001285, module: Catalogue.Maps.AdditiveFourierTransform, declarations: [Catalogue.additiveFourierTransform, Catalogue.subspacePoint]}
+- {record: M001286, module: Catalogue.Maps.AdditiveFourierTransformInTheLinChungHanBasis, declarations: [Catalogue.additiveFourierTransformInTheLinChungHanBasis, Catalogue.linChungHanPoly, Catalogue.subspaceVanishing]}
+- {record: O000119, module: Catalogue.TruncatedPolynomialAlgebrasOverFieldExtensions, declarations: [Catalogue.TruncatedPolynomialAlgebrasOverFieldExtensions, Catalogue.TruncatedPolynomialAlgebrasOverFieldExtensions.basis, Catalogue.TruncatedPolynomialAlgebrasOverFieldExtensions.basisOverExtension]}
+- {record: M000319, module: Catalogue.TruncatedPolynomialAlgebrasOverFieldExtensions, declarations: [Catalogue.truncatedPolynomialMultiplicationOverFieldExtensions]}
+- {record: M000677, module: Catalogue.TruncatedPolynomialAlgebrasOverFieldExtensions, declarations: [Catalogue.truncatedPolynomialSquaringOverFieldExtensions]}
+- {record: M000678, module: Catalogue.TruncatedPolynomialAlgebrasOverFieldExtensions, declarations: [Catalogue.truncatedPolynomialInverseOverFieldExtensions]}
+- {record: O000112, module: Catalogue.MultivariateTruncatedPolynomialAlgebras, declarations: [Catalogue.MultivariateTruncatedPolynomialAlgebras, Catalogue.MultivariateTruncatedPolynomialAlgebras.basis, Catalogue.MultivariateTruncatedPolynomialAlgebras.tensor, Catalogue.mixedDigit]}
+- {record: M000312, module: Catalogue.MultivariateTruncatedPolynomialAlgebras, declarations: [Catalogue.multivariateTruncatedPolynomialMultiplication]}
+- {record: M000664, module: Catalogue.MultivariateTruncatedPolynomialAlgebras, declarations: [Catalogue.multivariateTruncatedPolynomialSquaring]}
+- {record: M001005, module: Catalogue.MultivariateTruncatedPolynomialAlgebras, declarations: [Catalogue.bivariateTruncatedPolynomialMultiplication]}
+- {record: M000043, module: Catalogue.MultivariateTruncatedPolynomialAlgebras, declarations: [Catalogue.multivariateTruncatedPolynomialInverse]}
+- {record: O000113, module: Catalogue.TotalDegreeTruncatedPolynomialAlgebras, declarations: [Catalogue.TotalDegreeTruncatedPolynomialAlgebras, Catalogue.TotalDegreeTruncatedPolynomialAlgebras.basis, Catalogue.TotalDegreeTruncatedPolynomialAlgebras.tensor, Catalogue.totalDegreeMonomials, Catalogue.vecsOfSum]}
+- {record: M000313, module: Catalogue.TotalDegreeTruncatedPolynomialAlgebras, declarations: [Catalogue.totalDegreeTruncatedPolynomialMultiplication]}
+- {record: M000665, module: Catalogue.TotalDegreeTruncatedPolynomialAlgebras, declarations: [Catalogue.totalDegreeTruncatedPolynomialSquaring]}
+- {record: M000666, module: Catalogue.TotalDegreeTruncatedPolynomialAlgebras, declarations: [Catalogue.totalDegreeTruncatedPolynomialInverse]}
+- {record: O000114, module: Catalogue.FiniteDimensionalPolynomialQuotients, declarations: [Catalogue.FiniteDimensionalPolynomialQuotients]}
+- {record: M000314, module: Catalogue.FiniteDimensionalPolynomialQuotients, declarations: [Catalogue.polynomialQuotientMultiplication]}
+- {record: M000667, module: Catalogue.FiniteDimensionalPolynomialQuotients, declarations: [Catalogue.polynomialQuotientSquaring]}

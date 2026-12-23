@@ -32,3 +32,11 @@ moreLeanArgs = ["-DwarningAsError=true", "-DElab.async=false", "-s", "65536"]
 name = "Tests"
 srcDir = "tests"
 moreLeanArgs = ["-DwarningAsError=true", "-DElab.async=false", "-s", "65536"]
+
+# Lean definitions of the catalogue's algebras and maps, one module per object, with tests
+# that compare them with the records, all under definitions/Catalogue/.
+[[lean_lib]]
+name = "Catalogue"
+srcDir = "definitions"
+globs = ["Catalogue.*"]
+moreLeanArgs = ["-DwarningAsError=true", "-DElab.async=false", "-s", "65536"]

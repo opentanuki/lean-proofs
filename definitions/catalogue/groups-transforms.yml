@@ -1,0 +1,58 @@
+# The Lean definitions of the records of the share groups-transforms: the module that holds each
+# record and the full names of its declarations, with the main declaration first. Helpers shared
+# by these modules are in `Catalogue.Support.GroupsTransforms`.
+- {record: O000009, module: Catalogue.ElementaryAbelian2GroupAlgebras, declarations: [Catalogue.ElementaryAbelian2GroupAlgebras, Catalogue.ElementaryAbelian2GroupAlgebras.basis, Catalogue.ElementaryAbelian2GroupAlgebras.index]}
+- {record: M000015, module: Catalogue.ElementaryAbelian2GroupAlgebras, declarations: [Catalogue.dyadicConvolution]}
+- {record: M000016, module: Catalogue.ElementaryAbelian2GroupAlgebras, declarations: [Catalogue.walshHadamardTransform]}
+- {record: M000615, module: Catalogue.ElementaryAbelian2GroupAlgebras, declarations: [Catalogue.elementaryAbelian2GroupAlgebraSquaring]}
+- {record: O000358, module: Catalogue.DihedralGroupAlgebras, declarations: [Catalogue.DihedralGroupAlgebras, Catalogue.DihedralGroupAlgebras.basis, Catalogue.DihedralGroupAlgebras.order, Catalogue.DihedralGroupAlgebras.element]}
+- {record: M001280, module: Catalogue.DihedralGroupAlgebras, declarations: [Catalogue.dihedralGroupFourierTransform, Catalogue.DihedralGroupAlgebras.factorValue, Catalogue.DihedralGroupAlgebras.twoDimRep, Catalogue.DihedralGroupAlgebras.factorCount, Catalogue.DihedralGroupAlgebras.factorSize, Catalogue.DihedralGroupAlgebras.characterCount]}
+- {record: O000124, module: Catalogue.GroupAlgebras, declarations: [Catalogue.GroupAlgebras, Catalogue.GroupAlgebras.basis]}
+- {record: M000324, module: Catalogue.GroupAlgebras, declarations: [Catalogue.groupAlgebraMultiplication]}
+- {record: M000685, module: Catalogue.GroupAlgebras, declarations: [Catalogue.groupAlgebraSquaring]}
+- {record: M000686, module: Catalogue.GroupAlgebras, declarations: [Catalogue.groupAlgebraCommutator]}
+- {record: M000687, module: Catalogue.GroupAlgebras, declarations: [Catalogue.groupAlgebraInvolution]}
+- {record: M000688, module: Catalogue.GroupAlgebras, declarations: [Catalogue.groupAlgebraFourierTransform]}
+- {record: M001006, module: Catalogue.GroupAlgebras, declarations: [Catalogue.extraspecialGroupAlgebraMultiplication, Catalogue.ExtraspecialGroup, Catalogue.ExtraspecialGroup.order, Catalogue.ExtraspecialGroup.vectorIndex]}
+- {record: M001007, module: Catalogue.GroupAlgebras, declarations: [Catalogue.dihedralGroupAlgebraMultiplication]}
+- {record: O000125, module: Catalogue.GreenAlgebrasCyclicPrimeOrder, declarations: [Catalogue.GreenAlgebrasCyclicPrimeOrder, Catalogue.GreenAlgebrasCyclicPrimeOrder.basis, Catalogue.GreenAlgebrasCyclicPrimeOrder.modulus, Catalogue.GreenAlgebrasCyclicPrimeOrder.powerBasis, Catalogue.GreenAlgebrasCyclicPrimeOrder.coeffMatrix]}
+- {record: M000325, module: Catalogue.GreenAlgebrasCyclicPrimeOrder, declarations: [Catalogue.greenAlgebraMultiplication]}
+- {record: M000689, module: Catalogue.GreenAlgebrasCyclicPrimeOrder, declarations: [Catalogue.greenAlgebraSquaring]}
+- {record: O000356, module: Catalogue.FiniteAbelianGroupAlgebras, declarations: [Catalogue.FiniteAbelianGroupAlgebras, Catalogue.FiniteAbelianGroupAlgebras.basis, Catalogue.FiniteAbelianGroupAlgebras.index]}
+- {record: M001261, module: Catalogue.FiniteAbelianGroupAlgebras, declarations: [Catalogue.multidimensionalCyclicConvolution]}
+- {record: M001262, module: Catalogue.FiniteAbelianGroupAlgebras, declarations: [Catalogue.multidimensionalDiscreteFourierTransform]}
+- {record: O000357, module: Catalogue.SymmetricGroupAlgebras, declarations: [Catalogue.SymmetricGroupAlgebras, Catalogue.SymmetricGroupAlgebras.basis, Catalogue.SymmetricGroupAlgebras.order, Catalogue.SymmetricGroupAlgebras.oneLineNotations]}
+- {record: M001278, module: Catalogue.SymmetricGroupAlgebras, declarations: [Catalogue.symmetricGroupAlgebraMultiplication]}
+- {record: M001279, module: Catalogue.SymmetricGroupAlgebras, declarations: [Catalogue.symmetricGroupFourierTransform]}
+- {record: O000360, module: Catalogue.WreathProductGroupAlgebras, declarations: [Catalogue.WreathProductGroupAlgebras, Catalogue.WreathProductGroupAlgebras.basis, Catalogue.WreathProductGroupAlgebras.order, Catalogue.WreathProduct]}
+- {record: M001283, module: Catalogue.WreathProductGroupAlgebras, declarations: [Catalogue.wreathProductGroupAlgebraMultiplication]}
+- {record: M001284, module: Catalogue.WreathProductGroupAlgebras, declarations: [Catalogue.wreathProductFourierTransform]}
+- {record: O000359, module: Catalogue.QuaternionGroupAlgebra, declarations: [Catalogue.QuaternionGroupAlgebra, Catalogue.QuaternionGroupAlgebra.basis, Catalogue.QuaternionGroupAlgebra.order, Catalogue.QuaternionGroupAlgebra.element]}
+- {record: M001281, module: Catalogue.QuaternionGroupAlgebra, declarations: [Catalogue.quaternionGroupAlgebraMultiplication]}
+- {record: M001282, module: Catalogue.QuaternionGroupAlgebra, declarations: [Catalogue.quaternionGroupFourierTransform, Catalogue.QuaternionGroupAlgebra.factorValue, Catalogue.QuaternionGroupAlgebra.factorSize, Catalogue.QuaternionGroupAlgebra.matrixI, Catalogue.QuaternionGroupAlgebra.matrixJ]}
+- {record: M001255, module: Catalogue.Maps.DiscreteFourierTransformOfLength4, declarations: [Catalogue.discreteFourierTransformOfLength4, Catalogue.isPrincipalRoot_neg_I_four]}
+- {record: M001256, module: Catalogue.Maps.DiscreteFourierTransformOfLength5, declarations: [Catalogue.discreteFourierTransformOfLength5, Catalogue.isPrincipalRoot_exp_neg_5]}
+- {record: M001257, module: Catalogue.Maps.DiscreteFourierTransformOfLength7, declarations: [Catalogue.discreteFourierTransformOfLength7, Catalogue.isPrincipalRoot_exp_neg_7]}
+- {record: M001258, module: Catalogue.Maps.DiscreteFourierTransformOfLength8, declarations: [Catalogue.discreteFourierTransformOfLength8, Catalogue.isPrincipalRoot_exp_neg_8]}
+- {record: M001259, module: Catalogue.Maps.DiscreteFourierTransformOfLength9, declarations: [Catalogue.discreteFourierTransformOfLength9, Catalogue.isPrincipalRoot_exp_neg_9]}
+- {record: M001260, module: Catalogue.Maps.DiscreteFourierTransformOfLength16, declarations: [Catalogue.discreteFourierTransformOfLength16, Catalogue.isPrincipalRoot_exp_neg_16]}
+- {record: M001622, module: Catalogue.Maps.CyclicConvolutionInverse, declarations: [Catalogue.cyclicConvolutionInverse]}
+- {record: M001252, module: Catalogue.Maps.InverseDiscreteFourierTransform, declarations: [Catalogue.inverseDiscreteFourierTransform]}
+- {record: M001263, module: Catalogue.Maps.DiscreteCosineTransformI, declarations: [Catalogue.discreteCosineTransformI]}
+- {record: M001264, module: Catalogue.Maps.DiscreteCosineTransformII, declarations: [Catalogue.discreteCosineTransformII]}
+- {record: M001265, module: Catalogue.Maps.DiscreteCosineTransformIII, declarations: [Catalogue.discreteCosineTransformIII]}
+- {record: M001266, module: Catalogue.Maps.DiscreteCosineTransformIV, declarations: [Catalogue.discreteCosineTransformIV]}
+- {record: M001267, module: Catalogue.Maps.DiscreteSineTransformI, declarations: [Catalogue.discreteSineTransformI]}
+- {record: M001268, module: Catalogue.Maps.DiscreteSineTransformII, declarations: [Catalogue.discreteSineTransformII]}
+- {record: M001269, module: Catalogue.Maps.DiscreteSineTransformIII, declarations: [Catalogue.discreteSineTransformIII]}
+- {record: M001270, module: Catalogue.Maps.DiscreteSineTransformIV, declarations: [Catalogue.discreteSineTransformIV]}
+- {record: M001271, module: Catalogue.Maps.JpegForwardDiscreteCosineTransform, declarations: [Catalogue.jpegForwardDiscreteCosineTransform, Catalogue.jpegScale]}
+- {record: M001272, module: Catalogue.Maps.JpegInverseDiscreteCosineTransform, declarations: [Catalogue.jpegInverseDiscreteCosineTransform]}
+- {record: M001274, module: Catalogue.Maps.HaarWaveletTransform, declarations: [Catalogue.haarWaveletTransform, Catalogue.haarApproximation, Catalogue.haarDetail]}
+- {record: M001275, module: Catalogue.Maps.LinearCrossCorrelation, declarations: [Catalogue.linearCrossCorrelation, Catalogue.linearCrossCorrelationTensor]}
+- {record: M001276, module: Catalogue.Maps.FiniteImpulseResponseFiltering, declarations: [Catalogue.finiteImpulseResponseFiltering, Catalogue.finiteImpulseResponseFilteringTensor]}
+- {record: M001277, module: Catalogue.Maps.TwoDimensionalFiniteImpulseResponseFiltering, declarations: [Catalogue.twoDimensionalFiniteImpulseResponseFiltering, Catalogue.twoDimensionalFiniteImpulseResponseFilteringTensor]}
+- {record: M001466, module: Catalogue.Maps.IteratedMatrixMultiplication, declarations: [Catalogue.iteratedMatrixMultiplication]}
+- {record: M000340, module: Catalogue.Maps.LittleCoppersmithWinogradTensors, declarations: [Catalogue.littleCoppersmithWinogradTensors]}
+- {record: M000341, module: Catalogue.Maps.SkewLittleCoppersmithWinogradTensors, declarations: [Catalogue.skewLittleCoppersmithWinogradTensors, Catalogue.skewLittleCoppersmithWinogradTensor]}
+- {record: M001469, module: Catalogue.Maps.CoppersmithWinogradTensors, declarations: [Catalogue.coppersmithWinogradTensors, Catalogue.coppersmithWinogradTensor]}

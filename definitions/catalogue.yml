@@ -1,0 +1,53 @@
+# The Lean definition of each catalogue record: the module that holds it and the full names of
+# its declarations, with the main declaration first. Definitions shared by many records, such as
+# `Catalogue.StructAlg` and `Catalogue.diagonalPolynomial`, are in `Catalogue.Basic`, and the
+# checks of each module against its records are in `Catalogue.Tests`.
+- {record: O000004, module: Catalogue.Quaternions, declarations: [Catalogue.Quaternions, Catalogue.Quaternions.basis]}
+- {record: M000001, module: Catalogue.Quaternions, declarations: [Catalogue.quaternionMultiplication]}
+- {record: M000002, module: Catalogue.Quaternions, declarations: [Catalogue.quaternionSquaring]}
+- {record: M000004, module: Catalogue.Quaternions, declarations: [Catalogue.quaternionConjugation]}
+- {record: M000005, module: Catalogue.Quaternions, declarations: [Catalogue.quaternionAddition]}
+- {record: M000006, module: Catalogue.Quaternions, declarations: [Catalogue.quaternionNorm]}
+- {record: M000007, module: Catalogue.Quaternions, declarations: [Catalogue.quaternionDotProduct, Catalogue.Quaternions.rePart]}
+- {record: M000008, module: Catalogue.Quaternions, declarations: [Catalogue.pureQuaternionDotProduct, Catalogue.Quaternions.ofPure, Catalogue.Quaternions.rePart]}
+- {record: M000009, module: Catalogue.Quaternions, declarations: [Catalogue.pureQuaternionCrossProduct, Catalogue.Quaternions.ofPure, Catalogue.Quaternions.imPart]}
+- {record: M000010, module: Catalogue.Quaternions, declarations: [Catalogue.quaternionCommutator, Catalogue.Quaternions.imPart]}
+- {record: M000012, module: Catalogue.Quaternions, declarations: [Catalogue.quaternionRotationMatrix]}
+- {record: M000035, module: Catalogue.Quaternions, declarations: [Catalogue.quaternionInverse]}
+- {record: M000036, module: Catalogue.Quaternions, declarations: [Catalogue.quaternionSandwichProduct, Catalogue.Quaternions.imPart]}
+- {record: O000304, module: Catalogue.ComplexNumbers, declarations: [Catalogue.ComplexNumbers, Catalogue.ComplexNumbers.basis]}
+- {record: M001015, module: Catalogue.ComplexNumbers, declarations: [Catalogue.complexMultiplication]}
+- {record: M001016, module: Catalogue.ComplexNumbers, declarations: [Catalogue.complexSquaring]}
+- {record: M001017, module: Catalogue.ComplexNumbers, declarations: [Catalogue.complexConjugation]}
+- {record: M001018, module: Catalogue.ComplexNumbers, declarations: [Catalogue.complexNorm]}
+- {record: M001019, module: Catalogue.ComplexNumbers, declarations: [Catalogue.complexInverse]}
+- {record: O000375, module: Catalogue.AesField, declarations: [Catalogue.AesField, Catalogue.AesField.basis, Catalogue.AesField.ofByte]}
+- {record: M001350, module: Catalogue.AesField, declarations: [Catalogue.aesFieldMultiplication]}
+- {record: M001351, module: Catalogue.AesField, declarations: [Catalogue.aesFieldSquaring]}
+- {record: M001352, module: Catalogue.AesField, declarations: [Catalogue.aesFieldInverse]}
+- {record: M001353, module: Catalogue.AesField, declarations: [Catalogue.aesSBox, Catalogue.AesField.ofByte]}
+- {record: M001354, module: Catalogue.AesField, declarations: [Catalogue.aesInverseSBox, Catalogue.AesField.ofByte]}
+- {record: O000355, module: Catalogue.CyclicGroupAlgebras, declarations: [Catalogue.CyclicGroupAlgebras, Catalogue.CyclicGroupAlgebras.basis]}
+- {record: M001250, module: Catalogue.CyclicGroupAlgebras, declarations: [Catalogue.cyclicConvolution]}
+- {record: M001251, module: Catalogue.CyclicGroupAlgebras, declarations: [Catalogue.discreteFourierTransform]}
+- {record: M001253, module: Catalogue.CyclicGroupAlgebras, declarations: [Catalogue.discreteFourierTransformOfLength2, Catalogue.isPrincipalRoot_neg_one_two]}
+- {record: M001254, module: Catalogue.CyclicGroupAlgebras, declarations: [Catalogue.discreteFourierTransformOfLength3, Catalogue.isPrincipalRoot_exp_three]}
+- {record: M001273, module: Catalogue.CyclicGroupAlgebras, declarations: [Catalogue.discreteHartleyTransform]}
+- {record: O000100, module: Catalogue.MatrixAlgebras, declarations: [Catalogue.MatrixAlgebras, Catalogue.MatrixAlgebras.basis]}
+- {record: M000100, module: Catalogue.MatrixAlgebras, declarations: [Catalogue.matrixMultiplication]}
+- {record: M000638, module: Catalogue.MatrixAlgebras, declarations: [Catalogue.matrixDeterminant]}
+- {record: M000639, module: Catalogue.MatrixAlgebras, declarations: [Catalogue.matrixInverse]}
+- {record: O000257, module: Catalogue.TemperleyLiebAlgebras, declarations: [Catalogue.TemperleyLiebAlgebras, Catalogue.TemperleyLiebAlgebras.basis, Catalogue.TemperleyLiebAlgebras.tensor, Catalogue.TemperleyLiebAlgebras.diagram, Catalogue.TemperleyLiebAlgebras.stack, Catalogue.TemperleyLiebAlgebras.follow, Catalogue.TemperleyLiebAlgebras.loops, Catalogue.TemperleyLiebAlgebras.loopMin, Catalogue.TemperleyLiebAlgebras.dyckWords, Catalogue.TemperleyLiebAlgebras.wordLE, Catalogue.TemperleyLiebAlgebras.dyckWordsAux, Catalogue.TemperleyLiebAlgebras.diagramOfWord, Catalogue.TemperleyLiebAlgebras.boundary, Catalogue.TemperleyLiebAlgebras.arcs, Catalogue.TemperleyLiebAlgebras.arcsAux]}
+- {record: M000507, module: Catalogue.TemperleyLiebAlgebras, declarations: [Catalogue.temperleyLiebMultiplication]}
+- {record: M000800, module: Catalogue.TemperleyLiebAlgebras, declarations: [Catalogue.temperleyLiebSquaring]}
+- {record: O000127, module: Catalogue.CliffordAlgebras, declarations: [Catalogue.CliffordAlgebras, Catalogue.CliffordAlgebras.basis, Catalogue.CliffordAlgebras.tensor, Catalogue.CliffordAlgebras.sign, Catalogue.CliffordAlgebras.instRing, Catalogue.CliffordAlgebras.instAlgebra]}
+- {record: M000327, module: Catalogue.CliffordAlgebras, declarations: [Catalogue.cliffordProduct]}
+- {record: M000691, module: Catalogue.CliffordAlgebras, declarations: [Catalogue.cliffordSquaring]}
+- {record: M000693, module: Catalogue.CliffordAlgebras, declarations: [Catalogue.cliffordReversion]}
+- {record: O000321, module: Catalogue.So3LieAlgebra, declarations: [Catalogue.So3LieAlgebra, Catalogue.So3LieAlgebra.basis, Catalogue.So3LieAlgebra.tensor, Catalogue.So3LieAlgebra.instLieRing, Catalogue.So3LieAlgebra.instLieAlgebra]}
+- {record: M001112, module: Catalogue.So3LieAlgebra, declarations: [Catalogue.so3LieBracket]}
+- {record: O000232, module: Catalogue.JordanSpinFactors, declarations: [Catalogue.JordanSpinFactors, Catalogue.JordanSpinFactors.basis]}
+- {record: M000482, module: Catalogue.JordanSpinFactors, declarations: [Catalogue.jordanSpinFactorProduct]}
+- {record: M000734, module: Catalogue.JordanSpinFactors, declarations: [Catalogue.jordanSpinFactorSquaring]}
+- {record: M001558, module: Catalogue.JordanSpinFactors, declarations: [Catalogue.jordanSpinFactorDeterminant]}
+- {record: M001464, module: Catalogue.Maps.ElementarySymmetricPolynomial, declarations: [Catalogue.elementarySymmetricPolynomial]}
