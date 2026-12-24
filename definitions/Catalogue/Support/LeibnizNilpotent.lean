@@ -1,4 +1,5 @@
 import Catalogue.Basic
+import Catalogue.Support.StructAlgLie
 
 /-! Helpers shared by the definitions of the nilpotent Lie algebras, the Lie algebras of prime
 characteristic, the Leibniz, Zinbiel, pre-Lie and Novikov algebras, and the quandle algebras.
@@ -120,13 +121,6 @@ theorem basis_mul_basis (i j : Fin d) :
 theorem equivFun_symm_apply' (f : Fin d → R) (k : Fin d) :
     (equivFun.symm f : StructAlg R T) k = f k := rfl
 
-/-- An alternating structure tensor, `T i j k = -T j i k` and `T i i k = 0`, gives `x * x = 0`. -/
-theorem mul_self_of_tensor (h1 : ∀ i j k, T j i k = -T i j k) (h2 : ∀ i k, T i i k = 0)
-    (x : StructAlg R T) : x * x = 0 :=
-  ext fun k => by
-    rw [mul_apply, zero_apply]
-    exact sum_sum_eq_zero_of_antisymm _ (fun i j => by rw [h1]; ring) (fun i => by rw [h2]; ring)
-
 /-- Two trilinear expressions in the product of `StructAlg R T` agree when they agree on basis
 elements. -/
 private theorem trilinear_ext {f g : StructAlg R T →ₗ[R] StructAlg R T →ₗ[R] StructAlg R T →ₗ[R]
@@ -144,23 +138,6 @@ private noncomputable def leftNested : StructAlg R T →ₗ[R] StructAlg R T →
 
 /-- The value of `leftNested`. -/
 private theorem leftNested_apply (x y z : StructAlg R T) : leftNested x y z = x * (y * z) := rfl
-
-/-- The Jacobi identity in the Leibniz form `x(yz) = (xy)z + y(xz)` holds when it holds on basis
-elements, that is, when `∑ m, T j k m * T i m l = ∑ m, T i j m * T m k l + ∑ m, T i k m * T j m l`
-for all `i, j, k, l`. -/
-theorem leibniz_of_tensor
-    (h : ∀ i j k l, ∑ m, T j k m * T i m l = ∑ m, T i j m * T m k l + ∑ m, T i k m * T j m l)
-    (x y z : StructAlg R T) : x * (y * z) = x * y * z + y * (x * z) := by
-  have := trilinear_ext (f := leftNested)
-    (g := (LinearMap.mul R (StructAlg R T)).compr₂ (LinearMap.mul R (StructAlg R T)) +
-      leftNested.flip) (fun i j k l => by
-      simp only [leftNested_apply, LinearMap.add_apply, LinearMap.compr₂_apply,
-        LinearMap.mul_apply', LinearMap.flip_apply, add_apply, basis_mul_apply,
-        mul_basis_apply, basis_mul_basis, equivFun_symm_apply']
-      simp only [mul_comm (T _ _ l)]
-      exact h i j k l) x y z
-  simpa only [leftNested_apply, LinearMap.add_apply, LinearMap.compr₂_apply, LinearMap.mul_apply',
-    LinearMap.flip_apply] using this
 
 /-- For a structure tensor with at most one nonzero output per pair of basis elements,
 `e_a e_b = w a b e_{s a b}`, the basis form of the Jacobi identity is an identity between the

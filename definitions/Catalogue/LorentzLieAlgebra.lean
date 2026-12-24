@@ -81,16 +81,16 @@ end LorentzLieAlgebra
 /-- The algebra is a Lie ring whose bracket is its product. -/
 instance LorentzLieAlgebra.instLieRing (R : Type*) [CommRing R] : LieRing (LorentzLieAlgebra R) :=
   StructAlg.lieRing
-    (StructAlg.mul_self_of_tensor (LorentzLieAlgebra.tensor_lie R).1
-      (LorentzLieAlgebra.tensor_lie R).2.1)
+    (StructAlg.mul_self_of_tensor (fun i j k => (LorentzLieAlgebra.tensor_lie R).2.1 j i k)
+      (LorentzLieAlgebra.tensor_lie R).1)
     (StructAlg.leibniz_of_tensor (LorentzLieAlgebra.tensor_lie R).2.2)
 
 /-- The algebra is a Lie algebra over `R`. -/
 instance LorentzLieAlgebra.instLieAlgebra (R : Type*) [CommRing R] :
     LieAlgebra R (LorentzLieAlgebra R) :=
   StructAlg.lieAlgebra
-    (StructAlg.mul_self_of_tensor (LorentzLieAlgebra.tensor_lie R).1
-      (LorentzLieAlgebra.tensor_lie R).2.1)
+    (StructAlg.mul_self_of_tensor (fun i j k => (LorentzLieAlgebra.tensor_lie R).2.1 j i k)
+      (LorentzLieAlgebra.tensor_lie R).1)
     (StructAlg.leibniz_of_tensor (LorentzLieAlgebra.tensor_lie R).2.2)
 
 /-- The bracket of `so(1,3)_R`, the bilinear map whose value on elements `(a_1, b_1)` and

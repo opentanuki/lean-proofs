@@ -1,46 +1,173 @@
 import Catalogue.Basic
+import Mathlib.Algebra.Field.IsField
+import Mathlib.Algebra.Lie.Nilpotent
+import Mathlib.Algebra.Lie.Semisimple.Defs
+import Mathlib.RingTheory.LocalRing.Defs
+import Mathlib.RingTheory.SimpleModule.Basic
+import Mathlib.RingTheory.SimpleRing.Defs
 
 /-! The properties of algebras that the catalogue records, as predicates that every family can
-use. Each predicate is named after a property of the catalogue's vocabulary and states it for a
-type `A` with a product, such as an algebra over a commutative ring.
+use. Each predicate is named after a property of the catalogue's vocabulary. The identities state
+the property for a type `A` with a product, which is the catalogue's product of the algebra, such
+as the product of `StructAlg R T` or the bracket of a Lie algebra given by structure constants.
+The predicates that reuse a notion of Mathlib ask for the structure that Mathlib states it for, a
+ring, a Lie algebra over a commutative ring `R`, or a module over a field `F`, and the catalogue's
+types supply these structures as instances whose operations are the catalogue's.
 
-* `IsUnital A` (property `unital`): some element of `A` is a two-sided identity, Mathlib's
-  `IsUnital`.
-* `IsCommutative A` (property `commutative`): `xy = yx`, Mathlib's `IsMulCommutative`.
-* `IsAssociative A` (property `associative`): `(xy)z = x(yz)`, Lean's `Std.Associative`.
-* `IsAlternative A` (property `alternative`): `x(xy) = (xx)y` and `(yx)x = y(xx)`.
-* `IsDivisionAlgebra A` (property `division-algebra`): `A` is not zero, and multiplication by a
-  nonzero element on either side is a bijection of `A`. -/
+A word that means different things for different kinds of algebra has one predicate for each
+meaning, and the docstring of each predicate says which records use it. None of the properties
+depends on the base ring except `frobenius` and the Lie properties `simple` and `semisimple`,
+whose predicates take the base ring as an argument.
+
+* `unital`: `IsUnital A`, some element is a two-sided identity.
+* `commutative`: `IsCommutative A`, `xy = yx`.
+* `associative`: `IsAssociative A`, `(xy)z = x(yz)`.
+* `alternative`: `IsAlternative A`, `x(xy) = (xx)y` and `(yx)x = y(xx)`.
+* `flexible`: `IsFlexible A`, `(xy)x = x(yx)`.
+* `power-associative`: `IsPowerAssociative A`, all bracketings of a product of copies of one
+  element agree, using `IsProductOf`.
+* `anticommutative`: `IsAnticommutative A`, `xx = 0`.
+* `lie`: `IsLie A`, `xx = 0` and the Jacobi identity.
+* `jordan`: `IsJordan A`, `xy = yx` and `(xy)(xx) = x(y(xx))`.
+* `division-algebra`: `IsDivisionAlgebra A`, multiplication by a nonzero element on either side
+  is a bijection.
+* `field`: `IsField A`, Mathlib's `IsField`.
+* `local`: `IsLocal A`, Mathlib's `IsLocalRing`.
+* `frobenius`: `IsFrobenius F A`, a linear form `φ` makes `(a, b) ↦ φ(ab)` nondegenerate.
+* `simple`: `IsSimple A`, Mathlib's `IsSimpleRing`, for associative and Jordan algebras, and
+  `IsSimpleLie R L`, Mathlib's `LieAlgebra.IsSimple`, for Lie algebras.
+* `semisimple`: `IsSemisimple A`, Mathlib's `IsSemisimpleRing`, for associative algebras, and
+  `IsSemisimpleLie R L`, Mathlib's `LieAlgebra.HasTrivialRadical`, for Lie algebras.
+* `nilpotent`: `IsNilpotentAlgebra A`, every product of `n` elements vanishes, for associative
+  algebras and for nonassociative algebras other than Lie algebras, and `IsNilpotentLie L`,
+  Mathlib's `LieRing.IsNilpotent`, for Lie algebras. -/
 
 namespace Catalogue.Properties
 
-variable (A : Type*)
+/-! ### Identities -/
 
 /-- The property `unital`: some element `e` of `A` is a two-sided identity, that is, `ex = x` and
 `xe = x` for every `x ∈ A`, which is Mathlib's `IsUnital A`. -/
-def IsUnital [Mul A] : Prop :=
+def IsUnital (A : Type*) [Mul A] : Prop :=
   _root_.IsUnital A
 
 /-- The property `commutative`: `xy = yx` for all `x, y ∈ A`, which is Mathlib's
 `IsMulCommutative A`. -/
-def IsCommutative [Mul A] : Prop :=
+def IsCommutative (A : Type*) [Mul A] : Prop :=
   IsMulCommutative A
 
 /-- The property `associative`: `(xy)z = x(yz)` for all `x, y, z ∈ A`, which is Lean's
 `Std.Associative` for the product of `A`. -/
-def IsAssociative [Mul A] : Prop :=
+def IsAssociative (A : Type*) [Mul A] : Prop :=
   Std.Associative (fun x y : A => x * y)
 
 /-- The property `alternative`: the left alternative law `x(xy) = (xx)y` and the right alternative
 law `(yx)x = y(xx)` hold for all `x, y ∈ A`. -/
-def IsAlternative [Mul A] : Prop :=
+def IsAlternative (A : Type*) [Mul A] : Prop :=
   ∀ x y : A, x * (x * y) = x * x * y ∧ y * x * x = y * (x * x)
+
+/-- The property `flexible`: the flexible law `(xy)x = x(yx)` holds for all `x, y ∈ A`. -/
+def IsFlexible (A : Type*) [Mul A] : Prop :=
+  ∀ x y : A, x * y * x = x * (y * x)
+
+/-- `IsProductOf S n y` says that `y` is a product of `n` elements of the set `S ⊆ A` in some
+bracketing: each element of `S` is a product of one element of `S`, and if `y` is a product of `i`
+elements of `S` and `z` is a product of `j` elements of `S`, then `yz` is a product of `i + j`
+elements of `S`. -/
+inductive IsProductOf {A : Type*} [Mul A] (S : Set A) : ℕ → A → Prop
+  | single {y : A} (hy : y ∈ S) : IsProductOf S 1 y
+  | mul {i j : ℕ} {y z : A} (hy : IsProductOf S i y) (hz : IsProductOf S j z) :
+      IsProductOf S (i + j) (y * z)
+
+/-- The property `power-associative`: for every `x ∈ A` and every `n`, all products of `n` copies
+of `x` are equal, whatever their bracketing. For an algebra this says that the subalgebra
+generated by any one element is associative. -/
+def IsPowerAssociative (A : Type*) [Mul A] : Prop :=
+  ∀ (x : A) (n : ℕ) (y z : A), IsProductOf {x} n y → IsProductOf {x} n z → y = z
+
+/-- The property `anticommutative`, in the sense that every record uses: `xx = 0` for every
+`x ∈ A`. For a distributive product it implies `xy = -yx`, and it is equivalent to `xy = -yx` when
+`2` is invertible. -/
+def IsAnticommutative (A : Type*) [Mul A] [Zero A] : Prop :=
+  ∀ x : A, x * x = 0
+
+/-- The property `lie`: the product of `A` is a Lie bracket, that is, `xx = 0` for every `x ∈ A`
+and the Jacobi identity `x(yz) + y(zx) + z(xy) = 0` holds for all `x, y, z ∈ A`. -/
+def IsLie (A : Type*) [Mul A] [Add A] [Zero A] : Prop :=
+  (∀ x : A, x * x = 0) ∧ ∀ x y z : A, x * (y * z) + y * (z * x) + z * (x * y) = 0
+
+/-- The property `jordan`: the product of `A` is commutative, `xy = yx`, and satisfies the Jordan
+identity `(xy)(xx) = x(y(xx))` for all `x, y ∈ A`, as in Mathlib's `IsCommJordan`. -/
+def IsJordan (A : Type*) [Mul A] : Prop :=
+  (∀ x y : A, x * y = y * x) ∧ ∀ x y : A, x * y * (x * x) = x * (y * (x * x))
+
+/-! ### Division algebras, fields, and local rings -/
 
 /-- The property `division-algebra`: `A` has an element other than `0`, and for every nonzero
 `a ∈ A` the left multiplication `x ↦ ax` and the right multiplication `x ↦ xa` are bijections of
 `A`. -/
-def IsDivisionAlgebra [Mul A] [Zero A] : Prop :=
+def IsDivisionAlgebra (A : Type*) [Mul A] [Zero A] : Prop :=
   Nontrivial A ∧
     ∀ a : A, a ≠ 0 → Function.Bijective (fun x => a * x) ∧ Function.Bijective (fun x => x * a)
+
+/-- The property `field`: `A` is commutative, has an element other than `0`, and every nonzero
+element of `A` has a multiplicative inverse, which is Mathlib's `IsField A`. -/
+def IsField (A : Type*) [Semiring A] : Prop :=
+  _root_.IsField A
+
+/-- The property `local`: `A` is not zero, and whenever `a + b = 1` in `A`, one of `a` and `b` is
+a unit, which is Mathlib's `IsLocalRing A`. For a ring that need not be commutative this says that
+the non-units form a two-sided ideal, which is then the unique maximal left ideal and the unique
+maximal right ideal. -/
+def IsLocal (A : Type*) [Semiring A] : Prop :=
+  IsLocalRing A
+
+/-- The property `frobenius` over a field `F`: `A` has finite dimension over `F`, and for some
+linear form `φ : A → F` the bilinear form `(a, b) ↦ φ(ab)` is nondegenerate, so that `φ(ab) = 0`
+for every `b` forces `a = 0` and `φ(ab) = 0` for every `a` forces `b = 0`. -/
+def IsFrobenius (F A : Type*) [Field F] [Mul A] [AddCommGroup A] [Module F A] : Prop :=
+  Module.Finite F A ∧ ∃ φ : A →ₗ[F] F,
+    (∀ a : A, (∀ b : A, φ (a * b) = 0) → a = 0) ∧ ∀ b : A, (∀ a : A, φ (a * b) = 0) → b = 0
+
+/-! ### Simple and semisimple algebras -/
+
+/-- The property `simple` for associative and Jordan algebras: `A` is not zero, and its only
+two-sided ideals are `0` and `A`, which is Mathlib's `IsSimpleRing A`. These ideals are the
+additive subgroups closed under multiplication by every element on either side, so for a unital
+algebra over a commutative ring they are the ideals of the algebra. -/
+def IsSimple (A : Type*) [NonUnitalNonAssocRing A] : Prop :=
+  IsSimpleRing A
+
+/-- The property `simple` for Lie algebras: `L` is not abelian, and its only ideals over `R` are
+`0` and `L`, which is Mathlib's `LieAlgebra.IsSimple R L`. -/
+def IsSimpleLie (R L : Type*) [CommRing R] [LieRing L] [LieAlgebra R L] : Prop :=
+  LieAlgebra.IsSimple R L
+
+/-- The property `semisimple` for associative algebras: as a left module over itself, `A` is a
+direct sum of simple modules, which is Mathlib's `IsSemisimpleRing A`. For an algebra of finite
+dimension over a field this says that its Jacobson radical is zero, or that it is a finite product
+of matrix algebras over division algebras. -/
+def IsSemisimple (A : Type*) [Ring A] : Prop :=
+  IsSemisimpleRing A
+
+/-- The property `semisimple` for Lie algebras: the radical of `L`, its largest solvable ideal over
+`R`, is zero, which is Mathlib's `LieAlgebra.HasTrivialRadical R L` and is equivalent to `L` having
+no nonzero abelian ideal. For a Lie algebra of finite dimension over a field of characteristic zero
+it is equivalent to Mathlib's `LieAlgebra.IsSemisimple`, a direct sum of simple ideals. -/
+def IsSemisimpleLie (R L : Type*) [CommRing R] [LieRing L] [LieAlgebra R L] : Prop :=
+  LieAlgebra.HasTrivialRadical R L
+
+/-! ### Nilpotent algebras -/
+
+/-- The property `nilpotent` for associative algebras and for nonassociative algebras other than
+Lie algebras, such as Leibniz, Zinbiel, and pre-Lie algebras: for some `n ≥ 1`, every product of
+`n` elements of `A`, in every bracketing, is zero. -/
+def IsNilpotentAlgebra (A : Type*) [Mul A] [Zero A] : Prop :=
+  ∃ n : ℕ, 0 < n ∧ ∀ y : A, IsProductOf Set.univ n y → y = 0
+
+/-- The property `nilpotent` for Lie algebras: the lower central series `L ⊇ [L, L] ⊇
+[L, [L, L]] ⊇ ⋯` reaches `0`, which is Mathlib's `LieRing.IsNilpotent L`. -/
+def IsNilpotentLie (L : Type*) [LieRing L] : Prop :=
+  LieRing.IsNilpotent L
 
 end Catalogue.Properties

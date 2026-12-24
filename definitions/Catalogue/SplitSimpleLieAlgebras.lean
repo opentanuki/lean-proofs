@@ -453,7 +453,8 @@ theorem tensor_lie_of_lieCheck {t : CartanType}
 theorem mul_self_of_lieCheck {t : CartanType}
     (h : SplitSimpleLie.lieCheck (dim t) (bracketBasis t) = true) {F : Type*} [Field F]
     [CharZero F] (x : SplitSimpleLieAlgebras t F) : x * x = 0 :=
-  StructAlg.mul_self_of_tensor (tensor_lie_of_lieCheck h F).1 (tensor_lie_of_lieCheck h F).2.1 x
+  StructAlg.mul_self_of_tensor (fun i j k => (tensor_lie_of_lieCheck h F).2.1 j i k)
+    (tensor_lie_of_lieCheck h F).1 x
 
 /-- For a Cartan type whose brackets pass `SplitSimpleLie.lieCheck`, the bracket satisfies the
 Jacobi identity in Leibniz form. -/

@@ -220,13 +220,15 @@ end Su3LieAlgebra
 /-- `su(3)` is a Lie ring whose bracket is its product. -/
 noncomputable instance Su3LieAlgebra.instLieRing : LieRing Su3LieAlgebra :=
   StructAlg.lieRing
-    (StructAlg.mul_self_of_tensor Su3LieAlgebra.tensor_lie.1 Su3LieAlgebra.tensor_lie.2.1)
+    (StructAlg.mul_self_of_tensor (fun i j k => Su3LieAlgebra.tensor_lie.2.1 j i k)
+      Su3LieAlgebra.tensor_lie.1)
     (StructAlg.leibniz_of_tensor Su3LieAlgebra.tensor_lie.2.2)
 
 /-- `su(3)` is a Lie algebra over `ℝ`. -/
 noncomputable instance Su3LieAlgebra.instLieAlgebra : LieAlgebra ℝ Su3LieAlgebra :=
   StructAlg.lieAlgebra
-    (StructAlg.mul_self_of_tensor Su3LieAlgebra.tensor_lie.1 Su3LieAlgebra.tensor_lie.2.1)
+    (StructAlg.mul_self_of_tensor (fun i j k => Su3LieAlgebra.tensor_lie.2.1 j i k)
+      Su3LieAlgebra.tensor_lie.1)
     (StructAlg.leibniz_of_tensor Su3LieAlgebra.tensor_lie.2.2)
 
 /-- The bracket of `su(3)`, the bilinear map with

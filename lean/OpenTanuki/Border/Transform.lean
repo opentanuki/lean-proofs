@@ -48,6 +48,20 @@ theorem BorderRankLE.cycle {T : Tensor m n k F} (h : BorderRankLE T r) : BorderR
   · intro c
     simp [tensorCoordinates, Tensor.cycle]
 
+/-- Exchanging the first two modes preserves a border-rank bound. -/
+theorem BorderRankLE.swap {T : Tensor m n k F} (h : BorderRankLE T r) : BorderRankLE T.swap r := by
+  refine borderRankLE_of_substitution h (fun c => X (c.2.1, c.1, c.2.2))
+    (fun
+      | (t, .inl j) => X (t, .inr (.inl j))
+      | (t, .inr (.inl i)) => X (t, .inl i)
+      | (t, .inr (.inr o)) => X (t, .inr (.inr o))) ?_ ?_
+  · intro c
+    simp only [bind₁_X_right, genericDecomposition, map_sum, map_mul]
+    refine Finset.sum_congr rfl fun t _ => ?_
+    ring
+  · intro c
+    simp [tensorCoordinates, Tensor.swap]
+
 theorem BorderRankLE.mapFirst {T : Tensor m n k F} (h : BorderRankLE T r)
     (P : Matrix (Fin m') (Fin m) F) : BorderRankLE (Tensor.mapFirst P T) r := by
   refine borderRankLE_of_substitution h (fun c => ∑ i, C (P c.1 i) * X (i, c.2.1, c.2.2))
@@ -103,5 +117,12 @@ theorem Equivalent.borderRank_eq {T' : Tensor m' n' k' F} {T : Tensor m n k F}
   · exact borderRank_le_iff.mpr (borderRankLE_borderRank T).cycle
   · have h := (borderRankLE_borderRank T.cycle).cycle.cycle
     exact borderRank_le_iff.mpr h
+
+/-- Exchanging the first two modes preserves border rank. -/
+@[simp] theorem borderRank_swap (T : Tensor m n k F) : borderRank T.swap = borderRank T := by
+  apply le_antisymm (borderRank_le_iff.mpr (borderRankLE_borderRank T).swap)
+  have h := (borderRankLE_borderRank T.swap).swap
+  rw [Tensor.swap_swap] at h
+  exact borderRank_le_iff.mpr h
 
 end OpenTanuki

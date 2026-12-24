@@ -79,16 +79,16 @@ end Se3LieAlgebra
 /-- The algebra is a Lie ring whose bracket is its product. -/
 instance Se3LieAlgebra.instLieRing (R : Type*) [CommRing R] : LieRing (Se3LieAlgebra R) :=
   StructAlg.lieRing
-    (StructAlg.mul_self_of_tensor (Se3LieAlgebra.tensor_lie R).1
-      (Se3LieAlgebra.tensor_lie R).2.1)
+    (StructAlg.mul_self_of_tensor (fun i j k => (Se3LieAlgebra.tensor_lie R).2.1 j i k)
+      (Se3LieAlgebra.tensor_lie R).1)
     (StructAlg.leibniz_of_tensor (Se3LieAlgebra.tensor_lie R).2.2)
 
 /-- The algebra is a Lie algebra over `R`. -/
 instance Se3LieAlgebra.instLieAlgebra (R : Type*) [CommRing R] :
     LieAlgebra R (Se3LieAlgebra R) :=
   StructAlg.lieAlgebra
-    (StructAlg.mul_self_of_tensor (Se3LieAlgebra.tensor_lie R).1
-      (Se3LieAlgebra.tensor_lie R).2.1)
+    (StructAlg.mul_self_of_tensor (fun i j k => (Se3LieAlgebra.tensor_lie R).2.1 j i k)
+      (Se3LieAlgebra.tensor_lie R).1)
     (StructAlg.leibniz_of_tensor (Se3LieAlgebra.tensor_lie R).2.2)
 
 /-- The bracket of `se(3)_R`, the bilinear map whose value on twists `(ω_1, v_1)` and `(ω_2, v_2)`,

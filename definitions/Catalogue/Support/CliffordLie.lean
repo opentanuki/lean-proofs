@@ -1,4 +1,5 @@
 import Catalogue.Basic
+import Catalogue.Support.StructAlgLie
 import Catalogue.CliffordAlgebras
 import Mathlib.Tactic.NoncommRing
 import Mathlib.Algebra.Lie.Killing
@@ -486,73 +487,6 @@ theorem StructAlg.killingForm_eq {R : Type*} [CommRing R] {d : ℕ} {T : Tensor 
     Function.comp_apply, LieAlgebra.ad_apply]
   rfl
 
-/-- Structure constants with `T a a c = 0` and `T a b c = -T b a c` give an alternating product. -/
-theorem StructAlg.mul_self_of_tensor {R : Type*} [CommRing R] {d : ℕ} {T : Tensor d d d R}
-    (hdiag : ∀ a c, T a a c = 0) (hanti : ∀ a b c, T a b c = -T b a c) (x : StructAlg R T) :
-    x * x = 0 := by
-  refine StructAlg.ext fun c => ?_
-  rw [StructAlg.mul_apply, StructAlg.zero_apply, ← Finset.sum_product']
-  refine Finset.sum_involution (fun p _ => p.swap) (fun p _ => ?_) (fun p _ hp => ?_)
-    (fun p _ => Finset.mem_univ _) (fun p _ => Prod.swap_swap p)
-  · simp only [Prod.fst_swap, Prod.snd_swap]
-    rw [hanti p.2 p.1 c]
-    ring
-  · intro h
-    apply hp
-    have : p.1 = p.2 := (Prod.ext_iff.mp h).1.symm
-    rw [this, hdiag]
-    ring
-
-/-- Structure constants satisfying the Jacobi equations
-`∑ m, T b c m T a m e = ∑ m, T a b m T m c e + ∑ m, T a c m T b m e` give a product satisfying the
-Jacobi identity in Leibniz form. -/
-theorem StructAlg.leibniz_of_tensor {R : Type*} [CommRing R] {d : ℕ} {T : Tensor d d d R}
-    (hjac : ∀ a b c e, ∑ m, T b c m * T a m e =
-      ∑ m, T a b m * T m c e + ∑ m, T a c m * T b m e)
-    (x y z : StructAlg R T) : x * (y * z) = x * y * z + y * (x * z) := by
-  refine StructAlg.ext fun e => ?_
-  have r1 : ∀ f : Fin d → Fin d → Fin d → R, ∑ m, ∑ b, ∑ c, f b c m = ∑ b, ∑ c, ∑ m, f b c m :=
-    fun f => Finset.sum_comm.trans (Finset.sum_congr rfl fun _ _ => Finset.sum_comm)
-  have r2 : ∀ f : Fin d → Fin d → Fin d → Fin d → R,
-      ∑ m, ∑ c, ∑ a, ∑ b, f a b c m = ∑ a, ∑ b, ∑ c, ∑ m, f a b c m := fun f =>
-    calc ∑ m, ∑ c, ∑ a, ∑ b, f a b c m = ∑ c, ∑ m, ∑ a, ∑ b, f a b c m := Finset.sum_comm
-      _ = ∑ c, ∑ a, ∑ m, ∑ b, f a b c m := Finset.sum_congr rfl fun _ _ => Finset.sum_comm
-      _ = ∑ c, ∑ a, ∑ b, ∑ m, f a b c m :=
-        Finset.sum_congr rfl fun _ _ => Finset.sum_congr rfl fun _ _ => Finset.sum_comm
-      _ = ∑ a, ∑ c, ∑ b, ∑ m, f a b c m := Finset.sum_comm
-      _ = ∑ a, ∑ b, ∑ c, ∑ m, f a b c m := Finset.sum_congr rfl fun _ _ => Finset.sum_comm
-  have r3 : ∀ f : Fin d → Fin d → Fin d → Fin d → R,
-      ∑ b, ∑ m, ∑ a, ∑ c, f a b c m = ∑ a, ∑ b, ∑ c, ∑ m, f a b c m := fun f =>
-    calc ∑ b, ∑ m, ∑ a, ∑ c, f a b c m = ∑ b, ∑ a, ∑ m, ∑ c, f a b c m :=
-          Finset.sum_congr rfl fun _ _ => Finset.sum_comm
-      _ = ∑ a, ∑ b, ∑ m, ∑ c, f a b c m := Finset.sum_comm
-      _ = ∑ a, ∑ b, ∑ c, ∑ m, f a b c m :=
-        Finset.sum_congr rfl fun _ _ => Finset.sum_congr rfl fun _ _ => Finset.sum_comm
-  have h1 : (x * (y * z)) e =
-      ∑ a, ∑ b, ∑ c, x a * y b * z c * ∑ m, T b c m * T a m e := by
-    simp only [StructAlg.mul_apply, Finset.mul_sum]
-    refine Finset.sum_congr rfl fun a _ => (r1 _).trans ?_
-    exact Finset.sum_congr rfl fun b _ => Finset.sum_congr rfl fun c _ =>
-      Finset.sum_congr rfl fun m _ => by ring
-  have h2 : (x * y * z) e =
-      ∑ a, ∑ b, ∑ c, x a * y b * z c * ∑ m, T a b m * T m c e := by
-    simp only [StructAlg.mul_apply, Finset.sum_mul, Finset.mul_sum]
-    refine (r2 _).trans ?_
-    exact Finset.sum_congr rfl fun a _ => Finset.sum_congr rfl fun b _ =>
-      Finset.sum_congr rfl fun c _ => Finset.sum_congr rfl fun m _ => by ring
-  have h3 : (y * (x * z)) e =
-      ∑ a, ∑ b, ∑ c, x a * y b * z c * ∑ m, T a c m * T b m e := by
-    simp only [StructAlg.mul_apply, Finset.mul_sum]
-    refine (r3 _).trans ?_
-    exact Finset.sum_congr rfl fun a _ => Finset.sum_congr rfl fun b _ =>
-      Finset.sum_congr rfl fun c _ => Finset.sum_congr rfl fun m _ => by ring
-  rw [StructAlg.add_apply, h1, h2, h3, ← Finset.sum_add_distrib]
-  refine Finset.sum_congr rfl fun a _ => ?_
-  rw [← Finset.sum_add_distrib]
-  refine Finset.sum_congr rfl fun b _ => ?_
-  rw [← Finset.sum_add_distrib]
-  refine Finset.sum_congr rfl fun c _ => ?_
-  rw [hjac, mul_add]
 
 /-- Structure constants `T a b c = κ φ(S a b c)` that are a multiple of the image under a ring
 homomorphism `φ` of structure constants `S` which are alternating and satisfy the Jacobi equations
