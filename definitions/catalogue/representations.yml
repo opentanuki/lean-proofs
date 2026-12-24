@@ -1,0 +1,289 @@
+# Lean definitions of the records of the share representations (index entries in the form of definitions/catalogue.yml).
+- {record: O001050, module: Catalogue.So3IrreducibleRepresentations, declarations: [Catalogue.So3IrreducibleRepresentations, Catalogue.So3IrreducibleRepresentations.basis, OpenTanuki.RepresentationTheory.SO3Rep, OpenTanuki.RepresentationTheory.harmonicSubmodule, OpenTanuki.RepresentationTheory.laplacian, OpenTanuki.RepresentationTheory.representation, OpenTanuki.RepresentationTheory.SO3Rep.basis, OpenTanuki.RepresentationTheory.solidHarmonic, OpenTanuki.RepresentationTheory.cosHarmonic, OpenTanuki.RepresentationTheory.sinHarmonic, OpenTanuki.RepresentationTheory.zonalPoly, OpenTanuki.RepresentationTheory.zonalCoeff, OpenTanuki.RepresentationTheory.zsSubst, OpenTanuki.RepresentationTheory.cosPoly, OpenTanuki.RepresentationTheory.sinPoly, OpenTanuki.RepresentationTheory.sectoral]}
+- {record: M003400, module: Catalogue.So3IrreducibleRepresentations, declarations: [Catalogue.so3ClebschGordanTensor, OpenTanuki.RepresentationTheory.SO3Rep.cgBilin, OpenTanuki.RepresentationTheory.clebschGordan, OpenTanuki.RepresentationTheory.SO3Rep.IsEquivariantTensor, OpenTanuki.RepresentationTheory.SO3Rep.Triangle, OpenTanuki.RepresentationTheory.IsNormalized, OpenTanuki.RepresentationTheory.IsNormalizedVec, OpenTanuki.RepresentationTheory.tensorBilin]}
+- {record: M003401, module: Catalogue.So3IrreducibleRepresentations, declarations: [Catalogue.so3CondonShortleyClebschGordanTensor, OpenTanuki.RepresentationTheory.CondonShortley.condonShortleySO3, OpenTanuki.RepresentationTheory.condonShortley, OpenTanuki.RepresentationTheory.CondonShortley.coeff, OpenTanuki.RepresentationTheory.CondonShortley.racahSq, OpenTanuki.RepresentationTheory.CondonShortley.racahNorm, OpenTanuki.RepresentationTheory.CondonShortley.racahSum, Catalogue.tensorBilin]}
+- {record: M003402, module: Catalogue.So3IrreducibleRepresentations, declarations: [Catalogue.so3RealClebschGordanTensor, OpenTanuki.RepresentationTheory.SO3Rep.realClebschGordan, OpenTanuki.RepresentationTheory.SO3Rep.orthoTensor, OpenTanuki.RepresentationTheory.SO3Rep.realScale, OpenTanuki.RepresentationTheory.SO3Rep.weight, OpenTanuki.RepresentationTheory.SO3Rep.weightOrder, OpenTanuki.RepresentationTheory.SO3Rep.order, Catalogue.tensorBilin]}
+- {record: M003405, module: Catalogue.So3IrreducibleRepresentations, declarations: [Catalogue.so3TensorProductDecomposition, OpenTanuki.RepresentationTheory.SO3Rep.cgSum, OpenTanuki.RepresentationTheory.lieSum]}
+- {record: M003407, module: Catalogue.So3IrreducibleRepresentations, declarations: [Catalogue.gauntProduct, OpenTanuki.RepresentationTheory.SO3Rep.gaunt, OpenTanuki.RepresentationTheory.SO3Rep.sphereMean, OpenTanuki.RepresentationTheory.SO3Rep.weight, OpenTanuki.RepresentationTheory.SO3Rep.weightOrder, OpenTanuki.RepresentationTheory.SO3Rep.order]}
+- {record: M003410, module: Catalogue.So3IrreducibleRepresentations, declarations: [Catalogue.realSphericalHarmonics, OpenTanuki.RepresentationTheory.solidHarmonic, OpenTanuki.RepresentationTheory.cosHarmonic, OpenTanuki.RepresentationTheory.sinHarmonic, OpenTanuki.RepresentationTheory.zonalPoly, OpenTanuki.RepresentationTheory.zonalCoeff]}
+- {record: O001051, module: Catalogue.Su2IrreducibleRepresentations, declarations: [Catalogue.Su2IrreducibleRepresentations, Catalogue.Su2IrreducibleRepresentations.basis, OpenTanuki.RepresentationTheory.SU2Rep, OpenTanuki.RepresentationTheory.SU2Rep.monomialBasis, OpenTanuki.RepresentationTheory.SU2Rep.coordinates, OpenTanuki.RepresentationTheory.SU2Rep.monomialForm, OpenTanuki.RepresentationTheory.SU2Rep.exponent, OpenTanuki.RepresentationTheory.SU2Rep.slRepresentation, OpenTanuki.RepresentationTheory.SU2Rep.representation]}
+- {record: M003403, module: Catalogue.Su2IrreducibleRepresentations, declarations: [Catalogue.su2ClebschGordanTensor, OpenTanuki.RepresentationTheory.clebschGordanSU2, OpenTanuki.RepresentationTheory.SU2Rep.IsEquivariantTensor, OpenTanuki.RepresentationTheory.SU2Rep.Admissible, OpenTanuki.RepresentationTheory.IsNormalized, OpenTanuki.RepresentationTheory.tensorBilin, OpenTanuki.RepresentationTheory.transvectant]}
+- {record: M003404, module: Catalogue.Su2IrreducibleRepresentations, declarations: [Catalogue.su2CondonShortleyClebschGordanTensor, OpenTanuki.RepresentationTheory.condonShortley, OpenTanuki.RepresentationTheory.CondonShortley.coeff, OpenTanuki.RepresentationTheory.CondonShortley.racahSq, OpenTanuki.RepresentationTheory.CondonShortley.racahNorm, OpenTanuki.RepresentationTheory.CondonShortley.racahSum, Catalogue.tensorBilin]}
+- {record: M003406, module: Catalogue.Su2IrreducibleRepresentations, declarations: [Catalogue.su2TensorProductDecomposition, OpenTanuki.RepresentationTheory.SU2Rep.transvectantSum, OpenTanuki.RepresentationTheory.SU2Rep.transvectantHom, OpenTanuki.RepresentationTheory.SU2Rep.transvectantBilin, OpenTanuki.RepresentationTheory.transvectant, OpenTanuki.RepresentationTheory.lieSum]}
+- {record: M003408, module: Catalogue.Maps.Su2WignerDMatrix, declarations: [Catalogue.su2WignerDMatrix, OpenTanuki.RepresentationTheory.wignerSU2Quat, OpenTanuki.RepresentationTheory.wignerSU2, OpenTanuki.RepresentationTheory.quaternionComplexMatrix, OpenTanuki.RepresentationTheory.genericQuaternion, OpenTanuki.RepresentationTheory.genericMatrix, OpenTanuki.vecOfMatrix]}
+- {record: M003409, module: Catalogue.Maps.So3WignerDMatrix, declarations: [Catalogue.so3WignerDMatrix, OpenTanuki.RepresentationTheory.wignerSO3Quat, OpenTanuki.RepresentationTheory.SO3Rep.wignerSO3, OpenTanuki.RepresentationTheory.SO3Rep.lowInverse, OpenTanuki.RepresentationTheory.SO3Rep.lowMatrix, OpenTanuki.RepresentationTheory.SO3Rep.lowExponent, OpenTanuki.RepresentationTheory.genericMatrix, Catalogue.quaternionRotationMatrix, OpenTanuki.vecOfMatrix]}
+- {record: M003420, module: Catalogue.NaturalMaps.AdditionsHypercomplex, declarations: [Catalogue.octonionAdditionInCharacteristic2, Catalogue.basisAddition]}
+- {record: M003421, module: Catalogue.NaturalMaps.AdditionsHypercomplex, declarations: [Catalogue.cayleyDicksonAddition, Catalogue.basisAddition]}
+- {record: M003422, module: Catalogue.NaturalMaps.AdditionsHypercomplex, declarations: [Catalogue.cayleyDicksonLoopAlgebraAddition, Catalogue.basisAddition]}
+- {record: M003423, module: Catalogue.NaturalMaps.AdditionsGroupsTransforms, declarations: [Catalogue.elementaryAbelian2GroupAlgebraAddition, Catalogue.basisAddition]}
+- {record: M003424, module: Catalogue.NaturalMaps.AdditionsHypercomplex, declarations: [Catalogue.octonionAddition, Catalogue.basisAddition]}
+- {record: M003425, module: Catalogue.NaturalMaps.AdditionsHypercomplex, declarations: [Catalogue.sedenionAddition, Catalogue.basisAddition]}
+- {record: M003426, module: Catalogue.NaturalMaps.AdditionsHypercomplex, declarations: [Catalogue.trigintaduonionAddition, Catalogue.basisAddition]}
+- {record: M003427, module: Catalogue.NaturalMaps.AdditionsHypercomplex, declarations: [Catalogue.pentarnionAddition, Catalogue.basisAddition]}
+- {record: M003428, module: Catalogue.NaturalMaps.AdditionsHypercomplex, declarations: [Catalogue.trionionAddition, Catalogue.basisAddition]}
+- {record: M003429, module: Catalogue.NaturalMaps.AdditionsCatalogue, declarations: [Catalogue.matrixAddition, Catalogue.basisAddition]}
+- {record: M003430, module: Catalogue.NaturalMaps.AdditionsMatrices, declarations: [Catalogue.upperTriangularMatrixAddition, Catalogue.basisAddition]}
+- {record: M003431, module: Catalogue.NaturalMaps.AdditionsMatrices, declarations: [Catalogue.strictlyUpperTriangularMatrixAddition, Catalogue.basisAddition]}
+- {record: M003432, module: Catalogue.NaturalMaps.AdditionsMatrices, declarations: [Catalogue.twoBlockUpperTriangularMatrixAddition, Catalogue.basisAddition]}
+- {record: M003433, module: Catalogue.NaturalMaps.AdditionsMatrices, declarations: [Catalogue.matrixAdditionOverTruncatedPolynomialRings, Catalogue.basisAddition]}
+- {record: M003434, module: Catalogue.NaturalMaps.AdditionsMatrices, declarations: [Catalogue.matrixAdditionOverFieldExtensions, Catalogue.basisAddition]}
+- {record: M003435, module: Catalogue.NaturalMaps.AdditionsMatrices, declarations: [Catalogue.additionInProductsOfMatrixAlgebras, Catalogue.basisAddition]}
+- {record: M003436, module: Catalogue.NaturalMaps.AdditionsMatrices, declarations: [Catalogue.additionInCentralizerAlgebrasOfPrimaryMatrices, Catalogue.basisAddition]}
+- {record: M003437, module: Catalogue.NaturalMaps.AdditionsMatrices, declarations: [Catalogue.sandwichMatrixAddition, Catalogue.basisAddition]}
+- {record: M003438, module: Catalogue.NaturalMaps.AdditionsPolynomialCrypto, declarations: [Catalogue.truncatedPolynomialAddition, Catalogue.basisAddition]}
+- {record: M003439, module: Catalogue.NaturalMaps.AdditionsPolynomialCrypto, declarations: [Catalogue.constacyclicConvolutionAddition, Catalogue.basisAddition]}
+- {record: M003440, module: Catalogue.NaturalMaps.AdditionsPolynomialCrypto, declarations: [Catalogue.multivariateTruncatedPolynomialAddition, Catalogue.basisAddition]}
+- {record: M003441, module: Catalogue.NaturalMaps.AdditionsPolynomialCrypto, declarations: [Catalogue.totalDegreeTruncatedPolynomialAddition, Catalogue.basisAddition]}
+- {record: M003442, module: Catalogue.NaturalMaps.AdditionsPolynomialCrypto, declarations: [Catalogue.additionInFiniteDimensionalPolynomialQuotients, Catalogue.basisAddition]}
+- {record: M003443, module: Catalogue.NaturalMaps.AdditionsHopfQuiverLocal, declarations: [Catalogue.truncatedDirichletConvolutionAddition, Catalogue.basisAddition]}
+- {record: M003444, module: Catalogue.NaturalMaps.AdditionsHopfQuiverLocal, declarations: [Catalogue.truncatedUnitaryConvolutionAddition, Catalogue.basisAddition]}
+- {record: M003445, module: Catalogue.NaturalMaps.AdditionsHopfQuiverLocal, declarations: [Catalogue.truncatedFreeAssociativeAddition, Catalogue.basisAddition]}
+- {record: M003446, module: Catalogue.NaturalMaps.AdditionsPolynomialCrypto, declarations: [Catalogue.finiteFieldAddition, Catalogue.basisAddition]}
+- {record: M003447, module: Catalogue.NaturalMaps.AdditionsPolynomialCrypto, declarations: [Catalogue.truncatedPolynomialAdditionOverFieldExtensions, Catalogue.basisAddition]}
+- {record: M003448, module: Catalogue.NaturalMaps.AdditionsHopfQuiverLocal, declarations: [Catalogue.apolarAlgebraAddition, Catalogue.basisAddition]}
+- {record: M003449, module: Catalogue.NaturalMaps.AdditionsHopfQuiverLocal, declarations: [Catalogue.grassmannianCohomologyAddition, Catalogue.basisAddition]}
+- {record: M003450, module: Catalogue.NaturalMaps.AdditionsHopfQuiverLocal, declarations: [Catalogue.quantumCompleteIntersectionAddition, Catalogue.basisAddition]}
+- {record: M003451, module: Catalogue.NaturalMaps.AdditionsHopfQuiverLocal, declarations: [Catalogue.truncatedSkewPolynomialAddition, Catalogue.basisAddition]}
+- {record: M003452, module: Catalogue.NaturalMaps.AdditionsGroupsTransforms, declarations: [Catalogue.groupAlgebraAddition, Catalogue.basisAddition]}
+- {record: M003453, module: Catalogue.NaturalMaps.AdditionsGroupsTransforms, declarations: [Catalogue.greenAlgebraAdditionForCyclicGroupsOfPrimeOrder, Catalogue.basisAddition]}
+- {record: M003454, module: Catalogue.NaturalMaps.AdditionsCliffordLie, declarations: [Catalogue.exteriorAlgebraAddition, Catalogue.basisAddition]}
+- {record: M003455, module: Catalogue.NaturalMaps.AdditionsCatalogue, declarations: [Catalogue.cliffordAddition, Catalogue.basisAddition]}
+- {record: M003456, module: Catalogue.NaturalMaps.AdditionsPolynomialCrypto, declarations: [Catalogue.additionWithGivenStructureConstants, Catalogue.basisAddition]}
+- {record: M003457, module: Catalogue.NaturalMaps.AdditionsCliffordLie, declarations: [Catalogue.evenExteriorAlgebraAddition, Catalogue.basisAddition]}
+- {record: M003458, module: Catalogue.NaturalMaps.AdditionsCliffordLie, declarations: [Catalogue.specialLinearLieAlgebraAddition, Catalogue.basisAddition]}
+- {record: M003459, module: Catalogue.NaturalMaps.AdditionsCliffordLie, declarations: [Catalogue.orthogonalLieAlgebraAddition, Catalogue.basisAddition]}
+- {record: M003460, module: Catalogue.NaturalMaps.AdditionsLieSplitSimple, declarations: [Catalogue.splitSimpleLieAlgebraAddition, Catalogue.basisAddition]}
+- {record: M003461, module: Catalogue.NaturalMaps.AdditionsLieSplitSimple, declarations: [Catalogue.truncatedCurrentLieAlgebraAddition, Catalogue.basisAddition]}
+- {record: M003462, module: Catalogue.NaturalMaps.AdditionsLeibnizNilpotent, declarations: [Catalogue.heisenbergLieAlgebraAddition, Catalogue.basisAddition]}
+- {record: M003463, module: Catalogue.NaturalMaps.AdditionsLeibnizNilpotent, declarations: [Catalogue.currentHeisenbergLieAlgebraAddition, Catalogue.basisAddition]}
+- {record: M003464, module: Catalogue.NaturalMaps.AdditionsLeibnizNilpotent, declarations: [Catalogue.almostAbelianLieAlgebraAddition, Catalogue.basisAddition]}
+- {record: M003465, module: Catalogue.NaturalMaps.AdditionsLeibnizNilpotent, declarations: [Catalogue.freeNilpotentLieAlgebraAddition, Catalogue.basisAddition]}
+- {record: M003466, module: Catalogue.NaturalMaps.AdditionsLeibnizNilpotent, declarations: [Catalogue.graphLieAlgebraAddition, Catalogue.basisAddition]}
+- {record: M003467, module: Catalogue.NaturalMaps.AdditionsLeibnizNilpotent, declarations: [Catalogue.additionInTheFiliformLieAlgebrasM2n, Catalogue.basisAddition]}
+- {record: M003468, module: Catalogue.NaturalMaps.AdditionsLeibnizNilpotent, declarations: [Catalogue.additionInTheFiliformLieAlgebrasM12k, Catalogue.basisAddition]}
+- {record: M003469, module: Catalogue.NaturalMaps.AdditionsLeibnizNilpotent, declarations: [Catalogue.additionInTheTruncatedPositiveWittAlgebras, Catalogue.basisAddition]}
+- {record: M003470, module: Catalogue.NaturalMaps.AdditionsLeibnizNilpotent, declarations: [Catalogue.triangularLieAlgebraAddition, Catalogue.basisAddition]}
+- {record: M003471, module: Catalogue.NaturalMaps.AdditionsLeibnizNilpotent, declarations: [Catalogue.additionInAClassifiedNilpotentLieAlgebra, Catalogue.basisAddition]}
+- {record: M003472, module: Catalogue.NaturalMaps.AdditionsLeibnizNilpotent, declarations: [Catalogue.additionInTheKaplanskyTypeFourLieAlgebras, Catalogue.basisAddition]}
+- {record: M003473, module: Catalogue.NaturalMaps.AdditionsLeibnizNilpotent, declarations: [Catalogue.jacobsonWittAlgebraAddition, Catalogue.basisAddition]}
+- {record: M003474, module: Catalogue.NaturalMaps.AdditionsLeibnizNilpotent, declarations: [Catalogue.zassenhausAlgebraAddition, Catalogue.basisAddition]}
+- {record: M003475, module: Catalogue.NaturalMaps.AdditionsLeibnizNilpotent, declarations: [Catalogue.symplecticBlockLieAlgebraAddition, Catalogue.basisAddition]}
+- {record: M003476, module: Catalogue.NaturalMaps.AdditionsLeibnizNilpotent, declarations: [Catalogue.generalLinearLieSuperalgebraAddition, Catalogue.basisAddition]}
+- {record: M003477, module: Catalogue.NaturalMaps.AdditionsLeibnizNilpotent, declarations: [Catalogue.additionInTheOrthosymplecticLieSuperalgebrasOsp12n, Catalogue.basisAddition]}
+- {record: M003478, module: Catalogue.NaturalMaps.AdditionsLeibnizNilpotent, declarations: [Catalogue.queerLieSuperalgebraAddition, Catalogue.basisAddition]}
+- {record: M003479, module: Catalogue.NaturalMaps.AdditionsPolynomialCrypto, declarations: [Catalogue.finiteSemifieldAddition, Catalogue.basisAddition]}
+- {record: M003480, module: Catalogue.NaturalMaps.AdditionsJordanNonassociative, declarations: [Catalogue.nortonSakuma3aAddition, Catalogue.basisAddition]}
+- {record: M003481, module: Catalogue.NaturalMaps.AdditionsJordanNonassociative, declarations: [Catalogue.matsuoAlgebraAddition, Catalogue.basisAddition]}
+- {record: M003482, module: Catalogue.NaturalMaps.AdditionsJordanNonassociative, declarations: [Catalogue.nortonJohnsonAddition, Catalogue.basisAddition]}
+- {record: M003483, module: Catalogue.NaturalMaps.AdditionsJordanNonassociative, declarations: [Catalogue.nortonGrassmannAddition, Catalogue.basisAddition]}
+- {record: M003484, module: Catalogue.NaturalMaps.AdditionsJordanNonassociative, declarations: [Catalogue.nortonBilinearFormsAddition, Catalogue.basisAddition]}
+- {record: M003485, module: Catalogue.NaturalMaps.AdditionsJordanNonassociative, declarations: [Catalogue.nortonHammingAddition, Catalogue.basisAddition]}
+- {record: M003486, module: Catalogue.NaturalMaps.AdditionsJordanNonassociative, declarations: [Catalogue.symmetricMatrixJordanAddition, Catalogue.basisAddition]}
+- {record: M003487, module: Catalogue.NaturalMaps.AdditionsJordanNonassociative, declarations: [Catalogue.matrixJordanAddition, Catalogue.basisAddition]}
+- {record: M003488, module: Catalogue.NaturalMaps.AdditionsJordanNonassociative, declarations: [Catalogue.hermitianMatrixJordanAddition, Catalogue.basisAddition]}
+- {record: M003489, module: Catalogue.NaturalMaps.AdditionsJordanNonassociative, declarations: [Catalogue.hermitianRankThreeJordanAddition, Catalogue.basisAddition]}
+- {record: M003490, module: Catalogue.NaturalMaps.AdditionsCatalogue, declarations: [Catalogue.jordanSpinFactorAddition, Catalogue.basisAddition]}
+- {record: M003491, module: Catalogue.NaturalMaps.AdditionsJordanNonassociative, declarations: [Catalogue.triangularJordanAddition, Catalogue.basisAddition]}
+- {record: M003492, module: Catalogue.NaturalMaps.AdditionsMatrices, declarations: [Catalogue.mutatedMatrixAddition, Catalogue.basisAddition]}
+- {record: M003493, module: Catalogue.NaturalMaps.AdditionsJordanNonassociative, declarations: [Catalogue.additionInTheKaplanskySuperalgebraK3, Catalogue.basisAddition]}
+- {record: M003494, module: Catalogue.NaturalMaps.AdditionsJordanNonassociative, declarations: [Catalogue.additionInTheJordanSuperalgebrasDT, Catalogue.basisAddition]}
+- {record: M003495, module: Catalogue.NaturalMaps.AdditionsJordanNonassociative, declarations: [Catalogue.additionInTheKacSuperalgebraK10, Catalogue.basisAddition]}
+- {record: M003496, module: Catalogue.NaturalMaps.AdditionsJordanNonassociative, declarations: [Catalogue.additionInTheJordanSuperalgebrasOfSuperforms, Catalogue.basisAddition]}
+- {record: M003497, module: Catalogue.NaturalMaps.AdditionsJordanNonassociative, declarations: [Catalogue.additionInTheChengKacSuperalgebras, Catalogue.basisAddition]}
+- {record: M003498, module: Catalogue.NaturalMaps.AdditionsJordanNonassociative, declarations: [Catalogue.additionInTheKantorDoublesOfGrassmannAlgebras, Catalogue.basisAddition]}
+- {record: M003499, module: Catalogue.NaturalMaps.AdditionsJordanNonassociative, declarations: [Catalogue.additionInTheJordanSuperalgebrasOfVectorType, Catalogue.basisAddition]}
+- {record: M003500, module: Catalogue.NaturalMaps.AdditionsLeibnizNilpotent, declarations: [Catalogue.truncatedPreLieAddition, Catalogue.basisAddition]}
+- {record: M003501, module: Catalogue.NaturalMaps.AdditionsLeibnizNilpotent, declarations: [Catalogue.differentiationNovikovAddition, Catalogue.basisAddition]}
+- {record: M003502, module: Catalogue.NaturalMaps.AdditionsLeibnizNilpotent, declarations: [Catalogue.filiformLeibnizAddition, Catalogue.basisAddition]}
+- {record: M003503, module: Catalogue.NaturalMaps.AdditionsLeibnizNilpotent, declarations: [Catalogue.nullFiliformLeibnizAddition, Catalogue.basisAddition]}
+- {record: M003504, module: Catalogue.NaturalMaps.AdditionsLeibnizNilpotent, declarations: [Catalogue.nullFiliformZinbielAddition, Catalogue.basisAddition]}
+- {record: M003505, module: Catalogue.NaturalMaps.AdditionsLeibnizNilpotent, declarations: [Catalogue.leibnizL34Addition, Catalogue.basisAddition]}
+- {record: M003506, module: Catalogue.NaturalMaps.AdditionsLeibnizNilpotent, declarations: [Catalogue.zinbielZ42Addition, Catalogue.basisAddition]}
+- {record: M003507, module: Catalogue.NaturalMaps.AdditionsLeibnizNilpotent, declarations: [Catalogue.zinbielZ43Addition, Catalogue.basisAddition]}
+- {record: M003508, module: Catalogue.NaturalMaps.AdditionsLeibnizNilpotent, declarations: [Catalogue.zinbielZ44Addition, Catalogue.basisAddition]}
+- {record: M003509, module: Catalogue.NaturalMaps.AdditionsLeibnizNilpotent, declarations: [Catalogue.zinbielZ45Addition, Catalogue.basisAddition]}
+- {record: M003510, module: Catalogue.NaturalMaps.AdditionsJordanNonassociative, declarations: [Catalogue.evolutionAlgebraAddition, Catalogue.basisAddition]}
+- {record: M003511, module: Catalogue.NaturalMaps.AdditionsJordanNonassociative, declarations: [Catalogue.mendelianGameticAddition, Catalogue.basisAddition]}
+- {record: M003512, module: Catalogue.NaturalMaps.AdditionsJordanNonassociative, declarations: [Catalogue.mendelianZygoticAddition, Catalogue.basisAddition]}
+- {record: M003513, module: Catalogue.NaturalMaps.AdditionsJordanNonassociative, declarations: [Catalogue.bernsteinAlgebraAddition, Catalogue.basisAddition]}
+- {record: M003514, module: Catalogue.NaturalMaps.AdditionsLeibnizNilpotent, declarations: [Catalogue.twoStepNilpotentAddition, Catalogue.basisAddition]}
+- {record: M003515, module: Catalogue.NaturalMaps.AdditionsCatalogue, declarations: [Catalogue.temperleyLiebAddition, Catalogue.basisAddition]}
+- {record: M003516, module: Catalogue.NaturalMaps.AdditionsCombinatorial, declarations: [Catalogue.motzkinAddition, Catalogue.basisAddition]}
+- {record: M003517, module: Catalogue.NaturalMaps.AdditionsCombinatorial, declarations: [Catalogue.brauerAddition, Catalogue.basisAddition]}
+- {record: M003518, module: Catalogue.NaturalMaps.AdditionsCombinatorial, declarations: [Catalogue.partitionAlgebraAddition, Catalogue.basisAddition]}
+- {record: M003519, module: Catalogue.NaturalMaps.AdditionsCombinatorial, declarations: [Catalogue.iwahoriHeckeAddition, Catalogue.basisAddition]}
+- {record: M003520, module: Catalogue.NaturalMaps.AdditionsCombinatorial, declarations: [Catalogue.nilcoxeterAddition, Catalogue.basisAddition]}
+- {record: M003521, module: Catalogue.NaturalMaps.AdditionsCombinatorial, declarations: [Catalogue.schurAlgebraAddition, Catalogue.basisAddition]}
+- {record: M003522, module: Catalogue.NaturalMaps.AdditionsCombinatorial, declarations: [Catalogue.zeroSchurAddition, Catalogue.basisAddition]}
+- {record: M003523, module: Catalogue.NaturalMaps.AdditionsHopfQuiverLocal, declarations: [Catalogue.radicalSquareZeroPathAddition, Catalogue.basisAddition]}
+- {record: M003524, module: Catalogue.NaturalMaps.AdditionsHopfQuiverLocal, declarations: [Catalogue.preprojectiveTypeAAddition, Catalogue.basisAddition]}
+- {record: M003525, module: Catalogue.NaturalMaps.AdditionsHopfQuiverLocal, declarations: [Catalogue.beilinsonAddition, Catalogue.basisAddition]}
+- {record: M003526, module: Catalogue.NaturalMaps.AdditionsHopfQuiverLocal, declarations: [Catalogue.symmetricNakayamaAddition, Catalogue.basisAddition]}
+- {record: M003527, module: Catalogue.NaturalMaps.AdditionsHopfQuiverLocal, declarations: [Catalogue.zigzagAddition, Catalogue.basisAddition]}
+- {record: M003528, module: Catalogue.NaturalMaps.AdditionsHopfQuiverLocal, declarations: [Catalogue.erdmannSchrollAddition, Catalogue.basisAddition]}
+- {record: M003529, module: Catalogue.NaturalMaps.AdditionsHopfQuiverLocal, declarations: [Catalogue.monomialRadicalCubeZeroAddition, Catalogue.basisAddition]}
+- {record: M003530, module: Catalogue.NaturalMaps.AdditionsHopfQuiverLocal, declarations: [Catalogue.radicalSquareZeroMatrixFactorAddition, Catalogue.basisAddition]}
+- {record: M003531, module: Catalogue.NaturalMaps.AdditionsHopfQuiverLocal, declarations: [Catalogue.fominKirillovAddition, Catalogue.basisAddition]}
+- {record: M003532, module: Catalogue.NaturalMaps.AdditionsHopfQuiverLocal, declarations: [Catalogue.fominKirillovE3DeformationAddition, Catalogue.basisAddition]}
+- {record: M003533, module: Catalogue.NaturalMaps.AdditionsHopfQuiverLocal, declarations: [Catalogue.tetrahedralNicholsAddition, Catalogue.basisAddition]}
+- {record: M003534, module: Catalogue.NaturalMaps.AdditionsHopfQuiverLocal, declarations: [Catalogue.twistedDrinfeldDoubleAddition, Catalogue.basisAddition]}
+- {record: M003535, module: Catalogue.NaturalMaps.AdditionsHopfQuiverLocal, declarations: [Catalogue.exteriorBosonizationAddition, Catalogue.basisAddition]}
+- {record: M003536, module: Catalogue.NaturalMaps.AdditionsHopfQuiverLocal, declarations: [Catalogue.taftAddition, Catalogue.basisAddition]}
+- {record: M003537, module: Catalogue.NaturalMaps.AdditionsHopfQuiverLocal, declarations: [Catalogue.restrictedHeisenbergEnvelopingAddition, Catalogue.basisAddition]}
+- {record: M003538, module: Catalogue.NaturalMaps.AdditionsHopfQuiverLocal, declarations: [Catalogue.restrictedSl2EnvelopingAddition, Catalogue.basisAddition]}
+- {record: M003539, module: Catalogue.NaturalMaps.AdditionsLeibnizNilpotent, declarations: [Catalogue.alexanderQuandleAddition, Catalogue.basisAddition]}
+- {record: M003540, module: Catalogue.NaturalMaps.AdditionsLeibnizNilpotent, declarations: [Catalogue.conjugationQuandleAddition, Catalogue.basisAddition]}
+- {record: M003541, module: Catalogue.NaturalMaps.AdditionsCombinatorial, declarations: [Catalogue.hammingBoseMesnerAddition, Catalogue.basisAddition]}
+- {record: M003542, module: Catalogue.NaturalMaps.AdditionsCombinatorial, declarations: [Catalogue.hammingTerwilligerAddition, Catalogue.basisAddition]}
+- {record: M003543, module: Catalogue.NaturalMaps.AdditionsCombinatorial, declarations: [Catalogue.preorderIncidenceAddition, Catalogue.basisAddition]}
+- {record: M003544, module: Catalogue.NaturalMaps.AdditionsCombinatorial, declarations: [Catalogue.booleanSemilatticeAddition, Catalogue.basisAddition]}
+- {record: M003545, module: Catalogue.NaturalMaps.AdditionsCombinatorial, declarations: [Catalogue.catalanMonoidAddition, Catalogue.basisAddition]}
+- {record: M003546, module: Catalogue.NaturalMaps.AdditionsCombinatorial, declarations: [Catalogue.rookMonoidAddition, Catalogue.basisAddition]}
+- {record: M003547, module: Catalogue.NaturalMaps.AdditionsCombinatorial, declarations: [Catalogue.planarRookMonoidAddition, Catalogue.basisAddition]}
+- {record: M003548, module: Catalogue.NaturalMaps.AdditionsCombinatorial, declarations: [Catalogue.partialRotationMonoidAddition, Catalogue.basisAddition]}
+- {record: M003549, module: Catalogue.NaturalMaps.AdditionsCombinatorial, declarations: [Catalogue.partialCyclicShiftMonoidAddition, Catalogue.basisAddition]}
+- {record: M003550, module: Catalogue.NaturalMaps.AdditionsCombinatorial, declarations: [Catalogue.wreathRookMonoidAddition, Catalogue.basisAddition]}
+- {record: M003551, module: Catalogue.NaturalMaps.AdditionsCombinatorial, declarations: [Catalogue.lineArrangementFaceAddition, Catalogue.basisAddition]}
+- {record: M003552, module: Catalogue.NaturalMaps.AdditionsCombinatorial, declarations: [Catalogue.freeLeftRegularBandAddition, Catalogue.basisAddition]}
+- {record: M003553, module: Catalogue.NaturalMaps.AdditionsCombinatorial, declarations: [Catalogue.partialTransformationMonoidAddition, Catalogue.basisAddition]}
+- {record: M003554, module: Catalogue.NaturalMaps.AdditionsCombinatorial, declarations: [Catalogue.fullTransformationMonoidAddition, Catalogue.basisAddition]}
+- {record: M003555, module: Catalogue.NaturalMaps.AdditionsCombinatorial, declarations: [Catalogue.kiselmanMonoidAddition, Catalogue.basisAddition]}
+- {record: M003556, module: Catalogue.NaturalMaps.AdditionsCombinatorial, declarations: [Catalogue.solomonTitsAddition, Catalogue.basisAddition]}
+- {record: M003557, module: Catalogue.NaturalMaps.AdditionsHopfQuiverLocal, declarations: [Catalogue.verlindeA1FusionAddition, Catalogue.basisAddition]}
+- {record: M003558, module: Catalogue.NaturalMaps.AdditionsCliffordLie, declarations: [Catalogue.additionInSl2, Catalogue.basisAddition]}
+- {record: M003559, module: Catalogue.NaturalMaps.AdditionsCliffordLie, declarations: [Catalogue.additionInSl3, Catalogue.basisAddition]}
+- {record: M003560, module: Catalogue.NaturalMaps.AdditionsCliffordLie, declarations: [Catalogue.additionInSl4, Catalogue.basisAddition]}
+- {record: M003561, module: Catalogue.NaturalMaps.AdditionsHypercomplex, declarations: [Catalogue.splitOctonionAddition, Catalogue.basisAddition]}
+- {record: M003562, module: Catalogue.NaturalMaps.AdditionsCatalogue, declarations: [Catalogue.complexAddition, Catalogue.basisAddition]}
+- {record: M003563, module: Catalogue.NaturalMaps.AdditionsHypercomplex, declarations: [Catalogue.dualNumberAddition, Catalogue.basisAddition]}
+- {record: M003564, module: Catalogue.NaturalMaps.AdditionsHypercomplex, declarations: [Catalogue.splitComplexAddition, Catalogue.basisAddition]}
+- {record: M003565, module: Catalogue.NaturalMaps.AdditionsHypercomplex, declarations: [Catalogue.bicomplexAddition, Catalogue.basisAddition]}
+- {record: M003566, module: Catalogue.NaturalMaps.AdditionsHypercomplex, declarations: [Catalogue.multicomplexAddition, Catalogue.basisAddition]}
+- {record: M003567, module: Catalogue.NaturalMaps.AdditionsHypercomplex, declarations: [Catalogue.hyperDualAddition, Catalogue.basisAddition]}
+- {record: M003568, module: Catalogue.NaturalMaps.AdditionsHypercomplex, declarations: [Catalogue.splitQuaternionAddition, Catalogue.basisAddition]}
+- {record: M003569, module: Catalogue.NaturalMaps.AdditionsHypercomplex, declarations: [Catalogue.biquaternionAddition, Catalogue.basisAddition]}
+- {record: M003570, module: Catalogue.NaturalMaps.AdditionsHypercomplex, declarations: [Catalogue.dualQuaternionAddition, Catalogue.basisAddition]}
+- {record: M003571, module: Catalogue.NaturalMaps.AdditionsHypercomplex, declarations: [Catalogue.hyperbolicQuaternionAddition, Catalogue.basisAddition]}
+- {record: M003572, module: Catalogue.NaturalMaps.AdditionsCliffordLie, declarations: [Catalogue.generalLinearLieAlgebraAddition, Catalogue.basisAddition]}
+- {record: M003573, module: Catalogue.NaturalMaps.AdditionsCatalogue, declarations: [Catalogue.additionInSo3, Catalogue.basisAddition]}
+- {record: M003574, module: Catalogue.NaturalMaps.AdditionsCliffordLie, declarations: [Catalogue.additionInSu2, Catalogue.basisAddition]}
+- {record: M003575, module: Catalogue.NaturalMaps.AdditionsCliffordLie, declarations: [Catalogue.additionInSu3, Catalogue.basisAddition]}
+- {record: M003576, module: Catalogue.NaturalMaps.AdditionsCliffordLie, declarations: [Catalogue.additionInSe3, Catalogue.basisAddition]}
+- {record: M003577, module: Catalogue.NaturalMaps.AdditionsCliffordLie, declarations: [Catalogue.additionInTheLorentzAlgebra, Catalogue.basisAddition]}
+- {record: M003578, module: Catalogue.NaturalMaps.AdditionsMatrices, declarations: [Catalogue.homogeneousTransformationAddition, Catalogue.basisAddition]}
+- {record: M003579, module: Catalogue.NaturalMaps.AdditionsCliffordLie, declarations: [Catalogue.degenerateCliffordAddition, Catalogue.basisAddition]}
+- {record: M003580, module: Catalogue.NaturalMaps.AdditionsCliffordLie, declarations: [Catalogue.evenCliffordAddition, Catalogue.basisAddition]}
+- {record: M003581, module: Catalogue.NaturalMaps.AdditionsCliffordLie, declarations: [Catalogue.pauliAlgebraAddition, Catalogue.basisAddition]}
+- {record: M003582, module: Catalogue.NaturalMaps.AdditionsCliffordLie, declarations: [Catalogue.spacetimeAlgebraAddition, Catalogue.basisAddition]}
+- {record: M003583, module: Catalogue.NaturalMaps.AdditionsCliffordLie, declarations: [Catalogue.diracAlgebraAddition, Catalogue.basisAddition]}
+- {record: M003584, module: Catalogue.NaturalMaps.AdditionsCliffordLie, declarations: [Catalogue.projectiveGeometricAlgebraAddition, Catalogue.basisAddition]}
+- {record: M003585, module: Catalogue.NaturalMaps.AdditionsCliffordLie, declarations: [Catalogue.motorAlgebraAddition, Catalogue.basisAddition]}
+- {record: M003586, module: Catalogue.NaturalMaps.AdditionsCliffordLie, declarations: [Catalogue.conformalGeometricAlgebraAddition, Catalogue.basisAddition]}
+- {record: M003587, module: Catalogue.NaturalMaps.AdditionsCatalogue, declarations: [Catalogue.cyclicGroupAlgebraAddition, Catalogue.basisAddition]}
+- {record: M003588, module: Catalogue.NaturalMaps.AdditionsGroupsTransforms, declarations: [Catalogue.finiteAbelianGroupAlgebraAddition, Catalogue.basisAddition]}
+- {record: M003589, module: Catalogue.NaturalMaps.AdditionsGroupsTransforms, declarations: [Catalogue.groupAlgebraAdditionForTheSymmetricGroups, Catalogue.basisAddition]}
+- {record: M003590, module: Catalogue.NaturalMaps.AdditionsGroupsTransforms, declarations: [Catalogue.groupAlgebraAdditionForTheDihedralGroups, Catalogue.basisAddition]}
+- {record: M003591, module: Catalogue.NaturalMaps.AdditionsGroupsTransforms, declarations: [Catalogue.groupAlgebraAdditionForTheQuaternionGroup, Catalogue.basisAddition]}
+- {record: M003592, module: Catalogue.NaturalMaps.AdditionsGroupsTransforms, declarations: [Catalogue.groupAlgebraAdditionForWreathProducts, Catalogue.basisAddition]}
+- {record: M003593, module: Catalogue.NaturalMaps.AdditionsCatalogue, declarations: [Catalogue.aesFieldAddition, Catalogue.basisAddition]}
+- {record: M003594, module: Catalogue.NaturalMaps.AdditionsPolynomialCrypto, declarations: [Catalogue.aesColumnRingAddition, Catalogue.basisAddition]}
+- {record: M003595, module: Catalogue.NaturalMaps.AdditionsPolynomialCrypto, declarations: [Catalogue.ghashFieldAddition, Catalogue.basisAddition]}
+- {record: M003596, module: Catalogue.NaturalMaps.AdditionsPolynomialCrypto, declarations: [Catalogue.binaryFieldAddition, Catalogue.basisAddition]}
+- {record: M003597, module: Catalogue.NaturalMaps.AdditionsPolynomialCrypto, declarations: [Catalogue.fp2Addition, Catalogue.basisAddition]}
+- {record: M003598, module: Catalogue.NaturalMaps.AdditionsPolynomialCrypto, declarations: [Catalogue.fp6Addition, Catalogue.basisAddition]}
+- {record: M003599, module: Catalogue.NaturalMaps.AdditionsPolynomialCrypto, declarations: [Catalogue.fp12Addition, Catalogue.basisAddition]}
+- {record: M003600, module: Catalogue.NaturalMaps.AdditionsPolynomialCrypto, declarations: [Catalogue.mlKemRingAddition, Catalogue.basisAddition]}
+- {record: M003601, module: Catalogue.NaturalMaps.AdditionsPolynomialCrypto, declarations: [Catalogue.mlDsaRingAddition, Catalogue.basisAddition]}
+- {record: M003602, module: Catalogue.NaturalMaps.AdditionsPolynomialCrypto, declarations: [Catalogue.ntruRingAddition, Catalogue.basisAddition]}
+- {record: M003603, module: Catalogue.NaturalMaps.AdditionsMatrices, declarations: [Catalogue.linearizedPolynomialAddition, Catalogue.basisAddition]}
+- {record: M003604, module: Catalogue.NaturalMaps.AdditionsPolynomialCrypto, declarations: [Catalogue.additionModuloAMonicPolynomial, Catalogue.basisAddition]}
+- {record: M003605, module: Catalogue.NaturalMaps.AdditionsMatrices, declarations: [Catalogue.quaternionMatrixAddition, Catalogue.basisAddition]}
+- {record: M003606, module: Catalogue.NaturalMaps.AdditionsJordanNonassociative, declarations: [Catalogue.quaternionHermitianMatrixJordanAddition, Catalogue.basisAddition]}
+- {record: M003610, module: Catalogue.NaturalMaps.InversesGroupsTransforms, declarations: [Catalogue.elementaryAbelian2GroupAlgebraInverse, Catalogue.inverseRational]}
+- {record: M003611, module: Catalogue.NaturalMaps.InversesMatrices, declarations: [Catalogue.twoBlockUpperTriangularMatrixInverse, Catalogue.inverseRational]}
+- {record: M003612, module: Catalogue.NaturalMaps.InversesMatrices, declarations: [Catalogue.inverseInProductsOfMatrixAlgebras, Catalogue.inverseRational]}
+- {record: M003613, module: Catalogue.NaturalMaps.InversesHopfQuiverLocal, declarations: [Catalogue.truncatedUnitaryConvolutionInverse, Catalogue.inverseRational]}
+- {record: M003614, module: Catalogue.NaturalMaps.InversesHopfQuiverLocal, declarations: [Catalogue.quantumCompleteIntersectionInverse, Catalogue.inverseRational]}
+- {record: M003615, module: Catalogue.NaturalMaps.InversesGroupsTransforms, declarations: [Catalogue.groupAlgebraInverse, Catalogue.inverseRational]}
+- {record: M003616, module: Catalogue.NaturalMaps.InversesGroupsTransforms, declarations: [Catalogue.greenAlgebraInverseForCyclicGroupsOfPrimeOrder, Catalogue.inverseRational]}
+- {record: M003617, module: Catalogue.NaturalMaps.InversesCliffordLie, declarations: [Catalogue.exteriorAlgebraInverse, Catalogue.inverseRational]}
+- {record: M003618, module: Catalogue.NaturalMaps.InversesCliffordLie, declarations: [Catalogue.evenExteriorAlgebraInverse, Catalogue.inverseRational]}
+- {record: M003619, module: Catalogue.NaturalMaps.InversesCombinatorial, declarations: [Catalogue.nilcoxeterInverse, Catalogue.inverseRational]}
+- {record: M003620, module: Catalogue.NaturalMaps.InversesHopfQuiverLocal, declarations: [Catalogue.radicalSquareZeroPathInverse, Catalogue.inverseRational]}
+- {record: M003621, module: Catalogue.NaturalMaps.InversesHopfQuiverLocal, declarations: [Catalogue.symmetricNakayamaInverse, Catalogue.inverseRational]}
+- {record: M003622, module: Catalogue.NaturalMaps.InversesHopfQuiverLocal, declarations: [Catalogue.zigzagInverse, Catalogue.inverseRational]}
+- {record: M003623, module: Catalogue.NaturalMaps.InversesHopfQuiverLocal, declarations: [Catalogue.erdmannSchrollInverse, Catalogue.inverseRational]}
+- {record: M003624, module: Catalogue.NaturalMaps.InversesHopfQuiverLocal, declarations: [Catalogue.fominKirillovInverse, Catalogue.inverseRational]}
+- {record: M003625, module: Catalogue.NaturalMaps.InversesHopfQuiverLocal, declarations: [Catalogue.exteriorBosonizationInverse, Catalogue.inverseRational]}
+- {record: M003626, module: Catalogue.NaturalMaps.InversesHopfQuiverLocal, declarations: [Catalogue.taftInverse, Catalogue.inverseRational]}
+- {record: M003627, module: Catalogue.NaturalMaps.InversesCombinatorial, declarations: [Catalogue.booleanSemilatticeInverse, Catalogue.inverseRational]}
+- {record: M003628, module: Catalogue.NaturalMaps.InversesCombinatorial, declarations: [Catalogue.catalanMonoidInverse, Catalogue.inverseRational]}
+- {record: M003629, module: Catalogue.NaturalMaps.InversesCombinatorial, declarations: [Catalogue.rookMonoidInverse, Catalogue.inverseRational]}
+- {record: M003630, module: Catalogue.NaturalMaps.InversesCombinatorial, declarations: [Catalogue.planarRookMonoidInverse, Catalogue.inverseRational]}
+- {record: M003631, module: Catalogue.NaturalMaps.InversesCombinatorial, declarations: [Catalogue.partialRotationMonoidInverse, Catalogue.inverseRational]}
+- {record: M003632, module: Catalogue.NaturalMaps.InversesCombinatorial, declarations: [Catalogue.wreathRookMonoidInverse, Catalogue.inverseRational]}
+- {record: M003633, module: Catalogue.NaturalMaps.InversesCombinatorial, declarations: [Catalogue.freeLeftRegularBandInverse, Catalogue.inverseRational]}
+- {record: M003634, module: Catalogue.NaturalMaps.InversesCombinatorial, declarations: [Catalogue.partialTransformationMonoidInverse, Catalogue.inverseRational]}
+- {record: M003635, module: Catalogue.NaturalMaps.InversesCombinatorial, declarations: [Catalogue.fullTransformationMonoidInverse, Catalogue.inverseRational]}
+- {record: M003636, module: Catalogue.NaturalMaps.InversesGroupsTransforms, declarations: [Catalogue.finiteAbelianGroupAlgebraInverse, Catalogue.inverseRational]}
+- {record: M003637, module: Catalogue.NaturalMaps.InversesGroupsTransforms, declarations: [Catalogue.groupAlgebraInverseForTheSymmetricGroups, Catalogue.inverseRational]}
+- {record: M003638, module: Catalogue.NaturalMaps.InversesGroupsTransforms, declarations: [Catalogue.groupAlgebraInverseForTheDihedralGroups, Catalogue.inverseRational]}
+- {record: M003639, module: Catalogue.NaturalMaps.InversesGroupsTransforms, declarations: [Catalogue.groupAlgebraInverseForTheQuaternionGroup, Catalogue.inverseRational]}
+- {record: M003640, module: Catalogue.NaturalMaps.InversesGroupsTransforms, declarations: [Catalogue.groupAlgebraInverseForWreathProducts, Catalogue.inverseRational]}
+- {record: M003641, module: Catalogue.NaturalMaps.InversesPolynomialCrypto, declarations: [Catalogue.aesColumnRingInverse, Catalogue.inverseRational]}
+- {record: M003642, module: Catalogue.NaturalMaps.InversesPolynomialCrypto, declarations: [Catalogue.ghashFieldInverse, Catalogue.inverseRational]}
+- {record: M003650, module: Catalogue.NaturalMaps.FieldNormsTraces, declarations: [Catalogue.aesFieldNorm, Catalogue.normPolynomial, Catalogue.mulMatrixPolynomial]}
+- {record: M003651, module: Catalogue.NaturalMaps.FieldNormsTraces, declarations: [Catalogue.aesFieldTrace, Catalogue.traceForm]}
+- {record: M003652, module: Catalogue.NaturalMaps.FieldNormsTraces, declarations: [Catalogue.ghashFieldNorm, Catalogue.normPolynomial, Catalogue.mulMatrixPolynomial]}
+- {record: M003653, module: Catalogue.NaturalMaps.FieldNormsTraces, declarations: [Catalogue.ghashFieldTrace, Catalogue.traceForm]}
+- {record: M003654, module: Catalogue.NaturalMaps.FieldNormsTraces, declarations: [Catalogue.binaryFieldNorm, Catalogue.normPolynomial, Catalogue.mulMatrixPolynomial]}
+- {record: M003655, module: Catalogue.NaturalMaps.FieldNormsTraces, declarations: [Catalogue.fp2Trace, Catalogue.traceForm]}
+- {record: M003656, module: Catalogue.NaturalMaps.FieldNormsTraces, declarations: [Catalogue.fp6Norm, Catalogue.normPolynomial, Catalogue.mulMatrixPolynomial]}
+- {record: M003657, module: Catalogue.NaturalMaps.FieldNormsTraces, declarations: [Catalogue.fp6Trace, Catalogue.traceForm]}
+- {record: M003658, module: Catalogue.NaturalMaps.FieldNormsTraces, declarations: [Catalogue.fp12Norm, Catalogue.normPolynomial, Catalogue.mulMatrixPolynomial]}
+- {record: M003659, module: Catalogue.NaturalMaps.FieldNormsTraces, declarations: [Catalogue.fp12Trace, Catalogue.traceForm]}
+- {record: M003660, module: Catalogue.NaturalMaps.UnitInverses, declarations: [Catalogue.inverseInCentralizerAlgebrasOfPrimaryMatrices, Catalogue.StructAlg.unitInverseRational, Catalogue.StructAlg.genericMulMatrix, Catalogue.StructAlg.identityCoords]}
+- {record: M003661, module: Catalogue.NaturalMaps.UnitInverses, declarations: [Catalogue.apolarAlgebraInverse, Catalogue.StructAlg.unitInverseRational, Catalogue.StructAlg.genericMulMatrix, Catalogue.StructAlg.identityCoords]}
+- {record: M003662, module: Catalogue.NaturalMaps.UnitInverses, declarations: [Catalogue.grassmannianCohomologyInverse, Catalogue.StructAlg.unitInverseRational, Catalogue.StructAlg.genericMulMatrix, Catalogue.StructAlg.identityCoords]}
+- {record: M003663, module: Catalogue.NaturalMaps.UnitInverses, declarations: [Catalogue.truncatedSkewPolynomialInverse, Catalogue.StructAlg.unitInverseRational, Catalogue.StructAlg.genericMulMatrix, Catalogue.StructAlg.identityCoords]}
+- {record: M003664, module: Catalogue.NaturalMaps.UnitInverses, declarations: [Catalogue.temperleyLiebInverse, Catalogue.StructAlg.unitInverseRational, Catalogue.StructAlg.genericMulMatrix, Catalogue.StructAlg.identityCoords]}
+- {record: M003665, module: Catalogue.NaturalMaps.UnitInverses, declarations: [Catalogue.motzkinInverse, Catalogue.StructAlg.unitInverseRational, Catalogue.StructAlg.genericMulMatrix, Catalogue.StructAlg.identityCoords]}
+- {record: M003666, module: Catalogue.NaturalMaps.UnitInverses, declarations: [Catalogue.brauerInverse, Catalogue.StructAlg.unitInverseRational, Catalogue.StructAlg.genericMulMatrix, Catalogue.StructAlg.identityCoords]}
+- {record: M003667, module: Catalogue.NaturalMaps.UnitInverses, declarations: [Catalogue.partitionAlgebraInverse, Catalogue.StructAlg.unitInverseRational, Catalogue.StructAlg.genericMulMatrix, Catalogue.StructAlg.identityCoords]}
+- {record: M003668, module: Catalogue.NaturalMaps.UnitInverses, declarations: [Catalogue.iwahoriHeckeInverse, Catalogue.StructAlg.unitInverseRational, Catalogue.StructAlg.genericMulMatrix, Catalogue.StructAlg.identityCoords]}
+- {record: M003669, module: Catalogue.NaturalMaps.UnitInverses, declarations: [Catalogue.schurAlgebraInverse, Catalogue.StructAlg.unitInverseRational, Catalogue.StructAlg.genericMulMatrix, Catalogue.StructAlg.identityCoords]}
+- {record: M003670, module: Catalogue.NaturalMaps.UnitInverses, declarations: [Catalogue.zeroSchurInverse, Catalogue.StructAlg.unitInverseRational, Catalogue.StructAlg.genericMulMatrix, Catalogue.StructAlg.identityCoords]}
+- {record: M003671, module: Catalogue.NaturalMaps.UnitInverses, declarations: [Catalogue.preprojectiveTypeAInverse, Catalogue.StructAlg.unitInverseRational, Catalogue.StructAlg.genericMulMatrix, Catalogue.StructAlg.identityCoords]}
+- {record: M003672, module: Catalogue.NaturalMaps.UnitInverses, declarations: [Catalogue.beilinsonInverse, Catalogue.StructAlg.unitInverseRational, Catalogue.StructAlg.genericMulMatrix, Catalogue.StructAlg.identityCoords]}
+- {record: M003673, module: Catalogue.NaturalMaps.UnitInverses, declarations: [Catalogue.radicalSquareZeroMatrixFactorInverse, Catalogue.StructAlg.unitInverseRational, Catalogue.StructAlg.genericMulMatrix, Catalogue.StructAlg.identityCoords]}
+- {record: M003674, module: Catalogue.NaturalMaps.UnitInverses, declarations: [Catalogue.fominKirillovE3DeformationInverse, Catalogue.StructAlg.unitInverseRational, Catalogue.StructAlg.genericMulMatrix, Catalogue.StructAlg.identityCoords]}
+- {record: M003675, module: Catalogue.NaturalMaps.UnitInverses, declarations: [Catalogue.tetrahedralNicholsInverse, Catalogue.StructAlg.unitInverseRational, Catalogue.StructAlg.genericMulMatrix, Catalogue.StructAlg.identityCoords]}
+- {record: M003676, module: Catalogue.NaturalMaps.UnitInverses, declarations: [Catalogue.twistedDrinfeldDoubleInverse, Catalogue.StructAlg.unitInverseRational, Catalogue.StructAlg.genericMulMatrix, Catalogue.StructAlg.identityCoords]}
+- {record: M003677, module: Catalogue.NaturalMaps.UnitInverses, declarations: [Catalogue.restrictedHeisenbergEnvelopingInverse, Catalogue.StructAlg.unitInverseRational, Catalogue.StructAlg.genericMulMatrix, Catalogue.StructAlg.identityCoords]}
+- {record: M003678, module: Catalogue.NaturalMaps.UnitInverses, declarations: [Catalogue.restrictedSl2EnvelopingInverse, Catalogue.StructAlg.unitInverseRational, Catalogue.StructAlg.genericMulMatrix, Catalogue.StructAlg.identityCoords]}
+- {record: M003679, module: Catalogue.NaturalMaps.UnitInverses, declarations: [Catalogue.hammingBoseMesnerInverse, Catalogue.StructAlg.unitInverseRational, Catalogue.StructAlg.genericMulMatrix, Catalogue.StructAlg.identityCoords]}
+- {record: M003680, module: Catalogue.NaturalMaps.UnitInverses, declarations: [Catalogue.hammingTerwilligerInverse, Catalogue.StructAlg.unitInverseRational, Catalogue.StructAlg.genericMulMatrix, Catalogue.StructAlg.identityCoords]}
+- {record: M003681, module: Catalogue.NaturalMaps.UnitInverses, declarations: [Catalogue.partialCyclicShiftMonoidInverse, Catalogue.StructAlg.unitInverseRational, Catalogue.StructAlg.genericMulMatrix, Catalogue.StructAlg.identityCoords]}
+- {record: M003682, module: Catalogue.NaturalMaps.UnitInverses, declarations: [Catalogue.lineArrangementFaceInverse, Catalogue.StructAlg.unitInverseRational, Catalogue.StructAlg.genericMulMatrix, Catalogue.StructAlg.identityCoords]}
+- {record: M003683, module: Catalogue.NaturalMaps.UnitInverses, declarations: [Catalogue.kiselmanMonoidInverse, Catalogue.StructAlg.unitInverseRational, Catalogue.StructAlg.genericMulMatrix, Catalogue.StructAlg.identityCoords]}
+- {record: M003684, module: Catalogue.NaturalMaps.UnitInverses, declarations: [Catalogue.solomonTitsInverse, Catalogue.StructAlg.unitInverseRational, Catalogue.StructAlg.genericMulMatrix, Catalogue.StructAlg.identityCoords]}
+- {record: M003685, module: Catalogue.NaturalMaps.UnitInverses, declarations: [Catalogue.verlindeA1FusionInverse, Catalogue.StructAlg.unitInverseRational, Catalogue.StructAlg.genericMulMatrix, Catalogue.StructAlg.identityCoords]}
+- {record: M003686, module: Catalogue.NaturalMaps.UnitInverses, declarations: [Catalogue.linearizedPolynomialInverse, Catalogue.StructAlg.unitInverseRational, Catalogue.StructAlg.genericMulMatrix, Catalogue.StructAlg.identityCoords]}
+- {record: M003687, module: Catalogue.NaturalMaps.UnitInverses, declarations: [Catalogue.inverseInFiniteDimensionalPolynomialQuotients, Catalogue.inverseRational]}
+- {record: M003688, module: Catalogue.NaturalMaps.UnitInverses, declarations: [Catalogue.mlKemRingInverse, Catalogue.inverseRational]}
+- {record: M003689, module: Catalogue.NaturalMaps.UnitInverses, declarations: [Catalogue.mlDsaRingInverse, Catalogue.inverseRational]}
+- {record: M003690, module: Catalogue.NaturalMaps.InvolutionsNorms, declarations: [Catalogue.cayleyDicksonLoopAlgebraConjugation, Catalogue.cayleyDicksonLoopInverseIndex]}
+- {record: M003691, module: Catalogue.NaturalMaps.InvolutionsNorms, declarations: [Catalogue.cayleyDicksonLoopAlgebraNorm]}
+- {record: M003692, module: Catalogue.NaturalMaps.InvolutionsNorms, declarations: [Catalogue.groupAlgebraConjugationForTheQuaternionGroup, OpenTanuki.GroupTheory.invol]}
+- {record: M003693, module: Catalogue.NaturalMaps.InvolutionsNorms, declarations: [Catalogue.groupAlgebraNormForTheQuaternionGroup]}
+- {record: M003694, module: Catalogue.NaturalMaps.InvolutionsNorms, declarations: [Catalogue.hyperDualConjugation, Catalogue.Hypercomplex.diagonalMap]}
+- {record: M003695, module: Catalogue.NaturalMaps.InvolutionsNorms, declarations: [Catalogue.hyperDualNorm]}
+- {record: M003696, module: Catalogue.NaturalMaps.InvolutionsNorms, declarations: [Catalogue.exteriorAlgebraConjugation]}
+- {record: M003697, module: Catalogue.NaturalMaps.InvolutionsNorms, declarations: [Catalogue.exteriorAlgebraSquaredNorm]}
+- {record: M003698, module: Catalogue.NaturalMaps.InvolutionsNorms, declarations: [Catalogue.evenExteriorAlgebraConjugation]}
+- {record: M003699, module: Catalogue.NaturalMaps.InvolutionsNorms, declarations: [Catalogue.evenExteriorAlgebraSquaredNorm]}
+- {record: M003700, module: Catalogue.NaturalMaps.InvolutionsNorms, declarations: [Catalogue.diracAlgebraConjugation]}
+- {record: M003701, module: Catalogue.NaturalMaps.InvolutionsNorms, declarations: [Catalogue.diracAlgebraSquaredNorm, Catalogue.cliffordSquaredNorm]}
+- {record: M003702, module: Catalogue.NaturalMaps.InvolutionsNorms, declarations: [Catalogue.complexTrace, Catalogue.traceForm]}
+- {record: M003703, module: Catalogue.NaturalMaps.JordanDeterminants, declarations: [Catalogue.matrixJordanDeterminant]}
+- {record: M003704, module: Catalogue.NaturalMaps.JordanDeterminants, declarations: [Catalogue.triangularJordanDeterminant]}

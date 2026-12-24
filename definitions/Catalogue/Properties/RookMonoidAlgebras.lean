@@ -1,5 +1,6 @@
 import Catalogue.RookMonoidAlgebras
 import Catalogue.Properties.Support.MatricesSemigroups
+import Catalogue.Properties.Support.UnprovedAlgebrasRook
 
 /-! The properties of the rook monoid algebras `F[R_n]` that the record O000288 asserts, and their
 commutativity, which the record does not state.
@@ -11,8 +12,12 @@ commutativity, which the record does not state.
   `1 ↦ 2` compose to the empty map in one order and to `1 ↦ 2` in the other
   (`not_isCommutative`).
 
-The record's claim that `ℂ[R_n]` is semisimple, by Munn's theorem on the algebras of finite
-inverse semigroups, is not proved here. -/
+* `ℂ[R_n]` is semisimple (`isSemisimple`), as the record asserts: a partial bijection of
+  `{1, …, n}` written as a word is a partial bijection of `Fin n` (`wordPEquiv`), the inverse
+  partial bijection is that of a word in `R_n` (`invWord`), and the theorem on monoids represented
+  faithfully by partial bijections closed under inversion
+  (`Catalogue.Properties.UnprovedAlgebras.isSemisimple_partialMaps`, through the Wagner-Preston
+  representation) applies. -/
 
 namespace Catalogue
 
@@ -41,6 +46,22 @@ theorem not_isCommutative {n : ℕ} (hn : 2 ≤ n) (F : Type*) [Field F] :
   ListMonoid.partialMaps_not_isCommutative hn
     (by rw [IsInjective, filter_pointWord n one_ne_zero]; decide)
     (by rw [IsInjective, filter_pointWord n two_ne_zero]; decide) F
+
+section Semisimple
+
+open Properties.UnprovedAlgebras
+
+/-- The complex rook monoid algebra `ℂ[R_n]` is semisimple. -/
+theorem isSemisimple (n : ℕ) : IsSemisimple (RookMonoidAlgebras n ℂ) :=
+  isSemisimple_partialMaps
+    (fun f _ _ hf => by
+      simp only [IsInjective, decide_eq_true_eq] at hf
+      exact hf)
+    (fun f _ _ hf => by
+      simp only [IsInjective, decide_eq_true_eq] at hf ⊢
+      exact isInjWord_invWord hf)
+
+end Semisimple
 
 end RookMonoidAlgebras
 

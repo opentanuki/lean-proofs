@@ -1,0 +1,89 @@
+# Lean definitions of the records of the share loops (index entries in the form of definitions/catalogue.yml).
+- {record: O000600, module: Catalogue.PaigeLoops, declarations: [Catalogue.PaigeLoops, Catalogue.PaigeLoops.instNonAssocRingZorn, Catalogue.PaigeLoops.instStarMulZorn, Catalogue.instLoopNormOneLoop, Catalogue.PaigeLoops.signCon, Catalogue.PaigeLoops.NormOneLoop, Catalogue.PaigeLoops.Zorn, Catalogue.PaigeLoops.conj, Catalogue.PaigeLoops.isAlternative, OpenTanuki.Structures.NormOne, OpenTanuki.Structures.NormOne.loop, Catalogue.PaigeLoops.mk]}
+- {record: O000602, module: Catalogue.CheinLoops, declarations: [Catalogue.CheinLoops, OpenTanuki.Structures.CheinLoop.instLoop, Catalogue.CheinLoops.equiv, OpenTanuki.Structures.CheinLoop]}
+- {record: O000604, module: Catalogue.CodeLoops, declarations: [Catalogue.CodeLoops, OpenTanuki.Structures.CodeLoop.instLoop, Catalogue.CodeLoops.equiv, OpenTanuki.Structures.CodeLoop, OpenTanuki.Structures.CodeFactorSet, OpenTanuki.Structures.IsDoublyEven]}
+- {record: O000608, module: Catalogue.SteinerLoops, declarations: [Catalogue.SteinerLoops, OpenTanuki.Structures.SteinerLoop.instLoop, Catalogue.SteinerLoops.equiv, OpenTanuki.Structures.SteinerLoop, OpenTanuki.Structures.SteinerTable]}
+- {record: O000610, module: Catalogue.FreeCommutativeMoufangLoopsExponent3, declarations: [Catalogue.FreeCommutativeMoufangLoopsExponent3, Catalogue.PresentedLoop.instLoop, Catalogue.FreeCommutativeMoufangLoopsExponent3.laws, Catalogue.FreeCommutativeMoufangLoopsExponent3.gen, Catalogue.PresentedLoop, Catalogue.PresentedQuasigroup, Catalogue.QuasigroupTerm, Catalogue.QuasigroupTerm.Rel]}
+- {record: O000616, module: Catalogue.FreeLoops, declarations: [Catalogue.FreeLoops, Catalogue.PresentedLoop.instLoop, Catalogue.FreeLoops.gen, Catalogue.PresentedLoop, Catalogue.QuasigroupTerm.UnitLaws, Catalogue.PresentedQuasigroup, Catalogue.QuasigroupTerm, Catalogue.QuasigroupTerm.Rel]}
+- {record: O000618, module: Catalogue.FreeQuasigroups, declarations: [Catalogue.FreeQuasigroups, Catalogue.PresentedQuasigroup.instQuasigroup, Catalogue.FreeQuasigroups.gen, Catalogue.PresentedQuasigroup, Catalogue.QuasigroupTerm, Catalogue.QuasigroupTerm.Rel]}
+- {record: O000620, module: Catalogue.AffineQuasigroups, declarations: [Catalogue.AffineQuasigroups, Catalogue.AffineQuasigroups.instQuasigroup, Catalogue.AffineQuasigroups.equiv]}
+- {record: O000622, module: Catalogue.SteinerQuasigroups, declarations: [Catalogue.SteinerQuasigroups, Catalogue.SteinerQuasigroups.instQuasigroup, Catalogue.SteinerQuasigroups.equiv, OpenTanuki.Structures.SteinerTable]}
+- {record: O000603, module: Catalogue.CheinLoopAlgebras, declarations: [Catalogue.CheinLoopAlgebras, Catalogue.CheinLoopAlgebras.basis, OpenTanuki.Structures.MagmaAlgebra, OpenTanuki.Structures.MagmaAlgebra.basis]}
+- {record: M002206, module: Catalogue.CheinLoopAlgebras, declarations: [Catalogue.cheinLoopAlgebraMultiplication]}
+- {record: M002207, module: Catalogue.CheinLoopAlgebras, declarations: [Catalogue.cheinLoopAlgebraLeftDivision, Catalogue.quasigroupLeftDivision, Catalogue.bilinearExtension]}
+- {record: M002208, module: Catalogue.CheinLoopAlgebras, declarations: [Catalogue.cheinLoopAlgebraRightDivision, Catalogue.quasigroupRightDivision, Catalogue.bilinearExtension]}
+- {record: M002209, module: Catalogue.CheinLoopAlgebras, declarations: [Catalogue.cheinLoopAlgebraSquaring, OpenTanuki.Structures.MagmaAlgebra.squaring]}
+- {record: M002210, module: Catalogue.CheinLoopAlgebras, declarations: [Catalogue.cheinLoopAlgebraCommutator, OpenTanuki.Structures.MagmaAlgebra.commutatorMap]}
+- {record: M002211, module: Catalogue.CheinLoopAlgebras, declarations: [Catalogue.cheinLoopAlgebraAssociator, OpenTanuki.Structures.MagmaAlgebra.associatorMap]}
+- {record: O000614, module: Catalogue.SimpleBolLoopOrder96, declarations: [Catalogue.SimpleBolLoopOrder96, Catalogue.instLoopSimpleBolLoopOrder96, Catalogue.SimpleBolLoopOrder96.equiv, Catalogue.OpTable.loopOfDivisions, Catalogue.OpTable.checkDivisions, Catalogue.OpTable.ofBytes]}
+- {record: O000612, module: Catalogue.OctavianUnitLoop, declarations: [Catalogue.OctavianUnitLoop, Catalogue.instLoopOctavianUnitLoop, Catalogue.OctavianUnitLoop.mulTable, Catalogue.OctavianUnitLoop.quads, Catalogue.OctavianUnitLoop.doubledCoordinate, Catalogue.OctavianUnitLoop.equiv, Catalogue.OpTable.loopOfDivisions, Catalogue.OpTable.ofRows]}
+- {record: O000617, module: Catalogue.FreeLoopAlgebras, declarations: [Catalogue.FreeLoopAlgebras, Catalogue.FreeLoopAlgebras.basis, OpenTanuki.Structures.MagmaAlgebra]}
+- {record: O000619, module: Catalogue.FreeQuasigroupAlgebras, declarations: [Catalogue.FreeQuasigroupAlgebras, Catalogue.FreeQuasigroupAlgebras.basis, OpenTanuki.Structures.MagmaAlgebra]}
+- {record: O000601, module: Catalogue.PaigeLoopAlgebras, declarations: [Catalogue.PaigeLoopAlgebras, Catalogue.PaigeLoopAlgebras.basis, OpenTanuki.Structures.MagmaAlgebra, OpenTanuki.Structures.MagmaAlgebra.basis]}
+- {record: M002200, module: Catalogue.PaigeLoopAlgebras, declarations: [Catalogue.paigeLoopAlgebraMultiplication]}
+- {record: M002201, module: Catalogue.PaigeLoopAlgebras, declarations: [Catalogue.paigeLoopAlgebraLeftDivision, Catalogue.quasigroupLeftDivision, Catalogue.bilinearExtension]}
+- {record: M002202, module: Catalogue.PaigeLoopAlgebras, declarations: [Catalogue.paigeLoopAlgebraRightDivision, Catalogue.quasigroupRightDivision, Catalogue.bilinearExtension]}
+- {record: M002203, module: Catalogue.PaigeLoopAlgebras, declarations: [Catalogue.paigeLoopAlgebraSquaring, OpenTanuki.Structures.MagmaAlgebra.squaring]}
+- {record: M002204, module: Catalogue.PaigeLoopAlgebras, declarations: [Catalogue.paigeLoopAlgebraCommutator, OpenTanuki.Structures.MagmaAlgebra.commutatorMap]}
+- {record: M002205, module: Catalogue.PaigeLoopAlgebras, declarations: [Catalogue.paigeLoopAlgebraAssociator, OpenTanuki.Structures.MagmaAlgebra.associatorMap]}
+- {record: O000605, module: Catalogue.CodeLoopAlgebras, declarations: [Catalogue.CodeLoopAlgebras, Catalogue.CodeLoopAlgebras.basis, OpenTanuki.Structures.MagmaAlgebra, OpenTanuki.Structures.MagmaAlgebra.basis]}
+- {record: M002212, module: Catalogue.CodeLoopAlgebras, declarations: [Catalogue.codeLoopAlgebraMultiplication]}
+- {record: M002213, module: Catalogue.CodeLoopAlgebras, declarations: [Catalogue.codeLoopAlgebraLeftDivision, Catalogue.quasigroupLeftDivision, Catalogue.bilinearExtension]}
+- {record: M002214, module: Catalogue.CodeLoopAlgebras, declarations: [Catalogue.codeLoopAlgebraRightDivision, Catalogue.quasigroupRightDivision, Catalogue.bilinearExtension]}
+- {record: M002215, module: Catalogue.CodeLoopAlgebras, declarations: [Catalogue.codeLoopAlgebraSquaring, OpenTanuki.Structures.MagmaAlgebra.squaring]}
+- {record: M002216, module: Catalogue.CodeLoopAlgebras, declarations: [Catalogue.codeLoopAlgebraCommutator, OpenTanuki.Structures.MagmaAlgebra.commutatorMap]}
+- {record: M002217, module: Catalogue.CodeLoopAlgebras, declarations: [Catalogue.codeLoopAlgebraAssociator, OpenTanuki.Structures.MagmaAlgebra.associatorMap]}
+- {record: O000609, module: Catalogue.SteinerLoopAlgebras, declarations: [Catalogue.SteinerLoopAlgebras, Catalogue.SteinerLoopAlgebras.basis, OpenTanuki.Structures.MagmaAlgebra, OpenTanuki.Structures.MagmaAlgebra.basis]}
+- {record: M002224, module: Catalogue.SteinerLoopAlgebras, declarations: [Catalogue.steinerLoopAlgebraMultiplication]}
+- {record: M002225, module: Catalogue.SteinerLoopAlgebras, declarations: [Catalogue.steinerLoopAlgebraSquaring, OpenTanuki.Structures.MagmaAlgebra.squaring]}
+- {record: M002226, module: Catalogue.SteinerLoopAlgebras, declarations: [Catalogue.steinerLoopAlgebraAssociator, OpenTanuki.Structures.MagmaAlgebra.associatorMap]}
+- {record: O000623, module: Catalogue.SteinerQuasigroupAlgebras, declarations: [Catalogue.SteinerQuasigroupAlgebras, Catalogue.SteinerQuasigroupAlgebras.basis, OpenTanuki.Structures.MagmaAlgebra, OpenTanuki.Structures.MagmaAlgebra.basis]}
+- {record: M002249, module: Catalogue.SteinerQuasigroupAlgebras, declarations: [Catalogue.steinerQuasigroupAlgebraMultiplication]}
+- {record: M002250, module: Catalogue.SteinerQuasigroupAlgebras, declarations: [Catalogue.steinerQuasigroupAlgebraSquaring, OpenTanuki.Structures.MagmaAlgebra.squaring]}
+- {record: M002251, module: Catalogue.SteinerQuasigroupAlgebras, declarations: [Catalogue.steinerQuasigroupAlgebraAssociator, OpenTanuki.Structures.MagmaAlgebra.associatorMap]}
+- {record: O000611, module: Catalogue.FreeCommutativeMoufangLoopAlgebrasExponent3, declarations: [Catalogue.FreeCommutativeMoufangLoopAlgebrasExponent3, Catalogue.FreeCommutativeMoufangLoopAlgebrasExponent3.basis, OpenTanuki.Structures.MagmaAlgebra, OpenTanuki.Structures.MagmaAlgebra.basis]}
+- {record: M002227, module: Catalogue.FreeCommutativeMoufangLoopAlgebrasExponent3, declarations: [Catalogue.freeCommutativeMoufangLoopAlgebraMultiplication]}
+- {record: M002228, module: Catalogue.FreeCommutativeMoufangLoopAlgebrasExponent3, declarations: [Catalogue.freeCommutativeMoufangLoopAlgebraLeftDivision, Catalogue.quasigroupLeftDivision, Catalogue.bilinearExtension]}
+- {record: M002229, module: Catalogue.FreeCommutativeMoufangLoopAlgebrasExponent3, declarations: [Catalogue.freeCommutativeMoufangLoopAlgebraSquaring, OpenTanuki.Structures.MagmaAlgebra.squaring]}
+- {record: M002230, module: Catalogue.FreeCommutativeMoufangLoopAlgebrasExponent3, declarations: [Catalogue.freeCommutativeMoufangLoopAlgebraAssociator, OpenTanuki.Structures.MagmaAlgebra.associatorMap]}
+- {record: O000613, module: Catalogue.OctavianUnitLoopAlgebra, declarations: [Catalogue.OctavianUnitLoopAlgebra, Catalogue.OctavianUnitLoopAlgebra.basis, OpenTanuki.Structures.MagmaAlgebra, OpenTanuki.Structures.MagmaAlgebra.basis]}
+- {record: M002231, module: Catalogue.OctavianUnitLoopAlgebra, declarations: [Catalogue.unitOctavianLoopAlgebraMultiplication]}
+- {record: M002232, module: Catalogue.OctavianUnitLoopAlgebra, declarations: [Catalogue.unitOctavianLoopAlgebraLeftDivision, Catalogue.quasigroupLeftDivision, Catalogue.bilinearExtension]}
+- {record: M002233, module: Catalogue.OctavianUnitLoopAlgebra, declarations: [Catalogue.unitOctavianLoopAlgebraRightDivision, Catalogue.quasigroupRightDivision, Catalogue.bilinearExtension]}
+- {record: M002234, module: Catalogue.OctavianUnitLoopAlgebra, declarations: [Catalogue.unitOctavianLoopAlgebraSquaring, OpenTanuki.Structures.MagmaAlgebra.squaring]}
+- {record: M002235, module: Catalogue.OctavianUnitLoopAlgebra, declarations: [Catalogue.unitOctavianLoopAlgebraCommutator, OpenTanuki.Structures.MagmaAlgebra.commutatorMap]}
+- {record: M002236, module: Catalogue.OctavianUnitLoopAlgebra, declarations: [Catalogue.unitOctavianLoopAlgebraAssociator, OpenTanuki.Structures.MagmaAlgebra.associatorMap]}
+- {record: O000615, module: Catalogue.SimpleBolLoopOrder96Algebra, declarations: [Catalogue.SimpleBolLoopOrder96Algebra, Catalogue.SimpleBolLoopOrder96Algebra.basis, OpenTanuki.Structures.MagmaAlgebra, OpenTanuki.Structures.MagmaAlgebra.basis]}
+- {record: M002237, module: Catalogue.SimpleBolLoopOrder96Algebra, declarations: [Catalogue.simpleBolLoopAlgebraMultiplication]}
+- {record: M002238, module: Catalogue.SimpleBolLoopOrder96Algebra, declarations: [Catalogue.simpleBolLoopAlgebraLeftDivision, Catalogue.quasigroupLeftDivision, Catalogue.bilinearExtension]}
+- {record: M002239, module: Catalogue.SimpleBolLoopOrder96Algebra, declarations: [Catalogue.simpleBolLoopAlgebraRightDivision, Catalogue.quasigroupRightDivision, Catalogue.bilinearExtension]}
+- {record: M002240, module: Catalogue.SimpleBolLoopOrder96Algebra, declarations: [Catalogue.simpleBolLoopAlgebraSquaring, OpenTanuki.Structures.MagmaAlgebra.squaring]}
+- {record: M002241, module: Catalogue.SimpleBolLoopOrder96Algebra, declarations: [Catalogue.simpleBolLoopAlgebraCommutator, OpenTanuki.Structures.MagmaAlgebra.commutatorMap]}
+- {record: M002242, module: Catalogue.SimpleBolLoopOrder96Algebra, declarations: [Catalogue.simpleBolLoopAlgebraAssociator, OpenTanuki.Structures.MagmaAlgebra.associatorMap]}
+- {record: O000621, module: Catalogue.AffineQuasigroupAlgebras, declarations: [Catalogue.AffineQuasigroupAlgebras, Catalogue.AffineQuasigroupAlgebras.basis, OpenTanuki.Structures.MagmaAlgebra, OpenTanuki.Structures.MagmaAlgebra.basis]}
+- {record: M002243, module: Catalogue.AffineQuasigroupAlgebras, declarations: [Catalogue.affineQuasigroupAlgebraMultiplication]}
+- {record: M002244, module: Catalogue.AffineQuasigroupAlgebras, declarations: [Catalogue.affineQuasigroupAlgebraLeftDivision, Catalogue.quasigroupLeftDivision, Catalogue.bilinearExtension]}
+- {record: M002245, module: Catalogue.AffineQuasigroupAlgebras, declarations: [Catalogue.affineQuasigroupAlgebraRightDivision, Catalogue.quasigroupRightDivision, Catalogue.bilinearExtension]}
+- {record: M002246, module: Catalogue.AffineQuasigroupAlgebras, declarations: [Catalogue.affineQuasigroupAlgebraSquaring, OpenTanuki.Structures.MagmaAlgebra.squaring]}
+- {record: M002247, module: Catalogue.AffineQuasigroupAlgebras, declarations: [Catalogue.affineQuasigroupAlgebraCommutator, OpenTanuki.Structures.MagmaAlgebra.commutatorMap]}
+- {record: M002248, module: Catalogue.AffineQuasigroupAlgebras, declarations: [Catalogue.affineQuasigroupAlgebraAssociator, OpenTanuki.Structures.MagmaAlgebra.associatorMap]}
+- {record: O000606, module: Catalogue.ParkerLoop, declarations: [Catalogue.ParkerLoop, Catalogue.ParkerLoop.golayMatrix, Catalogue.ParkerLoop.golayCode, Catalogue.ParkerLoop.factorSet, Catalogue.ParkerLoop.equiv, Catalogue.ParkerLoop.codewordEquiv, Catalogue.codeFactorSetOfRows, Catalogue.basisFactor, Catalogue.codeOfBasis, Catalogue.codeEncode, Catalogue.codeDecode, OpenTanuki.Structures.CodeLoop.instLoop]}
+- {record: O000607, module: Catalogue.ParkerLoopAlgebra, declarations: [Catalogue.ParkerLoopAlgebra, Catalogue.ParkerLoopAlgebra.basis, OpenTanuki.Structures.MagmaAlgebra, OpenTanuki.Structures.MagmaAlgebra.basis]}
+- {record: M002218, module: Catalogue.ParkerLoopAlgebra, declarations: [Catalogue.parkerLoopAlgebraMultiplication]}
+- {record: M002219, module: Catalogue.ParkerLoopAlgebra, declarations: [Catalogue.parkerLoopAlgebraLeftDivision, Catalogue.quasigroupLeftDivision, Catalogue.bilinearExtension]}
+- {record: M002220, module: Catalogue.ParkerLoopAlgebra, declarations: [Catalogue.parkerLoopAlgebraRightDivision, Catalogue.quasigroupRightDivision, Catalogue.bilinearExtension]}
+- {record: M002221, module: Catalogue.ParkerLoopAlgebra, declarations: [Catalogue.parkerLoopAlgebraSquaring, OpenTanuki.Structures.MagmaAlgebra.squaring]}
+- {record: M002222, module: Catalogue.ParkerLoopAlgebra, declarations: [Catalogue.parkerLoopAlgebraCommutator, OpenTanuki.Structures.MagmaAlgebra.commutatorMap]}
+- {record: M002223, module: Catalogue.ParkerLoopAlgebra, declarations: [Catalogue.parkerLoopAlgebraAssociator, OpenTanuki.Structures.MagmaAlgebra.associatorMap]}
+- {record: M002252, module: Catalogue.Maps.TruncatedFreeMagmaAlgebraMaps, declarations: [Catalogue.truncatedFreeMagmaAlgebraMultiplication]}
+- {record: M002253, module: Catalogue.Maps.TruncatedFreeMagmaAlgebraMaps, declarations: [Catalogue.truncatedFreeMagmaAlgebraSquaring, Catalogue.diagonalPolynomial]}
+- {record: M002254, module: Catalogue.Maps.TruncatedFreeMagmaAlgebraMaps, declarations: [Catalogue.truncatedFreeMagmaAlgebraCommutator]}
+- {record: M002255, module: Catalogue.Maps.TruncatedFreeMagmaAlgebraMaps, declarations: [Catalogue.truncatedFreeMagmaAlgebraAssociator, Catalogue.Hypercomplex.associatorMap]}
+- {record: M002256, module: Catalogue.Maps.SemigroupAlgebraProducts, declarations: [Catalogue.reesMatrixSemigroupAlgebraMultiplication]}
+- {record: M002257, module: Catalogue.Maps.SemigroupAlgebraProducts, declarations: [Catalogue.brandtSemigroupAlgebraMultiplication]}
+- {record: M002258, module: Catalogue.Maps.SemigroupAlgebraProducts, declarations: [Catalogue.semilatticeAlgebraMultiplication]}
+- {record: M002259, module: Catalogue.Maps.SemigroupAlgebraProducts, declarations: [Catalogue.inverseSemigroupAlgebraMultiplication]}
+- {record: M002260, module: Catalogue.Maps.SemigroupAlgebraProducts, declarations: [Catalogue.dihedralQuandleAlgebraMultiplication]}
+- {record: M002261, module: Catalogue.Maps.CoordinateProducts, declarations: [Catalogue.brandtSemigroupContractedMultiplication, Catalogue.brandtContractedTensor, Catalogue.tensorBilin]}
+- {record: M002262, module: Catalogue.Maps.CoordinateProducts, declarations: [Catalogue.freeMonoidAlgebraHomogeneousProduct, Catalogue.tensorBilin]}
+- {record: M002263, module: Catalogue.Maps.CoordinateProducts, declarations: [Catalogue.bicyclicMonoidAlgebraBoxProduct, Catalogue.tensorBilin]}

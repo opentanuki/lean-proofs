@@ -1,0 +1,162 @@
+# The Lean definitions of the records of the share groups: the module that holds each record and the full
+# names of its declarations, with the main declaration first. The isometry group of the finite orthogonal
+# groups is in `Catalogue.Support.FiniteClassicalGroups`.
+- {record: O000700, module: Catalogue.CyclicGroups, declarations: [Catalogue.CyclicGroups]}
+- {record: O000701, module: Catalogue.FinitelyGeneratedAbelianGroups, declarations: [Catalogue.FinitelyGeneratedAbelianGroups, OpenTanuki.GroupTheory.FGAb]}
+- {record: O000702, module: Catalogue.FiniteAbelianGroups, declarations: [Catalogue.FiniteAbelianGroups]}
+- {record: O000703, module: Catalogue.FreeAbelianGroups, declarations: [Catalogue.FreeAbelianGroups]}
+- {record: O000704, module: Catalogue.ElementaryAbelianGroups, declarations: [Catalogue.ElementaryAbelianGroups]}
+- {record: O000705, module: Catalogue.DihedralGroups, declarations: [Catalogue.DihedralGroups]}
+- {record: O000706, module: Catalogue.GeneralizedDihedralGroups, declarations: [Catalogue.GeneralizedDihedralGroups, Catalogue.GeneralizedDihedralGroups.instMul, Catalogue.GeneralizedDihedralGroups.act, Catalogue.GeneralizedDihedralGroups.instGroup]}
+- {record: O000707, module: Catalogue.DicyclicGroups, declarations: [Catalogue.DicyclicGroups]}
+- {record: O000708, module: Catalogue.GeneralizedQuaternionGroups, declarations: [Catalogue.GeneralizedQuaternionGroups, Catalogue.DicyclicGroups]}
+- {record: O000709, module: Catalogue.SemidihedralGroups, declarations: [Catalogue.SemidihedralGroups, Catalogue.MetacyclicGroups, Catalogue.MetacyclicGroups.instMul, Catalogue.MetacyclicGroups.carry]}
+- {record: O000710, module: Catalogue.ModularPGroups, declarations: [Catalogue.ModularPGroups, Catalogue.MetacyclicGroups, Catalogue.MetacyclicGroups.instMul, Catalogue.MetacyclicGroups.carry]}
+- {record: O000711, module: Catalogue.ExtraspecialGroups, declarations: [Catalogue.ExtraspecialGroups, Catalogue.ExtraspecialGroups.instMul, Catalogue.ExtraspecialGroups.delta, Catalogue.ExtraspecialGroups.carry, Catalogue.ExtraspecialGroups.instGroup]}
+- {record: O000712, module: Catalogue.HeisenbergGroupsOverFiniteFields, declarations: [Catalogue.HeisenbergGroupsOverFiniteFields, Catalogue.HeisenbergGroupsOverFiniteFields.instMul, Catalogue.HeisenbergGroupsOverFiniteFields.instGroup]}
+- {record: O000713, module: Catalogue.UnitriangularGroupsOverFiniteFields, declarations: [Catalogue.UnitriangularGroupsOverFiniteFields, OpenTanuki.AlgebraicGroups.MatrixAlgGroup.unipotent]}
+- {record: O000714, module: Catalogue.MetacyclicGroups, declarations: [Catalogue.MetacyclicGroups, Catalogue.MetacyclicGroups.instMul, Catalogue.MetacyclicGroups.carry, Catalogue.MetacyclicGroups.instGroup]}
+- {record: O000715, module: Catalogue.AffineGroupsOfTheLine, declarations: [Catalogue.AffineGroupsOfTheLine, Catalogue.AffineGeneralLinearGroupsOverFiniteFields]}
+- {record: O000716, module: Catalogue.FrobeniusGroupsOfOrderPd, declarations: [Catalogue.FrobeniusGroupsOfOrderPd, Catalogue.FrobeniusGroupsOfOrderPd.rootsMatrices, OpenTanuki.AlgebraicGroups.MatrixAlgGroup.affineSubgroup]}
+- {record: O000717, module: Catalogue.SymmetricGroups, declarations: [Catalogue.SymmetricGroups]}
+- {record: O000718, module: Catalogue.WreathProductGroupAlgebras, declarations: [Catalogue.WreathProduct]}
+- {record: O000719, module: Catalogue.HyperoctahedralGroups, declarations: [Catalogue.HyperoctahedralGroups, Catalogue.WreathProduct]}
+- {record: O000720, module: Catalogue.CoxeterGroupsOfTypeD, declarations: [Catalogue.CoxeterGroupsOfTypeD, Catalogue.CoxeterGroupsOfTypeD.evenSigns]}
+- {record: O000721, module: Catalogue.CoxeterGroupE6, declarations: [Catalogue.CoxeterGroupE6]}
+- {record: O000722, module: Catalogue.CoxeterGroupE7, declarations: [Catalogue.CoxeterGroupE7]}
+- {record: O000723, module: Catalogue.CoxeterGroupE8, declarations: [Catalogue.CoxeterGroupE8]}
+- {record: O000724, module: Catalogue.CoxeterGroupF4, declarations: [Catalogue.CoxeterGroupF4]}
+- {record: O000725, module: Catalogue.CoxeterGroupG2, declarations: [Catalogue.CoxeterGroupG2]}
+- {record: O000726, module: Catalogue.CoxeterGroupH3, declarations: [Catalogue.CoxeterGroupH3]}
+- {record: O000727, module: Catalogue.CoxeterGroupH4, declarations: [Catalogue.CoxeterGroupH4]}
+- {record: O000728, module: Catalogue.ComplexReflectionGroups, declarations: [Catalogue.ComplexReflectionGroups, Catalogue.ComplexReflectionGroups.subgroup, Catalogue.ComplexReflectionGroups.exponentSum]}
+- {record: O000729, module: Catalogue.GeneralLinearGroupsOverFiniteFields, declarations: [Catalogue.GeneralLinearGroupsOverFiniteFields]}
+- {record: O000730, module: Catalogue.SpecialLinearGroupsOverFiniteFields, declarations: [Catalogue.SpecialLinearGroupsOverFiniteFields]}
+- {record: O000731, module: Catalogue.BorelSubgroupsOverFiniteFields, declarations: [Catalogue.BorelSubgroupsOverFiniteFields, OpenTanuki.AlgebraicGroups.MatrixAlgGroup.borel]}
+- {record: O000732, module: Catalogue.ProjectiveGeneralLinearGroups, declarations: [Catalogue.ProjectiveGeneralLinearGroups]}
+- {record: O000733, module: Catalogue.SymplecticGroupsOverFiniteFields, declarations: [Catalogue.SymplecticGroupsOverFiniteFields]}
+- {record: O000734, module: Catalogue.OddDimensionalOrthogonalGroupsOverFiniteFields, declarations: [Catalogue.OddDimensionalOrthogonalGroupsOverFiniteFields, Catalogue.FiniteClassicalGroups.isometryGroup, Catalogue.OddDimensionalOrthogonalGroups.form]}
+- {record: O000735, module: Catalogue.PlusTypeOrthogonalGroupsOverFiniteFields, declarations: [Catalogue.PlusTypeOrthogonalGroupsOverFiniteFields, Catalogue.FiniteClassicalGroups.isometryGroup, Catalogue.PlusTypeOrthogonalGroups.form]}
+- {record: O000736, module: Catalogue.MinusTypeOrthogonalGroupsOverFiniteFields, declarations: [Catalogue.MinusTypeOrthogonalGroupsOverFiniteFields, Catalogue.FiniteClassicalGroups.isometryGroup, Catalogue.MinusTypeOrthogonalGroups.form]}
+- {record: O000737, module: Catalogue.UnitaryGroupsOverFiniteFields, declarations: [Catalogue.UnitaryGroupsOverFiniteFields, Catalogue.UnitaryGroupsOverFiniteFields.unitary]}
+- {record: O000738, module: Catalogue.AffineGeneralLinearGroupsOverFiniteFields, declarations: [Catalogue.AffineGeneralLinearGroupsOverFiniteFields, OpenTanuki.AlgebraicGroups.MatrixAlgGroup.affine, OpenTanuki.AlgebraicGroups.MatrixAlgGroup.affineSubgroup]}
+- {record: O000760, module: Catalogue.FinitelyGeneratedAbelianGroupAlgebras, declarations: [OpenTanuki.GroupTheory.FGAbAlgebra, Catalogue.FinitelyGeneratedAbelianGroupAlgebras.basis]}
+- {record: O000761, module: Catalogue.GeneralizedDihedralGroupAlgebras, declarations: [Catalogue.GeneralizedDihedralGroupAlgebras, Catalogue.GeneralizedDihedralGroupAlgebras.basis, Catalogue.GeneralizedDihedralGroupAlgebras.order]}
+- {record: M002400, module: Catalogue.GeneralizedDihedralGroupAlgebras, declarations: [Catalogue.generalizedDihedralGroupAlgebraMultiplication]}
+- {record: M002401, module: Catalogue.GeneralizedDihedralGroupAlgebras, declarations: [Catalogue.generalizedDihedralGroupAlgebraSquaring]}
+- {record: M002402, module: Catalogue.GeneralizedDihedralGroupAlgebras, declarations: [Catalogue.generalizedDihedralGroupAlgebraCommutator]}
+- {record: M002403, module: Catalogue.GeneralizedDihedralGroupAlgebras, declarations: [Catalogue.generalizedDihedralGroupAlgebraInvolution]}
+- {record: M002404, module: Catalogue.GeneralizedDihedralGroupAlgebras, declarations: [Catalogue.generalizedDihedralGroupAlgebraConjugationAction]}
+- {record: M002405, module: Catalogue.GeneralizedDihedralGroupAlgebras, declarations: [Catalogue.generalizedDihedralGroupAlgebraGroupCommutator, Catalogue.SimpleGroupAlgebras.groupCommutatorMap]}
+- {record: O000762, module: Catalogue.MetacyclicGroupAlgebras, declarations: [Catalogue.MetacyclicGroupAlgebras, Catalogue.MetacyclicGroupAlgebras.basis, Catalogue.MetacyclicGroupAlgebras.order]}
+- {record: M002406, module: Catalogue.MetacyclicGroupAlgebras, declarations: [Catalogue.metacyclicGroupAlgebraMultiplication]}
+- {record: M002407, module: Catalogue.MetacyclicGroupAlgebras, declarations: [Catalogue.metacyclicGroupAlgebraSquaring]}
+- {record: M002408, module: Catalogue.MetacyclicGroupAlgebras, declarations: [Catalogue.metacyclicGroupAlgebraCommutator]}
+- {record: M002409, module: Catalogue.MetacyclicGroupAlgebras, declarations: [Catalogue.metacyclicGroupAlgebraInvolution]}
+- {record: M002410, module: Catalogue.MetacyclicGroupAlgebras, declarations: [Catalogue.metacyclicGroupAlgebraConjugationAction]}
+- {record: M002411, module: Catalogue.MetacyclicGroupAlgebras, declarations: [Catalogue.metacyclicGroupAlgebraGroupCommutator, Catalogue.SimpleGroupAlgebras.groupCommutatorMap]}
+- {record: O000763, module: Catalogue.ExtraspecialGroupAlgebras, declarations: [Catalogue.ExtraspecialGroupAlgebras, Catalogue.ExtraspecialGroupAlgebras.basis, Catalogue.ExtraspecialGroupAlgebras.order]}
+- {record: M002412, module: Catalogue.ExtraspecialGroupAlgebras, declarations: [Catalogue.extraspecialPGroupAlgebraMultiplication]}
+- {record: M002413, module: Catalogue.ExtraspecialGroupAlgebras, declarations: [Catalogue.extraspecialPGroupAlgebraSquaring]}
+- {record: M002414, module: Catalogue.ExtraspecialGroupAlgebras, declarations: [Catalogue.extraspecialPGroupAlgebraCommutator]}
+- {record: M002415, module: Catalogue.ExtraspecialGroupAlgebras, declarations: [Catalogue.extraspecialPGroupAlgebraInvolution]}
+- {record: M002416, module: Catalogue.ExtraspecialGroupAlgebras, declarations: [Catalogue.extraspecialPGroupAlgebraConjugationAction]}
+- {record: M002417, module: Catalogue.ExtraspecialGroupAlgebras, declarations: [Catalogue.extraspecialPGroupAlgebraGroupCommutator, Catalogue.SimpleGroupAlgebras.groupCommutatorMap]}
+- {record: O000764, module: Catalogue.HeisenbergGroupAlgebrasOverFiniteFields, declarations: [Catalogue.HeisenbergGroupAlgebrasOverFiniteFields, Catalogue.HeisenbergGroupAlgebrasOverFiniteFields.basis]}
+- {record: M002418, module: Catalogue.HeisenbergGroupAlgebrasOverFiniteFields, declarations: [Catalogue.finiteHeisenbergGroupAlgebraMultiplication]}
+- {record: M002419, module: Catalogue.HeisenbergGroupAlgebrasOverFiniteFields, declarations: [Catalogue.finiteHeisenbergGroupAlgebraSquaring]}
+- {record: M002420, module: Catalogue.HeisenbergGroupAlgebrasOverFiniteFields, declarations: [Catalogue.finiteHeisenbergGroupAlgebraCommutator]}
+- {record: M002421, module: Catalogue.HeisenbergGroupAlgebrasOverFiniteFields, declarations: [Catalogue.finiteHeisenbergGroupAlgebraInvolution]}
+- {record: M002422, module: Catalogue.HeisenbergGroupAlgebrasOverFiniteFields, declarations: [Catalogue.finiteHeisenbergGroupAlgebraConjugationAction]}
+- {record: M002423, module: Catalogue.HeisenbergGroupAlgebrasOverFiniteFields, declarations: [Catalogue.finiteHeisenbergGroupAlgebraGroupCommutator, Catalogue.SimpleGroupAlgebras.groupCommutatorMap]}
+- {record: O000765, module: Catalogue.UnitriangularGroupAlgebrasOverFiniteFields, declarations: [Catalogue.UnitriangularGroupAlgebrasOverFiniteFields, Catalogue.UnitriangularGroupAlgebrasOverFiniteFields.basis]}
+- {record: M002424, module: Catalogue.UnitriangularGroupAlgebrasOverFiniteFields, declarations: [Catalogue.finiteUnitriangularGroupAlgebraMultiplication]}
+- {record: M002425, module: Catalogue.UnitriangularGroupAlgebrasOverFiniteFields, declarations: [Catalogue.finiteUnitriangularGroupAlgebraSquaring]}
+- {record: M002426, module: Catalogue.UnitriangularGroupAlgebrasOverFiniteFields, declarations: [Catalogue.finiteUnitriangularGroupAlgebraCommutator]}
+- {record: M002427, module: Catalogue.UnitriangularGroupAlgebrasOverFiniteFields, declarations: [Catalogue.finiteUnitriangularGroupAlgebraInvolution]}
+- {record: M002428, module: Catalogue.UnitriangularGroupAlgebrasOverFiniteFields, declarations: [Catalogue.finiteUnitriangularGroupAlgebraConjugationAction]}
+- {record: M002429, module: Catalogue.UnitriangularGroupAlgebrasOverFiniteFields, declarations: [Catalogue.finiteUnitriangularGroupAlgebraGroupCommutator, Catalogue.SimpleGroupAlgebras.groupCommutatorMap]}
+- {record: O000766, module: Catalogue.ComplexReflectionGroupAlgebras, declarations: [Catalogue.ComplexReflectionGroupAlgebras, Catalogue.ComplexReflectionGroupAlgebras.basis]}
+- {record: M002430, module: Catalogue.ComplexReflectionGroupAlgebras, declarations: [Catalogue.complexReflectionGroupAlgebraMultiplication]}
+- {record: M002431, module: Catalogue.ComplexReflectionGroupAlgebras, declarations: [Catalogue.complexReflectionGroupAlgebraSquaring]}
+- {record: M002432, module: Catalogue.ComplexReflectionGroupAlgebras, declarations: [Catalogue.complexReflectionGroupAlgebraCommutator]}
+- {record: M002433, module: Catalogue.ComplexReflectionGroupAlgebras, declarations: [Catalogue.complexReflectionGroupAlgebraInvolution]}
+- {record: M002434, module: Catalogue.ComplexReflectionGroupAlgebras, declarations: [Catalogue.complexReflectionGroupAlgebraConjugationAction]}
+- {record: M002435, module: Catalogue.ComplexReflectionGroupAlgebras, declarations: [Catalogue.complexReflectionGroupAlgebraGroupCommutator, Catalogue.SimpleGroupAlgebras.groupCommutatorMap]}
+- {record: O000767, module: Catalogue.ExceptionalCoxeterGroupAlgebras, declarations: [Catalogue.ExceptionalCoxeterGroupAlgebras, Catalogue.ExceptionalCoxeterGroupAlgebras.basis, Catalogue.ExceptionalCoxeterGroupAlgebras.group, Catalogue.ExceptionalCoxeterGroupAlgebras.Name]}
+- {record: M002436, module: Catalogue.ExceptionalCoxeterGroupAlgebras, declarations: [Catalogue.exceptionalCoxeterGroupAlgebraMultiplication]}
+- {record: M002437, module: Catalogue.ExceptionalCoxeterGroupAlgebras, declarations: [Catalogue.exceptionalCoxeterGroupAlgebraSquaring]}
+- {record: M002438, module: Catalogue.ExceptionalCoxeterGroupAlgebras, declarations: [Catalogue.exceptionalCoxeterGroupAlgebraCommutator]}
+- {record: M002439, module: Catalogue.ExceptionalCoxeterGroupAlgebras, declarations: [Catalogue.exceptionalCoxeterGroupAlgebraInvolution]}
+- {record: M002440, module: Catalogue.ExceptionalCoxeterGroupAlgebras, declarations: [Catalogue.exceptionalCoxeterGroupAlgebraConjugationAction]}
+- {record: M002441, module: Catalogue.ExceptionalCoxeterGroupAlgebras, declarations: [Catalogue.exceptionalCoxeterGroupAlgebraGroupCommutator, Catalogue.SimpleGroupAlgebras.groupCommutatorMap]}
+- {record: O000768, module: Catalogue.GeneralLinearGroupAlgebrasOverFiniteFields, declarations: [Catalogue.GeneralLinearGroupAlgebrasOverFiniteFields, Catalogue.GeneralLinearGroupAlgebrasOverFiniteFields.basis]}
+- {record: M002442, module: Catalogue.GeneralLinearGroupAlgebrasOverFiniteFields, declarations: [Catalogue.finiteGeneralLinearGroupAlgebraMultiplication]}
+- {record: M002443, module: Catalogue.GeneralLinearGroupAlgebrasOverFiniteFields, declarations: [Catalogue.finiteGeneralLinearGroupAlgebraSquaring]}
+- {record: M002444, module: Catalogue.GeneralLinearGroupAlgebrasOverFiniteFields, declarations: [Catalogue.finiteGeneralLinearGroupAlgebraCommutator]}
+- {record: M002445, module: Catalogue.GeneralLinearGroupAlgebrasOverFiniteFields, declarations: [Catalogue.finiteGeneralLinearGroupAlgebraInvolution]}
+- {record: M002446, module: Catalogue.GeneralLinearGroupAlgebrasOverFiniteFields, declarations: [Catalogue.finiteGeneralLinearGroupAlgebraConjugationAction]}
+- {record: M002447, module: Catalogue.GeneralLinearGroupAlgebrasOverFiniteFields, declarations: [Catalogue.finiteGeneralLinearGroupAlgebraGroupCommutator, Catalogue.SimpleGroupAlgebras.groupCommutatorMap]}
+- {record: O000769, module: Catalogue.SpecialLinearGroupAlgebrasOverFiniteFields, declarations: [Catalogue.SpecialLinearGroupAlgebrasOverFiniteFields, Catalogue.SpecialLinearGroupAlgebrasOverFiniteFields.basis]}
+- {record: M002448, module: Catalogue.SpecialLinearGroupAlgebrasOverFiniteFields, declarations: [Catalogue.finiteSpecialLinearGroupAlgebraMultiplication]}
+- {record: M002449, module: Catalogue.SpecialLinearGroupAlgebrasOverFiniteFields, declarations: [Catalogue.finiteSpecialLinearGroupAlgebraSquaring]}
+- {record: M002450, module: Catalogue.SpecialLinearGroupAlgebrasOverFiniteFields, declarations: [Catalogue.finiteSpecialLinearGroupAlgebraCommutator]}
+- {record: M002451, module: Catalogue.SpecialLinearGroupAlgebrasOverFiniteFields, declarations: [Catalogue.finiteSpecialLinearGroupAlgebraInvolution]}
+- {record: M002452, module: Catalogue.SpecialLinearGroupAlgebrasOverFiniteFields, declarations: [Catalogue.finiteSpecialLinearGroupAlgebraConjugationAction]}
+- {record: M002453, module: Catalogue.SpecialLinearGroupAlgebrasOverFiniteFields, declarations: [Catalogue.finiteSpecialLinearGroupAlgebraGroupCommutator, Catalogue.SimpleGroupAlgebras.groupCommutatorMap]}
+- {record: O000770, module: Catalogue.BorelSubgroupAlgebrasOverFiniteFields, declarations: [Catalogue.BorelSubgroupAlgebrasOverFiniteFields, Catalogue.BorelSubgroupAlgebrasOverFiniteFields.basis]}
+- {record: M002454, module: Catalogue.BorelSubgroupAlgebrasOverFiniteFields, declarations: [Catalogue.finiteBorelGroupAlgebraMultiplication]}
+- {record: M002455, module: Catalogue.BorelSubgroupAlgebrasOverFiniteFields, declarations: [Catalogue.finiteBorelGroupAlgebraSquaring]}
+- {record: M002456, module: Catalogue.BorelSubgroupAlgebrasOverFiniteFields, declarations: [Catalogue.finiteBorelGroupAlgebraCommutator]}
+- {record: M002457, module: Catalogue.BorelSubgroupAlgebrasOverFiniteFields, declarations: [Catalogue.finiteBorelGroupAlgebraInvolution]}
+- {record: M002458, module: Catalogue.BorelSubgroupAlgebrasOverFiniteFields, declarations: [Catalogue.finiteBorelGroupAlgebraConjugationAction]}
+- {record: M002459, module: Catalogue.BorelSubgroupAlgebrasOverFiniteFields, declarations: [Catalogue.finiteBorelGroupAlgebraGroupCommutator, Catalogue.SimpleGroupAlgebras.groupCommutatorMap]}
+- {record: O000771, module: Catalogue.ProjectiveGeneralLinearGroupAlgebras, declarations: [Catalogue.ProjectiveGeneralLinearGroupAlgebras, Catalogue.ProjectiveGeneralLinearGroupAlgebras.basis]}
+- {record: M002460, module: Catalogue.ProjectiveGeneralLinearGroupAlgebras, declarations: [Catalogue.finiteProjectiveGeneralLinearGroupAlgebraMultiplication]}
+- {record: M002461, module: Catalogue.ProjectiveGeneralLinearGroupAlgebras, declarations: [Catalogue.finiteProjectiveGeneralLinearGroupAlgebraSquaring]}
+- {record: M002462, module: Catalogue.ProjectiveGeneralLinearGroupAlgebras, declarations: [Catalogue.finiteProjectiveGeneralLinearGroupAlgebraCommutator]}
+- {record: M002463, module: Catalogue.ProjectiveGeneralLinearGroupAlgebras, declarations: [Catalogue.finiteProjectiveGeneralLinearGroupAlgebraInvolution]}
+- {record: M002464, module: Catalogue.ProjectiveGeneralLinearGroupAlgebras, declarations: [Catalogue.finiteProjectiveGeneralLinearGroupAlgebraConjugationAction]}
+- {record: M002465, module: Catalogue.ProjectiveGeneralLinearGroupAlgebras, declarations: [Catalogue.finiteProjectiveGeneralLinearGroupAlgebraGroupCommutator, Catalogue.SimpleGroupAlgebras.groupCommutatorMap]}
+- {record: O000772, module: Catalogue.SymplecticGroupAlgebrasOverFiniteFields, declarations: [Catalogue.SymplecticGroupAlgebrasOverFiniteFields, Catalogue.SymplecticGroupAlgebrasOverFiniteFields.basis]}
+- {record: M002466, module: Catalogue.SymplecticGroupAlgebrasOverFiniteFields, declarations: [Catalogue.finiteSymplecticGroupAlgebraMultiplication]}
+- {record: M002467, module: Catalogue.SymplecticGroupAlgebrasOverFiniteFields, declarations: [Catalogue.finiteSymplecticGroupAlgebraSquaring]}
+- {record: M002468, module: Catalogue.SymplecticGroupAlgebrasOverFiniteFields, declarations: [Catalogue.finiteSymplecticGroupAlgebraCommutator]}
+- {record: M002469, module: Catalogue.SymplecticGroupAlgebrasOverFiniteFields, declarations: [Catalogue.finiteSymplecticGroupAlgebraInvolution]}
+- {record: M002470, module: Catalogue.SymplecticGroupAlgebrasOverFiniteFields, declarations: [Catalogue.finiteSymplecticGroupAlgebraConjugationAction]}
+- {record: M002471, module: Catalogue.SymplecticGroupAlgebrasOverFiniteFields, declarations: [Catalogue.finiteSymplecticGroupAlgebraGroupCommutator, Catalogue.SimpleGroupAlgebras.groupCommutatorMap]}
+- {record: O000773, module: Catalogue.OddDimensionalOrthogonalGroupAlgebrasOverFiniteFields, declarations: [Catalogue.OddDimensionalOrthogonalGroupAlgebrasOverFiniteFields, Catalogue.OddDimensionalOrthogonalGroupAlgebrasOverFiniteFields.basis]}
+- {record: M002472, module: Catalogue.OddDimensionalOrthogonalGroupAlgebrasOverFiniteFields, declarations: [Catalogue.finiteOddOrthogonalGroupAlgebraMultiplication]}
+- {record: M002473, module: Catalogue.OddDimensionalOrthogonalGroupAlgebrasOverFiniteFields, declarations: [Catalogue.finiteOddOrthogonalGroupAlgebraSquaring]}
+- {record: M002474, module: Catalogue.OddDimensionalOrthogonalGroupAlgebrasOverFiniteFields, declarations: [Catalogue.finiteOddOrthogonalGroupAlgebraCommutator]}
+- {record: M002475, module: Catalogue.OddDimensionalOrthogonalGroupAlgebrasOverFiniteFields, declarations: [Catalogue.finiteOddOrthogonalGroupAlgebraInvolution]}
+- {record: M002476, module: Catalogue.OddDimensionalOrthogonalGroupAlgebrasOverFiniteFields, declarations: [Catalogue.finiteOddOrthogonalGroupAlgebraConjugationAction]}
+- {record: M002477, module: Catalogue.OddDimensionalOrthogonalGroupAlgebrasOverFiniteFields, declarations: [Catalogue.finiteOddOrthogonalGroupAlgebraGroupCommutator, Catalogue.SimpleGroupAlgebras.groupCommutatorMap]}
+- {record: O000774, module: Catalogue.PlusTypeOrthogonalGroupAlgebrasOverFiniteFields, declarations: [Catalogue.PlusTypeOrthogonalGroupAlgebrasOverFiniteFields, Catalogue.PlusTypeOrthogonalGroupAlgebrasOverFiniteFields.basis]}
+- {record: M002478, module: Catalogue.PlusTypeOrthogonalGroupAlgebrasOverFiniteFields, declarations: [Catalogue.finitePlusOrthogonalGroupAlgebraMultiplication]}
+- {record: M002479, module: Catalogue.PlusTypeOrthogonalGroupAlgebrasOverFiniteFields, declarations: [Catalogue.finitePlusOrthogonalGroupAlgebraSquaring]}
+- {record: M002480, module: Catalogue.PlusTypeOrthogonalGroupAlgebrasOverFiniteFields, declarations: [Catalogue.finitePlusOrthogonalGroupAlgebraCommutator]}
+- {record: M002481, module: Catalogue.PlusTypeOrthogonalGroupAlgebrasOverFiniteFields, declarations: [Catalogue.finitePlusOrthogonalGroupAlgebraInvolution]}
+- {record: M002482, module: Catalogue.PlusTypeOrthogonalGroupAlgebrasOverFiniteFields, declarations: [Catalogue.finitePlusOrthogonalGroupAlgebraConjugationAction]}
+- {record: M002483, module: Catalogue.PlusTypeOrthogonalGroupAlgebrasOverFiniteFields, declarations: [Catalogue.finitePlusOrthogonalGroupAlgebraGroupCommutator, Catalogue.SimpleGroupAlgebras.groupCommutatorMap]}
+- {record: O000775, module: Catalogue.MinusTypeOrthogonalGroupAlgebrasOverFiniteFields, declarations: [Catalogue.MinusTypeOrthogonalGroupAlgebrasOverFiniteFields, Catalogue.MinusTypeOrthogonalGroupAlgebrasOverFiniteFields.basis]}
+- {record: M002484, module: Catalogue.MinusTypeOrthogonalGroupAlgebrasOverFiniteFields, declarations: [Catalogue.finiteMinusOrthogonalGroupAlgebraMultiplication]}
+- {record: M002485, module: Catalogue.MinusTypeOrthogonalGroupAlgebrasOverFiniteFields, declarations: [Catalogue.finiteMinusOrthogonalGroupAlgebraSquaring]}
+- {record: M002486, module: Catalogue.MinusTypeOrthogonalGroupAlgebrasOverFiniteFields, declarations: [Catalogue.finiteMinusOrthogonalGroupAlgebraCommutator]}
+- {record: M002487, module: Catalogue.MinusTypeOrthogonalGroupAlgebrasOverFiniteFields, declarations: [Catalogue.finiteMinusOrthogonalGroupAlgebraInvolution]}
+- {record: M002488, module: Catalogue.MinusTypeOrthogonalGroupAlgebrasOverFiniteFields, declarations: [Catalogue.finiteMinusOrthogonalGroupAlgebraConjugationAction]}
+- {record: M002489, module: Catalogue.MinusTypeOrthogonalGroupAlgebrasOverFiniteFields, declarations: [Catalogue.finiteMinusOrthogonalGroupAlgebraGroupCommutator, Catalogue.SimpleGroupAlgebras.groupCommutatorMap]}
+- {record: O000776, module: Catalogue.UnitaryGroupAlgebrasOverFiniteFields, declarations: [Catalogue.UnitaryGroupAlgebrasOverFiniteFields, Catalogue.UnitaryGroupAlgebrasOverFiniteFields.basis]}
+- {record: M002490, module: Catalogue.UnitaryGroupAlgebrasOverFiniteFields, declarations: [Catalogue.finiteUnitaryGroupAlgebraMultiplication]}
+- {record: M002491, module: Catalogue.UnitaryGroupAlgebrasOverFiniteFields, declarations: [Catalogue.finiteUnitaryGroupAlgebraSquaring]}
+- {record: M002492, module: Catalogue.UnitaryGroupAlgebrasOverFiniteFields, declarations: [Catalogue.finiteUnitaryGroupAlgebraCommutator]}
+- {record: M002493, module: Catalogue.UnitaryGroupAlgebrasOverFiniteFields, declarations: [Catalogue.finiteUnitaryGroupAlgebraInvolution]}
+- {record: M002494, module: Catalogue.UnitaryGroupAlgebrasOverFiniteFields, declarations: [Catalogue.finiteUnitaryGroupAlgebraConjugationAction]}
+- {record: M002495, module: Catalogue.UnitaryGroupAlgebrasOverFiniteFields, declarations: [Catalogue.finiteUnitaryGroupAlgebraGroupCommutator, Catalogue.SimpleGroupAlgebras.groupCommutatorMap]}
+- {record: O000777, module: Catalogue.AffineGeneralLinearGroupAlgebrasOverFiniteFields, declarations: [Catalogue.AffineGeneralLinearGroupAlgebrasOverFiniteFields, Catalogue.AffineGeneralLinearGroupAlgebrasOverFiniteFields.basis]}
+- {record: M002496, module: Catalogue.AffineGeneralLinearGroupAlgebrasOverFiniteFields, declarations: [Catalogue.finiteAffineGeneralLinearGroupAlgebraMultiplication]}
+- {record: M002497, module: Catalogue.AffineGeneralLinearGroupAlgebrasOverFiniteFields, declarations: [Catalogue.finiteAffineGeneralLinearGroupAlgebraSquaring]}
+- {record: M002498, module: Catalogue.AffineGeneralLinearGroupAlgebrasOverFiniteFields, declarations: [Catalogue.finiteAffineGeneralLinearGroupAlgebraCommutator]}
+- {record: M002499, module: Catalogue.AffineGeneralLinearGroupAlgebrasOverFiniteFields, declarations: [Catalogue.finiteAffineGeneralLinearGroupAlgebraInvolution]}
+- {record: M002500, module: Catalogue.AffineGeneralLinearGroupAlgebrasOverFiniteFields, declarations: [Catalogue.finiteAffineGeneralLinearGroupAlgebraConjugationAction]}
+- {record: M002501, module: Catalogue.AffineGeneralLinearGroupAlgebrasOverFiniteFields, declarations: [Catalogue.finiteAffineGeneralLinearGroupAlgebraGroupCommutator, Catalogue.SimpleGroupAlgebras.groupCommutatorMap]}

@@ -1953,6 +1953,8 @@ import ZinbielAlgebrasZ44.R004696.Main
 import ZinbielAlgebrasZ44.R004697.Main
 import ZinbielAlgebrasZ45.R004698.Main
 import ZinbielAlgebrasZ45.R004699.Main
+import So3LieAlgebra.R005002.Main
+import So3LieAlgebra.R005003.Main
 
 /-! The root of the results library. It imports every result, and each result lives in
 `results/<Object>/<Result>/`. -/

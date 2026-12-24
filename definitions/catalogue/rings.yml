@@ -1,0 +1,48 @@
+# The Lean definitions of the records of the share rings: the module that holds each record and the
+# full names of its declarations, with the main declaration first. Maps that the rings share with
+# existing records (finite field, polynomial quotient, complex, quaternion, and matrix maps) keep
+# their own definitions.
+- {record: O000950, module: Catalogue.Integers, declarations: [Catalogue.Integers, Catalogue.Integers.basis]}
+- {record: M003101, module: Catalogue.Integers, declarations: [Catalogue.integerMultiplication]}
+- {record: O000951, module: Catalogue.IntegersModuloN, declarations: [Catalogue.IntegersModuloN, Catalogue.IntegersModuloN.basis]}
+- {record: M003102, module: Catalogue.IntegersModuloN, declarations: [Catalogue.modularMultiplication]}
+- {record: O000952, module: Catalogue.FiniteFields, declarations: [Catalogue.FiniteFields, Catalogue.FiniteFields.basis]}
+- {record: O000953, module: Catalogue.GaloisRings, declarations: [Catalogue.GaloisRings, Catalogue.GaloisRings.basis]}
+- {record: M003107, module: Catalogue.GaloisRings, declarations: [Catalogue.galoisRingFrobenius]}
+- {record: O000954, module: Catalogue.FiniteChainRings, declarations: [Catalogue.FiniteChainRings, Catalogue.FiniteChainRings.basis]}
+- {record: M003108, module: Catalogue.FiniteChainRings, declarations: [Catalogue.finiteChainRingMultiplication]}
+- {record: M003109, module: Catalogue.FiniteChainRings, declarations: [Catalogue.finiteChainRingSquaring]}
+- {record: M003110, module: Catalogue.FiniteChainRings, declarations: [Catalogue.finiteChainRingNorm]}
+- {record: M003111, module: Catalogue.FiniteChainRings, declarations: [Catalogue.finiteChainRingTrace]}
+- {record: O000955, module: Catalogue.FiniteBooleanRings, declarations: [Catalogue.FiniteBooleanRings, Catalogue.FiniteBooleanRings.basis]}
+- {record: O000956, module: Catalogue.MatrixRingsOverIntegersModuloPrimePowers, declarations: [Catalogue.MatrixRingsOverIntegersModuloPrimePowers, Catalogue.MatrixRingsOverIntegersModuloPrimePowers.basis]}
+- {record: O000957, module: Catalogue.QuadraticFields, declarations: [Catalogue.QuadraticFields, Catalogue.QuadraticFields.basis]}
+- {record: M003103, module: Catalogue.QuadraticFields, declarations: [Catalogue.quadraticFieldConjugation]}
+- {record: O000958, module: Catalogue.QuadraticOrders, declarations: [Catalogue.QuadraticOrders, Catalogue.QuadraticOrders.basis]}
+- {record: M003104, module: Catalogue.QuadraticOrders, declarations: [Catalogue.quadraticOrderConjugation]}
+- {record: O000959, module: Catalogue.GaussianIntegers, declarations: [Catalogue.GaussianIntegers, Catalogue.GaussianIntegers.basis]}
+- {record: O000960, module: Catalogue.CyclotomicFields, declarations: [Catalogue.CyclotomicFields, Catalogue.CyclotomicFields.basis]}
+- {record: M003105, module: Catalogue.CyclotomicFields, declarations: [Catalogue.cyclotomicGaloisAutomorphism]}
+- {record: M003106, module: Catalogue.CyclotomicFields, declarations: [Catalogue.cyclotomicComplexConjugation]}
+- {record: O000961, module: Catalogue.CyclotomicIntegerRings, declarations: [Catalogue.CyclotomicIntegerRings, Catalogue.CyclotomicIntegerRings.basis]}
+- {record: O000962, module: Catalogue.NumberFields, declarations: [Catalogue.NumberFields, Catalogue.NumberFields.basis]}
+- {record: O000963, module: Catalogue.CubicFieldDiscriminantMinus23, declarations: [Catalogue.CubicFieldDiscriminantMinus23, Catalogue.CubicFieldDiscriminantMinus23.basis]}
+- {record: O000964, module: Catalogue.CubicFieldDiscriminant49, declarations: [Catalogue.CubicFieldDiscriminant49, Catalogue.CubicFieldDiscriminant49.basis]}
+- {record: O000965, module: Catalogue.NumberFieldExtensions, declarations: [Catalogue.NumberFieldExtensions, Catalogue.NumberFieldExtensions.basis]}
+- {record: O000966, module: Catalogue.LipschitzQuaternions, declarations: [Catalogue.LipschitzQuaternions, Catalogue.LipschitzQuaternions.basis]}
+- {record: O000967, module: Catalogue.HurwitzQuaternions, declarations: [Catalogue.HurwitzQuaternions, Catalogue.HurwitzQuaternions.tensor, Catalogue.HurwitzQuaternions.basis]}
+- {record: M003112, module: Catalogue.HurwitzQuaternions, declarations: [Catalogue.hurwitzQuaternionMultiplication]}
+- {record: M003113, module: Catalogue.HurwitzQuaternions, declarations: [Catalogue.hurwitzQuaternionSquaring]}
+- {record: M003114, module: Catalogue.HurwitzQuaternions, declarations: [Catalogue.hurwitzQuaternionConjugation, Catalogue.HurwitzQuaternions.conjugationMatrix]}
+- {record: M003115, module: Catalogue.HurwitzQuaternions, declarations: [Catalogue.hurwitzQuaternionNorm]}
+- {record: M003116, module: Catalogue.HurwitzQuaternions, declarations: [Catalogue.hurwitzQuaternionTrace]}
+- {record: O000968, module: Catalogue.CayleyIntegralOctonions, declarations: [Catalogue.CayleyIntegralOctonions, Catalogue.CayleyIntegralOctonions.tensor, Catalogue.CayleyIntegralOctonions.basis]}
+- {record: M003117, module: Catalogue.CayleyIntegralOctonions, declarations: [Catalogue.octavianMultiplication]}
+- {record: M003118, module: Catalogue.CayleyIntegralOctonions, declarations: [Catalogue.octavianSquaring]}
+- {record: M003119, module: Catalogue.CayleyIntegralOctonions, declarations: [Catalogue.octavianConjugation, Catalogue.CayleyIntegralOctonions.conjugationMatrix]}
+- {record: M003120, module: Catalogue.CayleyIntegralOctonions, declarations: [Catalogue.octavianNorm]}
+- {record: M003121, module: Catalogue.CayleyIntegralOctonions, declarations: [Catalogue.octavianTrace]}
+- {record: M003122, module: Catalogue.CayleyIntegralOctonions, declarations: [Catalogue.octavianAssociator]}
+- {record: M003123, module: Catalogue.FiniteChainRings, declarations: [Catalogue.finiteChainRingAddition, Catalogue.basisAddition]}
+- {record: M003124, module: Catalogue.HurwitzQuaternions, declarations: [Catalogue.hurwitzQuaternionAddition, Catalogue.basisAddition]}
+- {record: M003125, module: Catalogue.CayleyIntegralOctonions, declarations: [Catalogue.octavianAddition, Catalogue.basisAddition]}

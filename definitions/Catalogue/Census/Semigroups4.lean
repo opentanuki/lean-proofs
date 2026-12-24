@@ -1,0 +1,622 @@
+import Catalogue.Support.CensusSemigroups
+
+/-! Part 4 of 4 of the semigroups of order at most five: F000453. The census lists the semigroups of
+orders 1 to 5 up to isomorphism and anti-isomorphism, each by the table of `SmallSemigroup(n, i)` of
+Smallsemi, the GAP library of small semigroups by Distler and Mitchell, with its elements numbered
+from `0`, and this part holds 289 of its 1309 rows. Each table is stored in the bytes of one number
+`W` (`Census.TableRow`), the entry in row `i` and column `j` of a table of order `n` being byte
+`n i + j` counted from the least significant byte. The rows are listed in increasing order of
+`invariant true`, an invariant under isomorphism and anti-isomorphism, with the Smallsemi identifier
+of each row in a comment. The checks, one theorem for each chunk of at most 20 rows, are that every
+stored byte is an entry of its table and every table is associative, the table of a semigroup, and
+that the invariant increases. -/
+
+namespace Catalogue.Census.Semigroups4
+
+open Catalogue.Census
+
+/-- Chunk 0 of the rows of part 4. -/
+def chunk0 : List TableRow := [
+  ⟨5, 0x4040401000203020100020202010000000000000000000000⟩,  -- SmallSemigroup(5, 733)
+  ⟨5, 0x4040401000402020100040202010001010100000000000000⟩,  -- SmallSemigroup(5, 643)
+  ⟨5, 0x4030201000303010100020100000101010000010000010100⟩,  -- SmallSemigroup(5, 463)
+  ⟨5, 0x4040404040000000000000000000000000000000000000000⟩,  -- SmallSemigroup(5, 74)
+  ⟨5, 0x1010100000001000000000000000000000000000000000000⟩,  -- SmallSemigroup(5, 154)
+  ⟨5, 0x4040404040403000000040002000004000000000400000000⟩,  -- SmallSemigroup(5, 880)
+  ⟨5, 0x4040000000303000000000000000000000000000000000000⟩,  -- SmallSemigroup(5, 292)
+  ⟨5, 0x10100000100010000000000000000000000000000000000⟩,  -- SmallSemigroup(5, 9)
+  ⟨5, 0x4000101000300000000000000000000000000000000000000⟩,  -- SmallSemigroup(5, 78)
+  ⟨5, 0x4000000000003000100000002000001000000000000000000⟩,  -- SmallSemigroup(5, 758)
+  ⟨5, 0x3030404040303030303030300000003030000000303000000⟩,  -- SmallSemigroup(5, 257)
+  ⟨5, 0x4040204020403020100020202020201010001000000000000⟩,  -- SmallSemigroup(5, 1085)
+  ⟨4, 0x3020302020202020100010000000000⟩,  -- SmallSemigroup(4, 109)
+  ⟨5, 0x4030001000303000100000002000001000000000000000000⟩,  -- SmallSemigroup(5, 760)
+  ⟨5, 0x4000000000303030303000002000001000000000000000000⟩,  -- SmallSemigroup(5, 761)
+  ⟨5, 0x4030201000200000000020000000000000000000000000000⟩,  -- SmallSemigroup(5, 92)
+  ⟨5, 0x1000002020001000202000000020202020200000202020000⟩,  -- SmallSemigroup(5, 182)
+  ⟨5, 0x4030201000302030203020302030201000100010001000100⟩,  -- SmallSemigroup(5, 669)
+  ⟨5, 0x1010200000101020000020200020200000200000000020000⟩,  -- SmallSemigroup(5, 180)
+  ⟨5, 0x4030201000303030000020202000001000001000000000000⟩  -- SmallSemigroup(5, 1052)
+]
+
+/-- Chunk 1 of the rows of part 4. -/
+def chunk1 : List TableRow := [
+  ⟨5, 0x3000404040004030303040302010004030101000403000000⟩,  -- SmallSemigroup(5, 1151)
+  ⟨3, 0x20100010001000100⟩,  -- SmallSemigroup(3, 10)
+  ⟨5, 0x4030001000303000100020000000000000000000000000000⟩,  -- SmallSemigroup(5, 333)
+  ⟨5, 0x4040004000403000100020202020201010001000000000000⟩,  -- SmallSemigroup(5, 1079)
+  ⟨5, 0x1010100000001010000000000000000000000000000000000⟩,  -- SmallSemigroup(5, 161)
+  ⟨5, 0x4040404040403020100040202000004000000000400000000⟩,  -- SmallSemigroup(5, 885)
+  ⟨5, 0x1000100000100000000000000000000000000000000000000⟩,  -- SmallSemigroup(5, 33)
+  ⟨5, 0x4030404040303030303040302000004030000000403000000⟩,  -- SmallSemigroup(5, 925)
+  ⟨5, 0x4000200000001000000020000000000000000000000000000⟩,  -- SmallSemigroup(5, 201)
+  ⟨4, 0x3030303000200000000000000000000⟩,  -- SmallSemigroup(4, 55)
+  ⟨5, 0x10100000000010000000000000000000000000000000000⟩,  -- SmallSemigroup(5, 8)
+  ⟨5, 0x4040400000402030100040302010000010100000000000000⟩,  -- SmallSemigroup(5, 634)
+  ⟨4, 0x3020100020000000100000000000000⟩,  -- SmallSemigroup(4, 24)
+  ⟨5, 0x4030403030303030303040302010003030000000303000000⟩,  -- SmallSemigroup(5, 913)
+  ⟨5, 0x4040200000303020000020202000000000000000000000000⟩,  -- SmallSemigroup(5, 706)
+  ⟨4, 0x3030303000100000000000000000000⟩,  -- SmallSemigroup(4, 39)
+  ⟨5, 0x4010101000100000001010000000101000000010001010100⟩,  -- SmallSemigroup(5, 137)
+  ⟨5, 0x4000000000303030303010002010001000000000000000000⟩,  -- SmallSemigroup(5, 790)
+  ⟨5, 0x4030200000303000000000000000000000000000000000000⟩,  -- SmallSemigroup(5, 293)
+  ⟨5, 0x4040404040403010100040100000004010000000400000000⟩  -- SmallSemigroup(5, 424)
+]
+
+/-- Chunk 2 of the rows of part 4. -/
+def chunk2 : List TableRow := [
+  ⟨5, 0x4040404040403020100040202000004010000000400000000⟩,  -- SmallSemigroup(5, 895)
+  ⟨5, 0x3030201000303020100020200000001010000000000000000⟩,  -- SmallSemigroup(5, 252)
+  ⟨5, 0x40404040400010000040000000004000000000400000000⟩,  -- SmallSemigroup(5, 16)
+  ⟨5, 0x3000404040004030303040302000004030000000403000000⟩,  -- SmallSemigroup(5, 1002)
+  ⟨5, 0x4040404040003000000000002000000000001000000000000⟩,  -- SmallSemigroup(5, 1011)
+  ⟨5, 0x4030200000303000000020000000000000000000000000000⟩,  -- SmallSemigroup(5, 322)
+  ⟨4, 0x3030303030201000301000003000000⟩,  -- SmallSemigroup(4, 83)
+  ⟨5, 0x4000000000003020100010000000001000000000000000000⟩,  -- SmallSemigroup(5, 366)
+  ⟨5, 0x1020000000200000000000000000000000000000000000000⟩,  -- SmallSemigroup(5, 35)
+  ⟨5, 0x1020000000201000000000000000000000000000000000000⟩,  -- SmallSemigroup(5, 159)
+  ⟨5, 0x4000000000002030100000302010000010100000000000000⟩,  -- SmallSemigroup(5, 632)
+  ⟨5, 0x4030403030303030303020002000000000000000000000000⟩,  -- SmallSemigroup(5, 697)
+  ⟨5, 0x4010001000002020000000202000000000000000000000000⟩,  -- SmallSemigroup(5, 543)
+  ⟨5, 0x4000201000303030303020002010000000000000000000000⟩,  -- SmallSemigroup(5, 727)
+  ⟨5, 0x4040400000403020000020202000000000001000000000000⟩,  -- SmallSemigroup(5, 1028)
+  ⟨4, 0x3020100020200000100000000000000⟩,  -- SmallSemigroup(4, 68)
+  ⟨5, 0x4040404040401010000040101000004000000000400000000⟩,  -- SmallSemigroup(5, 504)
+  ⟨5, 0x4030201000301010000020101000001000000000000000000⟩,  -- SmallSemigroup(5, 501)
+  ⟨5, 0x4040404040403030303040202020204020000000400000000⟩,  -- SmallSemigroup(5, 904)
+  ⟨5, 0x1000000000001000000000001000000000000000000000000⟩  -- SmallSemigroup(5, 477)
+]
+
+/-- Chunk 3 of the rows of part 4. -/
+def chunk3 : List TableRow := [
+  ⟨5, 0x3030101000303010100010100000001010000000000000000⟩,  -- SmallSemigroup(5, 248)
+  ⟨5, 0x4030403030303030303040302010003030100000303000000⟩,  -- SmallSemigroup(5, 923)
+  ⟨5, 0x4030201000303000100020200000001000000000000000000⟩,  -- SmallSemigroup(5, 400)
+  ⟨5, 0x1010000000000010000010000000000000000000000000000⟩,  -- SmallSemigroup(5, 44)
+  ⟨5, 0x4040401000403020100020202010001010100010000000100⟩,  -- SmallSemigroup(5, 964)
+  ⟨4, 0x3020202020202020202000102020100⟩,  -- SmallSemigroup(4, 92)
+  ⟨5, 0x4040404040403020202040202020204020200000402020000⟩,  -- SmallSemigroup(5, 948)
+  ⟨5, 0x4040404040403020000040200000004000000000400000000⟩,  -- SmallSemigroup(5, 421)
+  ⟨5, 0x4040404040403020100040100000104010000010400010100⟩,  -- SmallSemigroup(5, 469)
+  ⟨5, 0x4040404040403020000040000000004000000000400000000⟩,  -- SmallSemigroup(5, 417)
+  ⟨5, 0x4030201000303030303010000000001000000000000000000⟩,  -- SmallSemigroup(5, 374)
+  ⟨5, 0x4040404040003020100020202020202000000000000000000⟩,  -- SmallSemigroup(5, 831)
+  ⟨5, 0x4030201000303020100020202000001010001000000000000⟩,  -- SmallSemigroup(5, 1069)
+  ⟨5, 0x4040404040403020000040202000004000000000400000000⟩,  -- SmallSemigroup(5, 883)
+  ⟨5, 0x4010001000102030001000302010001000100010001000100⟩,  -- SmallSemigroup(5, 666)
+  ⟨5, 0x4040404040003020000000302000004000001000000000000⟩,  -- SmallSemigroup(5, 1065)
+  ⟨4, 0x3030303020202020302000003020000⟩,  -- SmallSemigroup(4, 87)
+  ⟨5, 0x4000200000300000000000000000000000000000000000000⟩,  -- SmallSemigroup(5, 76)
+  ⟨5, 0x4030201000303030303020002000001000000000000000000⟩,  -- SmallSemigroup(5, 773)
+  ⟨5, 0x4030201000403020100020202010001010000000000000000⟩  -- SmallSemigroup(5, 844)
+]
+
+/-- Chunk 4 of the rows of part 4. -/
+def chunk4 : List TableRow := [
+  ⟨5, 0x4040004000103000100020202020201010001000000000000⟩,  -- SmallSemigroup(5, 1073)
+  ⟨5, 0x4040404040403020303020202020204030200010403020100⟩,  -- SmallSemigroup(5, 995)
+  ⟨4, 0x3030300010201000101010000000000⟩,  -- SmallSemigroup(4, 113)
+  ⟨5, 0x4000001000003000100000002010001010100010000000100⟩,  -- SmallSemigroup(5, 956)
+  ⟨3, 0x20000000100000000⟩,  -- SmallSemigroup(3, 12)
+  ⟨5, 0x4040404040402030100040302010004010100000400000000⟩,  -- SmallSemigroup(5, 652)
+  ⟨5, 0x10002020000000202000000020202020200000202020000⟩,  -- SmallSemigroup(5, 20)
+  ⟨5, 0x4030000000300030303000300000000030000000003000000⟩,  -- SmallSemigroup(5, 115)
+  ⟨5, 0x3020401000204030100040302010000000000000000000000⟩,  -- SmallSemigroup(5, 1000)
+  ⟨5, 0x4030101000303010100010000000001000000000000000000⟩,  -- SmallSemigroup(5, 364)
+  ⟨5, 0x4040404040402020100040202010000010100000000000000⟩,  -- SmallSemigroup(5, 631)
+  ⟨5, 0x1030000000300030303000300000000030000000003000000⟩,  -- SmallSemigroup(5, 57)
+  ⟨5, 0x4040404040401000203040001030204020300010403020100⟩,  -- SmallSemigroup(5, 506)
+  ⟨5, 0x2000100000001000000010000000000000000000000000000⟩,  -- SmallSemigroup(5, 191)
+  ⟨5, 0x4040404040303030303020202020204030200010403020100⟩,  -- SmallSemigroup(5, 996)
+  ⟨5, 0x4000000000003020100020000000001000000000000000000⟩,  -- SmallSemigroup(5, 383)
+  ⟨5, 0x3000404040004030303040300000004030000000403000000⟩,  -- SmallSemigroup(5, 476)
+  ⟨4, 0x3000000000100000000000000000000⟩,  -- SmallSemigroup(4, 38)
+  ⟨5, 0x3030201000303020100020200000101010000010000010100⟩,  -- SmallSemigroup(5, 277)
+  ⟨5, 0x3000404040004030303040302000004030001000403000000⟩  -- SmallSemigroup(5, 1150)
+]
+
+/-- Chunk 5 of the rows of part 4. -/
+def chunk5 : List TableRow := [
+  ⟨5, 0x4040404040203020100020202020202000000000000000000⟩,  -- SmallSemigroup(5, 832)
+  ⟨5, 0x3040001000403000100020200000000000000000000000000⟩,  -- SmallSemigroup(5, 245)
+  ⟨4, 0x1010000010000000000000000000000⟩,  -- SmallSemigroup(4, 10)
+  ⟨5, 0x4040400000402020100040202010000010100000000000000⟩,  -- SmallSemigroup(5, 629)
+  ⟨5, 0x4000000000303030303020000000001000000000000000000⟩,  -- SmallSemigroup(5, 386)
+  ⟨4, 0x1010000010100000000000000000000⟩,  -- SmallSemigroup(4, 36)
+  ⟨4, 0x2000303000302020302010003020000⟩,  -- SmallSemigroup(4, 125)
+  ⟨5, 0x4040401000303030100020202010001010100000000000000⟩,  -- SmallSemigroup(5, 879)
+  ⟨5, 0x4040404040403020100040202000000000000000000000000⟩,  -- SmallSemigroup(5, 719)
+  ⟨5, 0x4030200000303020000020202000000000000000000000000⟩,  -- SmallSemigroup(5, 705)
+  ⟨5, 0x4040404040403010100040100000104010000010400010100⟩,  -- SmallSemigroup(5, 468)
+  ⟨4, 0x3020100020201000101000100000100⟩,  -- SmallSemigroup(4, 89)
+  ⟨4, 0x3020000020200000000010000000000⟩,  -- SmallSemigroup(4, 100)
+  ⟨5, 0x4030001000303000000020000000000000000000000000000⟩,  -- SmallSemigroup(5, 323)
+  ⟨5, 0x4020200000203020202020202020201000000000000000000⟩,  -- SmallSemigroup(5, 813)
+  ⟨5, 0x4040001000303000100000002010001010100010000000100⟩,  -- SmallSemigroup(5, 958)
+  ⟨5, 0x1000303040001040403030400000103040000010403010100⟩,  -- SmallSemigroup(5, 186)
+  ⟨5, 0x4000201000003000000020001000001000000000000000000⟩,  -- SmallSemigroup(5, 527)
+  ⟨5, 0x4030201000302030000020302000001000000000000000000⟩,  -- SmallSemigroup(5, 605)
+  ⟨5, 0x1010002020000000202000000020202020200000202020000⟩  -- SmallSemigroup(5, 64)
+]
+
+/-- Chunk 6 of the rows of part 4. -/
+def chunk6 : List TableRow := [
+  ⟨5, 0x4000000000000010000000000000000000000000000000000⟩,  -- SmallSemigroup(5, 82)
+  ⟨5, 0x4030403030303030303040302010003030100010303000100⟩,  -- SmallSemigroup(5, 971)
+  ⟨5, 0x4030200000303030303020002000000000001000000000000⟩,  -- SmallSemigroup(5, 1019)
+  ⟨4, 0x2030203030203020001000101000100⟩,  -- SmallSemigroup(4, 52)
+  ⟨5, 0x3040000000403000000000000000000000000000000000000⟩,  -- SmallSemigroup(5, 230)
+  ⟨5, 0x4000201000303030303020000000000000000000000000000⟩,  -- SmallSemigroup(5, 344)
+  ⟨5, 0x20304040200040303030400020204030200000403020000⟩,  -- SmallSemigroup(5, 24)
+  ⟨5, 0x4040404040403000000040102010004010000000400000000⟩,  -- SmallSemigroup(5, 897)
+  ⟨3, 0x20000000000000000⟩,  -- SmallSemigroup(3, 5)
+  ⟨5, 0x1010100000101010000000001000000000000000000000000⟩,  -- SmallSemigroup(5, 484)
+  ⟨5, 0x4020204040203020303020202020204030200010403020100⟩,  -- SmallSemigroup(5, 991)
+  ⟨5, 0x4030201000202020202020202020200000000000000000000⟩,  -- SmallSemigroup(5, 586)
+  ⟨4, 0x3020100020202020100000000000000⟩,  -- SmallSemigroup(4, 75)
+  ⟨4, 0x3030303030201000302010000000000⟩,  -- SmallSemigroup(4, 120)
+  ⟨5, 0x4030101000100000000010000000001000000000000000000⟩,  -- SmallSemigroup(5, 100)
+  ⟨5, 0x4040404040002030404040302000000000000000000000000⟩,  -- SmallSemigroup(5, 562)
+  ⟨5, 0x4000201000003000000020000000000000000000000000000⟩,  -- SmallSemigroup(5, 321)
+  ⟨5, 0x4030201000302030303020302020201030200000003020000⟩,  -- SmallSemigroup(5, 656)
+  ⟨5, 0x3040303040403040403030400000103040000010403010100⟩,  -- SmallSemigroup(5, 285)
+  ⟨5, 0x4000000000003000000000001000000000000000000000000⟩  -- SmallSemigroup(5, 519)
+]
+
+/-- Chunk 7 of the rows of part 4. -/
+def chunk7 : List TableRow := [
+  ⟨5, 0x4030101000303030303020000000001000000000000000000⟩,  -- SmallSemigroup(5, 391)
+  ⟨5, 0x4030200000300030303020300000000030000000003000000⟩,  -- SmallSemigroup(5, 119)
+  ⟨4, 0x1000000000100000000000000000000⟩,  -- SmallSemigroup(4, 34)
+  ⟨5, 0x3040200000403020000020200000000000000000000000000⟩,  -- SmallSemigroup(5, 243)
+  ⟨3, 0x20100010100000000⟩,  -- SmallSemigroup(3, 14)
+  ⟨5, 0x4030201000303020100000000000000000000000000000000⟩,  -- SmallSemigroup(5, 313)
+  ⟨5, 0x4020201000403020100040202010000000000000000000000⟩,  -- SmallSemigroup(5, 739)
+  ⟨5, 0x4030201000301000203020001030201020300010003020100⟩,  -- SmallSemigroup(5, 505)
+  ⟨5, 0x4000000000103020100020000000001000000000000000000⟩,  -- SmallSemigroup(5, 384)
+  ⟨5, 0x2010000000101000000000000000000000000000000000000⟩,  -- SmallSemigroup(5, 189)
+  ⟨5, 0x4000000000002020000000202000000000000000000000000⟩,  -- SmallSemigroup(5, 541)
+  ⟨5, 0x4040201000303020100020202010001010100010000000100⟩,  -- SmallSemigroup(5, 963)
+  ⟨5, 0x4040404040403030000040202000004000000000400000000⟩,  -- SmallSemigroup(5, 884)
+  ⟨5, 0x4030000000303000000000001000000000000000000000000⟩,  -- SmallSemigroup(5, 521)
+  ⟨5, 0x4030201000301000202020000020201020200000002020000⟩,  -- SmallSemigroup(5, 226)
+  ⟨5, 0x2020003030202000303000003020203030200000303020000⟩,  -- SmallSemigroup(5, 1009)
+  ⟨5, 0x4010001000302030203020302030201000100010001000100⟩,  -- SmallSemigroup(5, 668)
+  ⟨5, 0x3040000010403010100000100000100010000010100010100⟩,  -- SmallSemigroup(5, 279)
+  ⟨5, 0x4030201000302020100020202010001010100000000000000⟩,  -- SmallSemigroup(5, 642)
+  ⟨5, 0x4020200000201000202020000020200020200000002020000⟩  -- SmallSemigroup(5, 225)
+]
+
+/-- Chunk 8 of the rows of part 4. -/
+def chunk8 : List TableRow := [
+  ⟨5, 0x3040404040403030303040300020204030200000403020000⟩,  -- SmallSemigroup(5, 271)
+  ⟨5, 0x4000201000303030303010000000001000000000000000000⟩,  -- SmallSemigroup(5, 373)
+  ⟨4, 0x10000000000000000000000000000⟩,  -- SmallSemigroup(4, 2)
+  ⟨5, 0x3030000000303000000000001000000000000000000000000⟩,  -- SmallSemigroup(5, 507)
+  ⟨5, 0x4030201000303020000020200020201000200000000020000⟩,  -- SmallSemigroup(5, 440)
+  ⟨4, 0x3030303030201000301000103000100⟩,  -- SmallSemigroup(4, 91)
+  ⟨5, 0x4040400000402020100040202010000000000000000000000⟩,  -- SmallSemigroup(5, 570)
+  ⟨5, 0x4040404040303030303040002000000000001000000000000⟩,  -- SmallSemigroup(5, 1023)
+  ⟨5, 0x3040200000403020000020200020200000200000000020000⟩,  -- SmallSemigroup(5, 261)
+  ⟨5, 0x1010100020101010002010101000200000002010202020100⟩,  -- SmallSemigroup(5, 1157)
+  ⟨5, 0x3030100000303000000000000000000000000000000000000⟩,  -- SmallSemigroup(5, 229)
+  ⟨5, 0x4030200000300000202020000020200020200000002020000⟩,  -- SmallSemigroup(5, 130)
+  ⟨5, 0x4030001000403000100020202020204030001000000000000⟩,  -- SmallSemigroup(5, 1097)
+  ⟨5, 0x4020202020203020202020202020202020200010202020100⟩,  -- SmallSemigroup(5, 976)
+  ⟨5, 0x4040404040403000000040002010004010000000400000000⟩,  -- SmallSemigroup(5, 896)
+  ⟨5, 0x1010000000001010000010001000000000000000000000000⟩,  -- SmallSemigroup(5, 486)
+  ⟨4, 0x2030100030201000101000100000100⟩,  -- SmallSemigroup(4, 50)
+  ⟨5, 0x2020004030202000303000003020204030201000303020000⟩,  -- SmallSemigroup(5, 1156)
+  ⟨5, 0x3030100000303000000010001000000000000000000000000⟩,  -- SmallSemigroup(5, 511)
+  ⟨5, 0x1020000000001000000000000000000000000000000000000⟩  -- SmallSemigroup(5, 152)
+]
+
+/-- Chunk 9 of the rows of part 4. -/
+def chunk9 : List TableRow := [
+  ⟨5, 0x4000201000003020000020200020201000200000000020000⟩,  -- SmallSemigroup(5, 439)
+  ⟨2, 0x1000000⟩,  -- SmallSemigroup(2, 3)
+  ⟨5, 0x4000001000003020000000202000001000000000000000000⟩,  -- SmallSemigroup(5, 774)
+  ⟨5, 0x4040404040002020000000202000000000000000000000000⟩,  -- SmallSemigroup(5, 544)
+  ⟨5, 0x4030201000303000100020002000000000000000000000000⟩,  -- SmallSemigroup(5, 691)
+  ⟨5, 0x4040404040402020100040202010000000000000000000000⟩,  -- SmallSemigroup(5, 573)
+  ⟨2, 0x0⟩,  -- SmallSemigroup(2, 1)
+  ⟨5, 0x1000100000101000000000001000000000000000000000000⟩,  -- SmallSemigroup(5, 481)
+  ⟨2, 0x10100⟩,  -- SmallSemigroup(2, 2)
+  ⟨5, 0x4030200000303030303020002000000000000000000000000⟩,  -- SmallSemigroup(5, 693)
+  ⟨5, 0x1020000000101000000000000000000000000000000000000⟩,  -- SmallSemigroup(5, 156)
+  ⟨5, 0x4030200000403020000020202020201010000000000000000⟩,  -- SmallSemigroup(5, 855)
+  ⟨3, 0x20202020000020000⟩,  -- SmallSemigroup(3, 9)
+  ⟨5, 0x4030201000302030100020302010001010100010000000100⟩,  -- SmallSemigroup(5, 663)
+  ⟨5, 0x4040404040403020100040201000004010000000400000000⟩,  -- SmallSemigroup(5, 535)
+  ⟨5, 0x10000000000010000010000000000000000000000000000⟩,  -- SmallSemigroup(5, 11)
+  ⟨5, 0x1020200000200000202020000020200020200000002020000⟩,  -- SmallSemigroup(5, 62)
+  ⟨5, 0x4000200000300010000000000000000000000000000000000⟩,  -- SmallSemigroup(5, 86)
+  ⟨5, 0x4000200000003000000020000000000000000000000000000⟩,  -- SmallSemigroup(5, 319)
+  ⟨5, 0x1000100000001000000010000000000000000000000000000⟩  -- SmallSemigroup(5, 163)
+]
+
+/-- Chunk 10 of the rows of part 4. -/
+def chunk10 : List TableRow := [
+  ⟨5, 0x10000000100000000000000000000000000000000000000⟩,  -- SmallSemigroup(5, 4)
+  ⟨4, 0x1000203000103020203000103020100⟩,  -- SmallSemigroup(4, 37)
+  ⟨5, 0x4040404040403040100020202020204030001000000000000⟩,  -- SmallSemigroup(5, 1099)
+  ⟨5, 0x3030101000303010100010100000101010000010000010100⟩,  -- SmallSemigroup(5, 273)
+  ⟨5, 0x1010000000001000000000001000000000000000000000000⟩,  -- SmallSemigroup(5, 478)
+  ⟨5, 0x1000100000001010000010100000000000000000000000000⟩,  -- SmallSemigroup(5, 174)
+  ⟨5, 0x4000001000002030100000302010001010100010000000100⟩,  -- SmallSemigroup(5, 662)
+  ⟨5, 0x4030404040303030303040302020204030000000403000000⟩,  -- SmallSemigroup(5, 930)
+  ⟨5, 0x4020201000203020000020202000001000001000000000000⟩,  -- SmallSemigroup(5, 1049)
+  ⟨5, 0x4020201000303030100020202010001000000000000000000⟩,  -- SmallSemigroup(5, 801)
+  ⟨4, 0x3030303020202020101010100000000⟩,  -- SmallSemigroup(4, 122)
+  ⟨5, 0x4000000000003020100020000000000000000000000000000⟩,  -- SmallSemigroup(5, 335)
+  ⟨5, 0x4000000000000000000000000000000000000000000000000⟩,  -- SmallSemigroup(5, 67)
+  ⟨4, 0x0⟩,  -- SmallSemigroup(4, 1)
+  ⟨5, 0x3000002010001010002000101000202000002010102020100⟩,  -- SmallSemigroup(5, 1159)
+  ⟨5, 0x4000101000003000000010000000001000000000000000000⟩,  -- SmallSemigroup(5, 358)
+  ⟨4, 0x3020000020002020002000000020000⟩,  -- SmallSemigroup(4, 26)
+  ⟨5, 0x2020000000202000000020202020200000202020000⟩,  -- SmallSemigroup(5, 19)
+  ⟨5, 0x1010000000100000000000000000000000000000000000000⟩,  -- SmallSemigroup(5, 31)
+  ⟨5, 0x1010100000100010000010000000000000000000000000000⟩  -- SmallSemigroup(5, 46)
+]
+
+/-- Chunk 11 of the rows of part 4. -/
+def chunk11 : List TableRow := [
+  ⟨5, 0x1000002040001010402000101040202040400010402020100⟩,  -- SmallSemigroup(5, 490)
+  ⟨5, 0x4040404040402030000040302000004000000000400000000⟩,  -- SmallSemigroup(5, 647)
+  ⟨5, 0x4040404040403020100040202010004010100010400000100⟩,  -- SmallSemigroup(5, 967)
+  ⟨5, 0x4040404040402030001040302010004000100010401000100⟩,  -- SmallSemigroup(5, 670)
+  ⟨4, 0x2000303000302020302000003020000⟩,  -- SmallSemigroup(4, 97)
+  ⟨5, 0x4040404040303030303040302020204030000000403000000⟩,  -- SmallSemigroup(5, 931)
+  ⟨5, 0x10002020100000202000000020202020200000202020000⟩,  -- SmallSemigroup(5, 22)
+  ⟨5, 0x4030201000300010000020000000001000000000000000000⟩,  -- SmallSemigroup(5, 110)
+  ⟨5, 0x4040404040402030000040302000000010100000000000000⟩,  -- SmallSemigroup(5, 625)
+  ⟨4, 0x3020303020202020302000103020100⟩,  -- SmallSemigroup(4, 94)
+  ⟨5, 0x4030201000300000001020000000101000000010001010100⟩,  -- SmallSemigroup(5, 146)
+  ⟨5, 0x4030201000303000000020002010001010000000000000000⟩,  -- SmallSemigroup(5, 840)
+  ⟨5, 0x20000000100000000000000000000000000000000000000⟩,  -- SmallSemigroup(5, 5)
+  ⟨5, 0x3030303030303030303030300000003030000000303000000⟩,  -- SmallSemigroup(5, 256)
+  ⟨5, 0x3020400000204030000040302000000000001000000000000⟩,  -- SmallSemigroup(5, 1145)
+  ⟨5, 0x40404040400010000040100000004000000000400000000⟩,  -- SmallSemigroup(5, 17)
+  ⟨5, 0x4040201000303020100020202000001010000000000000000⟩,  -- SmallSemigroup(5, 839)
+  ⟨5, 0x4040404040001000000000000000000000000000000000000⟩,  -- SmallSemigroup(5, 198)
+  ⟨5, 0x4040404040400010000040100000004000000000400000000⟩,  -- SmallSemigroup(5, 114)
+  ⟨5, 0x3030303030303030303030300000103030000010303010100⟩  -- SmallSemigroup(5, 281)
+]
+
+/-- Chunk 12 of the rows of part 4. -/
+def chunk12 : List TableRow := [
+  ⟨5, 0x4030201000303010100020102010001010101000000000000⟩,  -- SmallSemigroup(5, 1108)
+  ⟨5, 0x4000200000003000100000200000001000000000000000000⟩,  -- SmallSemigroup(5, 396)
+  ⟨5, 0x40404040400000000040000000004000000000400000000⟩,  -- SmallSemigroup(5, 15)
+  ⟨5, 0x4000000000103030100010202010001000000000000000000⟩,  -- SmallSemigroup(5, 798)
+  ⟨5, 0x4030101000303010100010100000101010000010000010100⟩,  -- SmallSemigroup(5, 456)
+  ⟨5, 0x4020200000203020100020202000001000000000000000000⟩,  -- SmallSemigroup(5, 780)
+  ⟨5, 0x4040202020303020202020202020200000001000000000000⟩,  -- SmallSemigroup(5, 1039)
+  ⟨5, 0x4000000000003020000020000000000000000000000000000⟩,  -- SmallSemigroup(5, 325)
+  ⟨5, 0x2000000000001000000000000000000000000000000000000⟩,  -- SmallSemigroup(5, 187)
+  ⟨5, 0x4040404040303030303030001000000000000000000000000⟩,  -- SmallSemigroup(5, 526)
+  ⟨5, 0x1020002020201020000000200020202000200000200020000⟩,  -- SmallSemigroup(5, 181)
+  ⟨5, 0x10100000100010000010100000000000000000000000000⟩,  -- SmallSemigroup(5, 14)
+  ⟨4, 0x3020100020000010100000100010100⟩,  -- SmallSemigroup(4, 32)
+  ⟨4, 0x3020000020000000000000000000000⟩,  -- SmallSemigroup(4, 19)
+  ⟨5, 0x4030404040303030303040302010004030100010403000100⟩,  -- SmallSemigroup(5, 973)
+  ⟨4, 0x3020100020200000100010000000000⟩,  -- SmallSemigroup(4, 105)
+  ⟨5, 0x4030001000301000000000000000001000000000000000000⟩,  -- SmallSemigroup(5, 208)
+  ⟨5, 0x4030001000303000100020200000000000000000000000000⟩,  -- SmallSemigroup(5, 352)
+  ⟨4, 0x3020100020201000101010000000000⟩,  -- SmallSemigroup(4, 114)
+  ⟨5, 0x2020103000202010300010103020003030201000000000000⟩  -- SmallSemigroup(5, 1153)
+]
+
+/-- Chunk 13 of the rows of part 4. -/
+def chunk13 : List TableRow := [
+  ⟨5, 0x3030201000303020100020200020201010200000000020000⟩,  -- SmallSemigroup(5, 264)
+  ⟨5, 0x3030000000303000000000000000000000000000000000000⟩,  -- SmallSemigroup(5, 228)
+  ⟨5, 0x1000002000000000000000000000002000000000000000000⟩,  -- SmallSemigroup(5, 54)
+  ⟨4, 0x3020303020202020302000003020000⟩,  -- SmallSemigroup(4, 86)
+  ⟨5, 0x1010100000001010000010001000000000000000000000000⟩,  -- SmallSemigroup(5, 487)
+  ⟨4, 0x10000010000000000000000000000⟩,  -- SmallSemigroup(4, 3)
+  ⟨5, 0x3000404040004030303040301000004030000000403000000⟩,  -- SmallSemigroup(5, 540)
+  ⟨3, 0x202020000020000⟩,  -- SmallSemigroup(3, 2)
+  ⟨5, 0x4030201000303020100020200000101010000010000010100⟩,  -- SmallSemigroup(5, 466)
+  ⟨5, 0x4030200000302030000020302000000000000000000000000⟩,  -- SmallSemigroup(5, 558)
+  ⟨5, 0x3030200000303020000020200020200000200000000020000⟩,  -- SmallSemigroup(5, 260)
+  ⟨5, 0x4040400000402030000040302000000000000000000000000⟩,  -- SmallSemigroup(5, 560)
+  ⟨5, 0x4030201000301010000020100000001000000000000000000⟩,  -- SmallSemigroup(5, 214)
+  ⟨5, 0x3030303030303030303030301000003030000000303000000⟩,  -- SmallSemigroup(5, 515)
+  ⟨5, 0x4040404040400010000040000000004000000000400000000⟩,  -- SmallSemigroup(5, 113)
+  ⟨4, 0x3020100020100000100000000000000⟩,  -- SmallSemigroup(4, 40)
+  ⟨5, 0x1000403040001030403040300010003040100010403000100⟩,  -- SmallSemigroup(5, 185)
+  ⟨5, 0x4010001000102020000000202000001000000000000000000⟩,  -- SmallSemigroup(5, 600)
+  ⟨5, 0x4030204040303020303020202020204030200010403020100⟩,  -- SmallSemigroup(5, 993)
+  ⟨5, 0x4000001000003020000000202000001000001000000000000⟩  -- SmallSemigroup(5, 1046)
+]
+
+/-- Chunk 14 of the rows of part 4. -/
+def chunk14 : List TableRow := [
+  ⟨4, 0x2020100020201000101000000000000⟩,  -- SmallSemigroup(4, 47)
+  ⟨5, 0x4030201000303030303020002000001000001000000000000⟩,  -- SmallSemigroup(5, 1045)
+  ⟨5, 0x3040404040403030303040301000004030000000403000000⟩,  -- SmallSemigroup(5, 518)
+  ⟨5, 0x4000101000003010100010100000101010000010000010100⟩,  -- SmallSemigroup(5, 454)
+  ⟨5, 0x4010201000300000000010000000001000000000000000000⟩,  -- SmallSemigroup(5, 104)
+  ⟨5, 0x1010100000001010000000001000000000000000000000000⟩,  -- SmallSemigroup(5, 483)
+  ⟨5, 0x4030404040303030303040300000004030000000403000000⟩,  -- SmallSemigroup(5, 429)
+  ⟨5, 0x4030303030303030303030301000003030000000303000000⟩,  -- SmallSemigroup(5, 536)
+  ⟨5, 0x4020200000203020000020202000000000001000000000000⟩  -- SmallSemigroup(5, 1024)
+]
+
+/-- The rows of part 4, in increasing order of the invariant. -/
+def rows : List TableRow := chunk0 ++ chunk1 ++ chunk2 ++ chunk3 ++ chunk4 ++ chunk5 ++ chunk6 ++
+    chunk7 ++ chunk8 ++ chunk9 ++ chunk10 ++ chunk11 ++ chunk12 ++ chunk13 ++ chunk14
+
+set_option maxHeartbeats 400000000 in
+/-- The rows of chunk 0 pass `TableRow.checkSemigroup`. -/
+theorem chunk0_check : chunk0.all TableRow.checkSemigroup = true := by
+  decide +kernel
+
+set_option maxHeartbeats 400000000 in
+/-- The invariant increases along chunk 0 from 23814827377182140293. -/
+theorem chunk0_ascending : ascendingBy (invariant true) 23814827377182140293 chunk0 = true := by
+  decide +kernel
+
+set_option maxHeartbeats 400000000 in
+/-- The invariant of the last row of chunk 0. -/
+theorem chunk0_last : lastBy (invariant true) 23814827377182140293 chunk0 = 24342334146445721749 := by
+  decide +kernel
+
+set_option maxHeartbeats 400000000 in
+/-- The rows of chunk 1 pass `TableRow.checkSemigroup`. -/
+theorem chunk1_check : chunk1.all TableRow.checkSemigroup = true := by
+  decide +kernel
+
+set_option maxHeartbeats 400000000 in
+/-- The invariant increases along chunk 1 from 24342334146445721749. -/
+theorem chunk1_ascending : ascendingBy (invariant true) 24342334146445721749 chunk1 = true := by
+  decide +kernel
+
+set_option maxHeartbeats 400000000 in
+/-- The invariant of the last row of chunk 1. -/
+theorem chunk1_last : lastBy (invariant true) 24342334146445721749 chunk1 = 25389568681583035893 := by
+  decide +kernel
+
+set_option maxHeartbeats 400000000 in
+/-- The rows of chunk 2 pass `TableRow.checkSemigroup`. -/
+theorem chunk2_check : chunk2.all TableRow.checkSemigroup = true := by
+  decide +kernel
+
+set_option maxHeartbeats 400000000 in
+/-- The invariant increases along chunk 2 from 25389568681583035893. -/
+theorem chunk2_ascending : ascendingBy (invariant true) 25389568681583035893 chunk2 = true := by
+  decide +kernel
+
+set_option maxHeartbeats 400000000 in
+/-- The invariant of the last row of chunk 2. -/
+theorem chunk2_last : lastBy (invariant true) 25389568681583035893 chunk2 = 26076505995749080261 := by
+  decide +kernel
+
+set_option maxHeartbeats 400000000 in
+/-- The rows of chunk 3 pass `TableRow.checkSemigroup`. -/
+theorem chunk3_check : chunk3.all TableRow.checkSemigroup = true := by
+  decide +kernel
+
+set_option maxHeartbeats 400000000 in
+/-- The invariant increases along chunk 3 from 26076505995749080261. -/
+theorem chunk3_ascending : ascendingBy (invariant true) 26076505995749080261 chunk3 = true := by
+  decide +kernel
+
+set_option maxHeartbeats 400000000 in
+/-- The invariant of the last row of chunk 3. -/
+theorem chunk3_last : lastBy (invariant true) 26076505995749080261 chunk3 = 26776508707474462917 := by
+  decide +kernel
+
+set_option maxHeartbeats 400000000 in
+/-- The rows of chunk 4 pass `TableRow.checkSemigroup`. -/
+theorem chunk4_check : chunk4.all TableRow.checkSemigroup = true := by
+  decide +kernel
+
+set_option maxHeartbeats 400000000 in
+/-- The invariant increases along chunk 4 from 26776508707474462917. -/
+theorem chunk4_ascending : ascendingBy (invariant true) 26776508707474462917 chunk4 = true := by
+  decide +kernel
+
+set_option maxHeartbeats 400000000 in
+/-- The invariant of the last row of chunk 4. -/
+theorem chunk4_last : lastBy (invariant true) 26776508707474462917 chunk4 = 27648996656170574709 := by
+  decide +kernel
+
+set_option maxHeartbeats 400000000 in
+/-- The rows of chunk 5 pass `TableRow.checkSemigroup`. -/
+theorem chunk5_check : chunk5.all TableRow.checkSemigroup = true := by
+  decide +kernel
+
+set_option maxHeartbeats 400000000 in
+/-- The invariant increases along chunk 5 from 27648996656170574709. -/
+theorem chunk5_ascending : ascendingBy (invariant true) 27648996656170574709 chunk5 = true := by
+  decide +kernel
+
+set_option maxHeartbeats 400000000 in
+/-- The invariant of the last row of chunk 5. -/
+theorem chunk5_last : lastBy (invariant true) 27648996656170574709 chunk5 = 28406101438113236021 := by
+  decide +kernel
+
+set_option maxHeartbeats 400000000 in
+/-- The rows of chunk 6 pass `TableRow.checkSemigroup`. -/
+theorem chunk6_check : chunk6.all TableRow.checkSemigroup = true := by
+  decide +kernel
+
+set_option maxHeartbeats 400000000 in
+/-- The invariant increases along chunk 6 from 28406101438113236021. -/
+theorem chunk6_ascending : ascendingBy (invariant true) 28406101438113236021 chunk6 = true := by
+  decide +kernel
+
+set_option maxHeartbeats 400000000 in
+/-- The invariant of the last row of chunk 6. -/
+theorem chunk6_last : lastBy (invariant true) 28406101438113236021 chunk6 = 29083360814825828645 := by
+  decide +kernel
+
+set_option maxHeartbeats 400000000 in
+/-- The rows of chunk 7 pass `TableRow.checkSemigroup`. -/
+theorem chunk7_check : chunk7.all TableRow.checkSemigroup = true := by
+  decide +kernel
+
+set_option maxHeartbeats 400000000 in
+/-- The invariant increases along chunk 7 from 29083360814825828645. -/
+theorem chunk7_ascending : ascendingBy (invariant true) 29083360814825828645 chunk7 = true := by
+  decide +kernel
+
+set_option maxHeartbeats 400000000 in
+/-- The invariant of the last row of chunk 7. -/
+theorem chunk7_last : lastBy (invariant true) 29083360814825828645 chunk7 = 30005595750969058453 := by
+  decide +kernel
+
+set_option maxHeartbeats 400000000 in
+/-- The rows of chunk 8 pass `TableRow.checkSemigroup`. -/
+theorem chunk8_check : chunk8.all TableRow.checkSemigroup = true := by
+  decide +kernel
+
+set_option maxHeartbeats 400000000 in
+/-- The invariant increases along chunk 8 from 30005595750969058453. -/
+theorem chunk8_ascending : ascendingBy (invariant true) 30005595750969058453 chunk8 = true := by
+  decide +kernel
+
+set_option maxHeartbeats 400000000 in
+/-- The invariant of the last row of chunk 8. -/
+theorem chunk8_last : lastBy (invariant true) 30005595750969058453 chunk8 = 30641680252670991589 := by
+  decide +kernel
+
+set_option maxHeartbeats 400000000 in
+/-- The rows of chunk 9 pass `TableRow.checkSemigroup`. -/
+theorem chunk9_check : chunk9.all TableRow.checkSemigroup = true := by
+  decide +kernel
+
+set_option maxHeartbeats 400000000 in
+/-- The invariant increases along chunk 9 from 30641680252670991589. -/
+theorem chunk9_ascending : ascendingBy (invariant true) 30641680252670991589 chunk9 = true := by
+  decide +kernel
+
+set_option maxHeartbeats 400000000 in
+/-- The invariant of the last row of chunk 9. -/
+theorem chunk9_last : lastBy (invariant true) 30641680252670991589 chunk9 = 31623638797693400357 := by
+  decide +kernel
+
+set_option maxHeartbeats 400000000 in
+/-- The rows of chunk 10 pass `TableRow.checkSemigroup`. -/
+theorem chunk10_check : chunk10.all TableRow.checkSemigroup = true := by
+  decide +kernel
+
+set_option maxHeartbeats 400000000 in
+/-- The invariant increases along chunk 10 from 31623638797693400357. -/
+theorem chunk10_ascending : ascendingBy (invariant true) 31623638797693400357 chunk10 = true := by
+  decide +kernel
+
+set_option maxHeartbeats 400000000 in
+/-- The invariant of the last row of chunk 10. -/
+theorem chunk10_last : lastBy (invariant true) 31623638797693400357 chunk10 = 32829864812146257653 := by
+  decide +kernel
+
+set_option maxHeartbeats 400000000 in
+/-- The rows of chunk 11 pass `TableRow.checkSemigroup`. -/
+theorem chunk11_check : chunk11.all TableRow.checkSemigroup = true := by
+  decide +kernel
+
+set_option maxHeartbeats 400000000 in
+/-- The invariant increases along chunk 11 from 32829864812146257653. -/
+theorem chunk11_ascending : ascendingBy (invariant true) 32829864812146257653 chunk11 = true := by
+  decide +kernel
+
+set_option maxHeartbeats 400000000 in
+/-- The invariant of the last row of chunk 11. -/
+theorem chunk11_last : lastBy (invariant true) 32829864812146257653 chunk11 = 33982513568863276117 := by
+  decide +kernel
+
+set_option maxHeartbeats 400000000 in
+/-- The rows of chunk 12 pass `TableRow.checkSemigroup`. -/
+theorem chunk12_check : chunk12.all TableRow.checkSemigroup = true := by
+  decide +kernel
+
+set_option maxHeartbeats 400000000 in
+/-- The invariant increases along chunk 12 from 33982513568863276117. -/
+theorem chunk12_ascending : ascendingBy (invariant true) 33982513568863276117 chunk12 = true := by
+  decide +kernel
+
+set_option maxHeartbeats 400000000 in
+/-- The invariant of the last row of chunk 12. -/
+theorem chunk12_last : lastBy (invariant true) 33982513568863276117 chunk12 = 34982932217360329941 := by
+  decide +kernel
+
+set_option maxHeartbeats 400000000 in
+/-- The rows of chunk 13 pass `TableRow.checkSemigroup`. -/
+theorem chunk13_check : chunk13.all TableRow.checkSemigroup = true := by
+  decide +kernel
+
+set_option maxHeartbeats 400000000 in
+/-- The invariant increases along chunk 13 from 34982932217360329941. -/
+theorem chunk13_ascending : ascendingBy (invariant true) 34982932217360329941 chunk13 = true := by
+  decide +kernel
+
+set_option maxHeartbeats 400000000 in
+/-- The invariant of the last row of chunk 13. -/
+theorem chunk13_last : lastBy (invariant true) 34982932217360329941 chunk13 = 36231527324588369093 := by
+  decide +kernel
+
+set_option maxHeartbeats 400000000 in
+/-- The rows of chunk 14 pass `TableRow.checkSemigroup`. -/
+theorem chunk14_check : chunk14.all TableRow.checkSemigroup = true := by
+  decide +kernel
+
+set_option maxHeartbeats 400000000 in
+/-- The invariant increases along chunk 14 from 36231527324588369093. -/
+theorem chunk14_ascending : ascendingBy (invariant true) 36231527324588369093 chunk14 = true := by
+  decide +kernel
+
+set_option maxHeartbeats 400000000 in
+/-- The invariant of the last row of chunk 14. -/
+theorem chunk14_last : lastBy (invariant true) 36231527324588369093 chunk14 = 36828160567985573589 := by
+  decide +kernel
+
+set_option maxHeartbeats 400000000 in
+/-- Part 4 has 289 rows. -/
+theorem rows_length : rows.length = 289 := by
+  decide +kernel
+
+/-- Every row of part 4 passes `TableRow.checkSemigroup`. -/
+theorem rows_check : rows.all TableRow.checkSemigroup = true := by
+  simp only [rows, List.all_append, chunk0_check, chunk1_check, chunk2_check, chunk3_check,
+      chunk4_check, chunk5_check, chunk6_check, chunk7_check, chunk8_check, chunk9_check,
+      chunk10_check, chunk11_check, chunk12_check, chunk13_check, chunk14_check, Bool.and_self]
+
+/-- The invariant increases along part 4 from 23814827377182140293. -/
+theorem rows_ascending : ascendingBy (invariant true) 23814827377182140293 rows = true := by
+  simp only [rows, ascendingBy_append, lastBy_append, chunk0_ascending, chunk0_last,
+      chunk1_ascending, chunk1_last, chunk2_ascending, chunk2_last, chunk3_ascending, chunk3_last,
+      chunk4_ascending, chunk4_last, chunk5_ascending, chunk5_last, chunk6_ascending, chunk6_last,
+      chunk7_ascending, chunk7_last, chunk8_ascending, chunk8_last, chunk9_ascending, chunk9_last,
+      chunk10_ascending, chunk10_last, chunk11_ascending, chunk11_last, chunk12_ascending,
+      chunk12_last, chunk13_ascending, chunk13_last, chunk14_ascending, Bool.and_self]
+
+/-- The invariant of the last row of part 4. -/
+theorem rows_last : lastBy (invariant true) 23814827377182140293 rows = 36828160567985573589 := by
+  simp only [rows, lastBy_append, chunk0_last, chunk1_last, chunk2_last, chunk3_last, chunk4_last,
+      chunk5_last, chunk6_last, chunk7_last, chunk8_last, chunk9_last, chunk10_last, chunk11_last,
+      chunk12_last, chunk13_last, chunk14_last]
+
+end Catalogue.Census.Semigroups4

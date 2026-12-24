@@ -1,5 +1,6 @@
 import Catalogue.PartialRotationMonoidAlgebras
 import Catalogue.Properties.Support.MatricesSemigroups
+import Catalogue.Properties.Support.UnprovedAlgebrasRook
 
 /-! The properties of the partial rotation monoid algebras `F[PRot_n]` that the record O000290
 asserts, and their commutativity, which the record does not state.
@@ -11,8 +12,10 @@ asserts, and their commutativity, which the record does not state.
   `{0}`, the partial maps `0 ↦ 0` and `0 ↦ 1`, compose to the empty map in one order and to
   `0 ↦ 1` in the other (`not_isCommutative`).
 
-The record's claim that `ℂ[PRot_n]` is semisimple, by Munn's theorem on the algebras of finite
-inverse semigroups, is not proved here. -/
+* `ℂ[PRot_n]` is semisimple (`isSemisimple`), as the record asserts: a restriction of a rotation
+  is injective (`isInjWord`), and the inverse of a restriction of `ρ^j` is a restriction of
+  `ρ^((n - j) mod n)` (`rotate_inv`, `isRotation_invWord`), so
+  `Catalogue.Properties.UnprovedAlgebras.isSemisimple_partialMaps` applies. -/
 
 namespace Catalogue
 
@@ -58,6 +61,63 @@ theorem not_isCommutative {n : ℕ} [NeZero n] (hn : 2 ≤ n) (F : Type*) [Field
   rw [Nat.zero_mod] at h1
   rw [Nat.one_mod_eq_one.2 (by omega)] at h2
   exact ListMonoid.partialMaps_not_isCommutative hn h1 h2 F
+
+section Semisimple
+
+open Properties.UnprovedAlgebras
+
+/-- Undoing a rotation by `j` of `ℤ/n` is a rotation by `(n - j) mod n`. -/
+theorem rotate_inv {n x j y : ℕ} (hx : x < n) (hj : j < n)
+    (hy : y = (x + j) % n) : (y + (n - j) % n) % n = x := by
+  rw [hy, ← Nat.add_mod, show x + j + (n - j) = x + n by omega, Nat.add_mod_right,
+    Nat.mod_eq_of_lt hx]
+
+/-- A rotation word of length `n` is injective. -/
+theorem isInjWord {n : ℕ} {f : List ℕ} (hl : f.length = n)
+    (hf : IsRotation n f = true) : IsInjWord f := by
+  simp only [IsRotation, List.any_eq_true, List.all_eq_true,
+    decide_eq_true_eq, List.mem_range] at hf
+  obtain ⟨j, hj, hfj⟩ := hf
+  unfold IsInjWord
+  rw [List.nodup_iff_pairwise_ne]
+  refine pairwise_filter_of_getD fun a b hab hb ha0 hb0 heq => ?_
+  rw [hl] at hb
+  have h1 := (hfj a (by omega)).resolve_left ha0
+  have h2 := (hfj b hb).resolve_left hb0
+  rw [h1, h2] at heq
+  have hmod : (a + j) % n = (b + j) % n := by omega
+  have := Nat.ModEq.add_right_cancel' j hmod
+  unfold Nat.ModEq at this
+  rw [Nat.mod_eq_of_lt (by omega), Nat.mod_eq_of_lt hb] at this
+  omega
+
+/-- The inverse word of a restriction of a rotation is a restriction of a rotation. -/
+theorem isRotation_invWord {n : ℕ} [NeZero n] {f : List ℕ}
+    (hl : f.length = n) (hf : IsRotation n f = true) :
+    IsRotation n (invWord n f) = true := by
+  have hinj := isInjWord hl hf
+  simp only [IsRotation, List.any_eq_true, List.all_eq_true,
+    decide_eq_true_eq, List.mem_range] at hf ⊢
+  obtain ⟨j, hj, hfj⟩ := hf
+  have hn : 0 < n := Nat.pos_of_ne_zero (NeZero.ne n)
+  refine ⟨(n - j) % n, Nat.mod_lt _ hn, fun y hy => ?_⟩
+  rw [getD_invWord f ⟨y, hy⟩]
+  by_cases h0 : invVal n f ⟨y, hy⟩ = 0
+  · exact Or.inl h0
+  · right
+    obtain ⟨x, hx, hfx⟩ := exists_of_invVal_ne_zero hinj ⟨y, hy⟩ h0
+    rw [hx]
+    simp only at hfx
+    have := (hfj x x.2).resolve_left (by omega)
+    rw [rotate_inv x.2 hj (by omega)]
+
+/-- The complex partial rotation monoid algebra `ℂ[PRot_n]` is semisimple. -/
+theorem isSemisimple (n : ℕ) [NeZero n] :
+    IsSemisimple (PartialRotationMonoidAlgebras n ℂ) :=
+  isSemisimple_partialMaps (fun _ hl _ hf => isInjWord hl hf)
+    (fun _ hl _ hf => isRotation_invWord hl hf)
+
+end Semisimple
 
 end PartialRotationMonoidAlgebras
 

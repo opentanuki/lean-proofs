@@ -1,0 +1,145 @@
+# The Lean definitions of the records of the share simple-groups: the module that holds each record
+# and the full names of its declarations, with the main declaration first. Helpers shared by these
+# modules are in `Catalogue.Support.SimpleGroupsLieType` and `Catalogue.Support.SimpleGroupAlgebras`.
+- {record: O000502, module: Catalogue.ProjectiveSpecialLinearGroups, declarations: [Catalogue.ProjectiveSpecialLinearGroups]}
+- {record: O000503, module: Catalogue.OddDimensionalOrthogonalGroups, declarations: [Catalogue.OddDimensionalOrthogonalGroups, Catalogue.OddDimensionalOrthogonalGroups.form, Catalogue.SimpleGroupsLieType.siegelGroup, Catalogue.SimpleGroupsLieType.siegelMatrix, Catalogue.SimpleGroupsLieType.polar, Catalogue.SimpleGroupsLieType.generatedBy]}
+- {record: O000504, module: Catalogue.ProjectiveSymplecticGroups, declarations: [Catalogue.ProjectiveSymplecticGroups]}
+- {record: O000505, module: Catalogue.PlusTypeOrthogonalGroups, declarations: [Catalogue.PlusTypeOrthogonalGroups, Catalogue.PlusTypeOrthogonalGroups.omega, Catalogue.PlusTypeOrthogonalGroups.form, Catalogue.SimpleGroupsLieType.siegelGroup, Catalogue.SimpleGroupsLieType.siegelMatrix, Catalogue.SimpleGroupsLieType.polar, Catalogue.SimpleGroupsLieType.generatedBy]}
+- {record: O000506, module: Catalogue.ChevalleyGroupsE6, declarations: [Catalogue.ChevalleyGroupsE6, Catalogue.SimpleGroupsData.E6.data, Catalogue.SimpleGroupsLieType.ChevalleyData.group, Catalogue.SimpleGroupsLieType.ChevalleyData.rootElement, Catalogue.SimpleGroupsLieType.ChevalleyData.ad, Catalogue.SimpleGroupsLieType.ChevalleyData.bracket, Catalogue.SimpleGroupsLieType.generatedBy]}
+- {record: O000507, module: Catalogue.ChevalleyGroupsE7, declarations: [Catalogue.ChevalleyGroupsE7, Catalogue.SimpleGroupsData.E7.data, Catalogue.SimpleGroupsLieType.ChevalleyData.group, Catalogue.SimpleGroupsLieType.ChevalleyData.rootElement, Catalogue.SimpleGroupsLieType.ChevalleyData.ad, Catalogue.SimpleGroupsLieType.ChevalleyData.bracket, Catalogue.SimpleGroupsLieType.generatedBy]}
+- {record: O000508, module: Catalogue.ChevalleyGroupsE8, declarations: [Catalogue.ChevalleyGroupsE8, Catalogue.SimpleGroupsData.E8.data, Catalogue.SimpleGroupsLieType.ChevalleyData.group, Catalogue.SimpleGroupsLieType.ChevalleyData.rootElement, Catalogue.SimpleGroupsLieType.ChevalleyData.ad, Catalogue.SimpleGroupsLieType.ChevalleyData.bracket, Catalogue.SimpleGroupsLieType.generatedBy]}
+- {record: O000509, module: Catalogue.ChevalleyGroupsF4, declarations: [Catalogue.ChevalleyGroupsF4, Catalogue.SimpleGroupsData.F4.data, Catalogue.SimpleGroupsLieType.ChevalleyData.group, Catalogue.SimpleGroupsLieType.ChevalleyData.rootElement, Catalogue.SimpleGroupsLieType.ChevalleyData.ad, Catalogue.SimpleGroupsLieType.ChevalleyData.bracket, Catalogue.SimpleGroupsLieType.generatedBy]}
+- {record: O000510, module: Catalogue.ChevalleyGroupsG2, declarations: [Catalogue.ChevalleyGroupsG2, Catalogue.SimpleGroupsData.G2.data, Catalogue.SimpleGroupsLieType.ChevalleyData.group, Catalogue.SimpleGroupsLieType.ChevalleyData.rootElement, Catalogue.SimpleGroupsLieType.ChevalleyData.ad, Catalogue.SimpleGroupsLieType.ChevalleyData.bracket, Catalogue.SimpleGroupsLieType.generatedBy]}
+- {record: O000511, module: Catalogue.ProjectiveSpecialUnitaryGroups, declarations: [Catalogue.ProjectiveSpecialUnitaryGroups, Catalogue.ProjectiveSpecialUnitaryGroups.specialUnitary]}
+- {record: O000512, module: Catalogue.MinusTypeOrthogonalGroups, declarations: [Catalogue.MinusTypeOrthogonalGroups, Catalogue.MinusTypeOrthogonalGroups.omega, Catalogue.MinusTypeOrthogonalGroups.form, Catalogue.SimpleGroupsLieType.siegelGroup, Catalogue.SimpleGroupsLieType.siegelMatrix, Catalogue.SimpleGroupsLieType.polar, Catalogue.SimpleGroupsLieType.generatedBy]}
+- {record: O000513, module: Catalogue.SteinbergGroups2E6, declarations: [Catalogue.SteinbergGroups2E6, Catalogue.SteinbergGroups2E6.symmetry, Catalogue.SimpleGroupsLieType.steinbergGroup, Catalogue.SimpleGroupsLieType.twist, Catalogue.SimpleGroupsLieType.ChevalleyData.positivePart, Catalogue.SimpleGroupsLieType.ChevalleyData.negativePart, Catalogue.SimpleGroupsLieType.ChevalleyData.rootElement, Catalogue.SimpleGroupsLieType.ChevalleyData.ad, Catalogue.SimpleGroupsLieType.ChevalleyData.bracket, Catalogue.SimpleGroupsLieType.generatedBy]}
+- {record: O000514, module: Catalogue.SteinbergTrialityGroups, declarations: [Catalogue.SteinbergTrialityGroups, Catalogue.SteinbergTrialityGroups.symmetry, Catalogue.SimpleGroupsLieType.steinbergGroup, Catalogue.SimpleGroupsLieType.twist, Catalogue.SimpleGroupsLieType.ChevalleyData.positivePart, Catalogue.SimpleGroupsLieType.ChevalleyData.negativePart, Catalogue.SimpleGroupsLieType.ChevalleyData.rootElement, Catalogue.SimpleGroupsLieType.ChevalleyData.ad, Catalogue.SimpleGroupsLieType.ChevalleyData.bracket, Catalogue.SimpleGroupsLieType.generatedBy]}
+- {record: O000515, module: Catalogue.SuzukiGroups, declarations: [Catalogue.SuzukiGroups, Catalogue.SimpleGroupsLieType.fixedByExceptionalAutomorphisms, Catalogue.SimpleGroupsLieType.ChevalleyData.group, Catalogue.SimpleGroupsLieType.ChevalleyData.rootElement, Catalogue.SimpleGroupsLieType.ChevalleyData.ad, Catalogue.SimpleGroupsLieType.ChevalleyData.bracket, Catalogue.SimpleGroupsLieType.generatedBy]}
+- {record: O000516, module: Catalogue.SmallReeGroups, declarations: [Catalogue.SmallReeGroups, Catalogue.SimpleGroupsLieType.fixedByExceptionalAutomorphisms, Catalogue.SimpleGroupsLieType.ChevalleyData.group, Catalogue.SimpleGroupsLieType.ChevalleyData.rootElement, Catalogue.SimpleGroupsLieType.ChevalleyData.ad, Catalogue.SimpleGroupsLieType.ChevalleyData.bracket, Catalogue.SimpleGroupsLieType.generatedBy]}
+- {record: O000517, module: Catalogue.LargeReeGroups, declarations: [Catalogue.LargeReeGroups, Catalogue.SimpleGroupsLieType.fixedByExceptionalAutomorphisms, Catalogue.SimpleGroupsLieType.ChevalleyData.group, Catalogue.SimpleGroupsLieType.ChevalleyData.rootElement, Catalogue.SimpleGroupsLieType.ChevalleyData.ad, Catalogue.SimpleGroupsLieType.ChevalleyData.bracket, Catalogue.SimpleGroupsLieType.generatedBy]}
+- {record: O000545, module: Catalogue.AlternatingGroupAlgebras, declarations: [Catalogue.AlternatingGroupAlgebras, Catalogue.AlternatingGroupAlgebras.basis, Catalogue.AlternatingGroupAlgebras.order, Catalogue.AlternatingGroupAlgebras.oneLineNotations]}
+- {record: M002000, module: Catalogue.AlternatingGroupAlgebras, declarations: [Catalogue.alternatingGroupAlgebraMultiplication]}
+- {record: M002001, module: Catalogue.AlternatingGroupAlgebras, declarations: [Catalogue.alternatingGroupAlgebraSquaring]}
+- {record: M002002, module: Catalogue.AlternatingGroupAlgebras, declarations: [Catalogue.alternatingGroupAlgebraCommutator]}
+- {record: M002003, module: Catalogue.AlternatingGroupAlgebras, declarations: [Catalogue.alternatingGroupAlgebraInvolution]}
+- {record: M002004, module: Catalogue.AlternatingGroupAlgebras, declarations: [Catalogue.alternatingGroupAlgebraConjugationAction]}
+- {record: M002005, module: Catalogue.AlternatingGroupAlgebras, declarations: [Catalogue.alternatingGroupAlgebraGroupCommutator, Catalogue.SimpleGroupAlgebras.groupCommutatorMap]}
+- {record: O000546, module: Catalogue.ProjectiveSpecialLinearGroupAlgebras, declarations: [Catalogue.ProjectiveSpecialLinearGroupAlgebras, Catalogue.ProjectiveSpecialLinearGroupAlgebras.basis]}
+- {record: M002006, module: Catalogue.ProjectiveSpecialLinearGroupAlgebras, declarations: [Catalogue.projectiveSpecialLinearGroupAlgebraMultiplication]}
+- {record: M002007, module: Catalogue.ProjectiveSpecialLinearGroupAlgebras, declarations: [Catalogue.projectiveSpecialLinearGroupAlgebraSquaring]}
+- {record: M002008, module: Catalogue.ProjectiveSpecialLinearGroupAlgebras, declarations: [Catalogue.projectiveSpecialLinearGroupAlgebraCommutator]}
+- {record: M002009, module: Catalogue.ProjectiveSpecialLinearGroupAlgebras, declarations: [Catalogue.projectiveSpecialLinearGroupAlgebraInvolution]}
+- {record: M002010, module: Catalogue.ProjectiveSpecialLinearGroupAlgebras, declarations: [Catalogue.projectiveSpecialLinearGroupAlgebraConjugationAction]}
+- {record: M002011, module: Catalogue.ProjectiveSpecialLinearGroupAlgebras, declarations: [Catalogue.projectiveSpecialLinearGroupAlgebraGroupCommutator, Catalogue.SimpleGroupAlgebras.groupCommutatorMap]}
+- {record: O000547, module: Catalogue.OddDimensionalOrthogonalGroupAlgebras, declarations: [Catalogue.OddDimensionalOrthogonalGroupAlgebras, Catalogue.OddDimensionalOrthogonalGroupAlgebras.basis]}
+- {record: M002012, module: Catalogue.OddDimensionalOrthogonalGroupAlgebras, declarations: [Catalogue.oddDimensionalOrthogonalGroupAlgebraMultiplication]}
+- {record: M002013, module: Catalogue.OddDimensionalOrthogonalGroupAlgebras, declarations: [Catalogue.oddDimensionalOrthogonalGroupAlgebraSquaring]}
+- {record: M002014, module: Catalogue.OddDimensionalOrthogonalGroupAlgebras, declarations: [Catalogue.oddDimensionalOrthogonalGroupAlgebraCommutator]}
+- {record: M002015, module: Catalogue.OddDimensionalOrthogonalGroupAlgebras, declarations: [Catalogue.oddDimensionalOrthogonalGroupAlgebraInvolution]}
+- {record: M002016, module: Catalogue.OddDimensionalOrthogonalGroupAlgebras, declarations: [Catalogue.oddDimensionalOrthogonalGroupAlgebraConjugationAction]}
+- {record: M002017, module: Catalogue.OddDimensionalOrthogonalGroupAlgebras, declarations: [Catalogue.oddDimensionalOrthogonalGroupAlgebraGroupCommutator, Catalogue.SimpleGroupAlgebras.groupCommutatorMap]}
+- {record: O000548, module: Catalogue.ProjectiveSymplecticGroupAlgebras, declarations: [Catalogue.ProjectiveSymplecticGroupAlgebras, Catalogue.ProjectiveSymplecticGroupAlgebras.basis]}
+- {record: M002018, module: Catalogue.ProjectiveSymplecticGroupAlgebras, declarations: [Catalogue.projectiveSymplecticGroupAlgebraMultiplication]}
+- {record: M002019, module: Catalogue.ProjectiveSymplecticGroupAlgebras, declarations: [Catalogue.projectiveSymplecticGroupAlgebraSquaring]}
+- {record: M002020, module: Catalogue.ProjectiveSymplecticGroupAlgebras, declarations: [Catalogue.projectiveSymplecticGroupAlgebraCommutator]}
+- {record: M002021, module: Catalogue.ProjectiveSymplecticGroupAlgebras, declarations: [Catalogue.projectiveSymplecticGroupAlgebraInvolution]}
+- {record: M002022, module: Catalogue.ProjectiveSymplecticGroupAlgebras, declarations: [Catalogue.projectiveSymplecticGroupAlgebraConjugationAction]}
+- {record: M002023, module: Catalogue.ProjectiveSymplecticGroupAlgebras, declarations: [Catalogue.projectiveSymplecticGroupAlgebraGroupCommutator, Catalogue.SimpleGroupAlgebras.groupCommutatorMap]}
+- {record: O000549, module: Catalogue.PlusTypeOrthogonalGroupAlgebras, declarations: [Catalogue.PlusTypeOrthogonalGroupAlgebras, Catalogue.PlusTypeOrthogonalGroupAlgebras.basis]}
+- {record: M002024, module: Catalogue.PlusTypeOrthogonalGroupAlgebras, declarations: [Catalogue.plusTypeOrthogonalGroupAlgebraMultiplication]}
+- {record: M002025, module: Catalogue.PlusTypeOrthogonalGroupAlgebras, declarations: [Catalogue.plusTypeOrthogonalGroupAlgebraSquaring]}
+- {record: M002026, module: Catalogue.PlusTypeOrthogonalGroupAlgebras, declarations: [Catalogue.plusTypeOrthogonalGroupAlgebraCommutator]}
+- {record: M002027, module: Catalogue.PlusTypeOrthogonalGroupAlgebras, declarations: [Catalogue.plusTypeOrthogonalGroupAlgebraInvolution]}
+- {record: M002028, module: Catalogue.PlusTypeOrthogonalGroupAlgebras, declarations: [Catalogue.plusTypeOrthogonalGroupAlgebraConjugationAction]}
+- {record: M002029, module: Catalogue.PlusTypeOrthogonalGroupAlgebras, declarations: [Catalogue.plusTypeOrthogonalGroupAlgebraGroupCommutator, Catalogue.SimpleGroupAlgebras.groupCommutatorMap]}
+- {record: O000550, module: Catalogue.ChevalleyGroupAlgebrasE6, declarations: [Catalogue.ChevalleyGroupAlgebrasE6, Catalogue.ChevalleyGroupAlgebrasE6.basis]}
+- {record: M002030, module: Catalogue.ChevalleyGroupAlgebrasE6, declarations: [Catalogue.chevalleyGroupAlgebraE6Multiplication]}
+- {record: M002031, module: Catalogue.ChevalleyGroupAlgebrasE6, declarations: [Catalogue.chevalleyGroupAlgebraE6Squaring]}
+- {record: M002032, module: Catalogue.ChevalleyGroupAlgebrasE6, declarations: [Catalogue.chevalleyGroupAlgebraE6Commutator]}
+- {record: M002033, module: Catalogue.ChevalleyGroupAlgebrasE6, declarations: [Catalogue.chevalleyGroupAlgebraE6Involution]}
+- {record: M002034, module: Catalogue.ChevalleyGroupAlgebrasE6, declarations: [Catalogue.chevalleyGroupAlgebraE6ConjugationAction]}
+- {record: M002035, module: Catalogue.ChevalleyGroupAlgebrasE6, declarations: [Catalogue.chevalleyGroupAlgebraE6GroupCommutator, Catalogue.SimpleGroupAlgebras.groupCommutatorMap]}
+- {record: O000551, module: Catalogue.ChevalleyGroupAlgebrasE7, declarations: [Catalogue.ChevalleyGroupAlgebrasE7, Catalogue.ChevalleyGroupAlgebrasE7.basis]}
+- {record: M002036, module: Catalogue.ChevalleyGroupAlgebrasE7, declarations: [Catalogue.chevalleyGroupAlgebraE7Multiplication]}
+- {record: M002037, module: Catalogue.ChevalleyGroupAlgebrasE7, declarations: [Catalogue.chevalleyGroupAlgebraE7Squaring]}
+- {record: M002038, module: Catalogue.ChevalleyGroupAlgebrasE7, declarations: [Catalogue.chevalleyGroupAlgebraE7Commutator]}
+- {record: M002039, module: Catalogue.ChevalleyGroupAlgebrasE7, declarations: [Catalogue.chevalleyGroupAlgebraE7Involution]}
+- {record: M002040, module: Catalogue.ChevalleyGroupAlgebrasE7, declarations: [Catalogue.chevalleyGroupAlgebraE7ConjugationAction]}
+- {record: M002041, module: Catalogue.ChevalleyGroupAlgebrasE7, declarations: [Catalogue.chevalleyGroupAlgebraE7GroupCommutator, Catalogue.SimpleGroupAlgebras.groupCommutatorMap]}
+- {record: O000552, module: Catalogue.ChevalleyGroupAlgebrasE8, declarations: [Catalogue.ChevalleyGroupAlgebrasE8, Catalogue.ChevalleyGroupAlgebrasE8.basis]}
+- {record: M002042, module: Catalogue.ChevalleyGroupAlgebrasE8, declarations: [Catalogue.chevalleyGroupAlgebraE8Multiplication]}
+- {record: M002043, module: Catalogue.ChevalleyGroupAlgebrasE8, declarations: [Catalogue.chevalleyGroupAlgebraE8Squaring]}
+- {record: M002044, module: Catalogue.ChevalleyGroupAlgebrasE8, declarations: [Catalogue.chevalleyGroupAlgebraE8Commutator]}
+- {record: M002045, module: Catalogue.ChevalleyGroupAlgebrasE8, declarations: [Catalogue.chevalleyGroupAlgebraE8Involution]}
+- {record: M002046, module: Catalogue.ChevalleyGroupAlgebrasE8, declarations: [Catalogue.chevalleyGroupAlgebraE8ConjugationAction]}
+- {record: M002047, module: Catalogue.ChevalleyGroupAlgebrasE8, declarations: [Catalogue.chevalleyGroupAlgebraE8GroupCommutator, Catalogue.SimpleGroupAlgebras.groupCommutatorMap]}
+- {record: O000553, module: Catalogue.ChevalleyGroupAlgebrasF4, declarations: [Catalogue.ChevalleyGroupAlgebrasF4, Catalogue.ChevalleyGroupAlgebrasF4.basis]}
+- {record: M002048, module: Catalogue.ChevalleyGroupAlgebrasF4, declarations: [Catalogue.chevalleyGroupAlgebraF4Multiplication]}
+- {record: M002049, module: Catalogue.ChevalleyGroupAlgebrasF4, declarations: [Catalogue.chevalleyGroupAlgebraF4Squaring]}
+- {record: M002050, module: Catalogue.ChevalleyGroupAlgebrasF4, declarations: [Catalogue.chevalleyGroupAlgebraF4Commutator]}
+- {record: M002051, module: Catalogue.ChevalleyGroupAlgebrasF4, declarations: [Catalogue.chevalleyGroupAlgebraF4Involution]}
+- {record: M002052, module: Catalogue.ChevalleyGroupAlgebrasF4, declarations: [Catalogue.chevalleyGroupAlgebraF4ConjugationAction]}
+- {record: M002053, module: Catalogue.ChevalleyGroupAlgebrasF4, declarations: [Catalogue.chevalleyGroupAlgebraF4GroupCommutator, Catalogue.SimpleGroupAlgebras.groupCommutatorMap]}
+- {record: O000554, module: Catalogue.ChevalleyGroupAlgebrasG2, declarations: [Catalogue.ChevalleyGroupAlgebrasG2, Catalogue.ChevalleyGroupAlgebrasG2.basis]}
+- {record: M002054, module: Catalogue.ChevalleyGroupAlgebrasG2, declarations: [Catalogue.chevalleyGroupAlgebraG2Multiplication]}
+- {record: M002055, module: Catalogue.ChevalleyGroupAlgebrasG2, declarations: [Catalogue.chevalleyGroupAlgebraG2Squaring]}
+- {record: M002056, module: Catalogue.ChevalleyGroupAlgebrasG2, declarations: [Catalogue.chevalleyGroupAlgebraG2Commutator]}
+- {record: M002057, module: Catalogue.ChevalleyGroupAlgebrasG2, declarations: [Catalogue.chevalleyGroupAlgebraG2Involution]}
+- {record: M002058, module: Catalogue.ChevalleyGroupAlgebrasG2, declarations: [Catalogue.chevalleyGroupAlgebraG2ConjugationAction]}
+- {record: M002059, module: Catalogue.ChevalleyGroupAlgebrasG2, declarations: [Catalogue.chevalleyGroupAlgebraG2GroupCommutator, Catalogue.SimpleGroupAlgebras.groupCommutatorMap]}
+- {record: O000555, module: Catalogue.ProjectiveSpecialUnitaryGroupAlgebras, declarations: [Catalogue.ProjectiveSpecialUnitaryGroupAlgebras, Catalogue.ProjectiveSpecialUnitaryGroupAlgebras.basis]}
+- {record: M002060, module: Catalogue.ProjectiveSpecialUnitaryGroupAlgebras, declarations: [Catalogue.projectiveSpecialUnitaryGroupAlgebraMultiplication]}
+- {record: M002061, module: Catalogue.ProjectiveSpecialUnitaryGroupAlgebras, declarations: [Catalogue.projectiveSpecialUnitaryGroupAlgebraSquaring]}
+- {record: M002062, module: Catalogue.ProjectiveSpecialUnitaryGroupAlgebras, declarations: [Catalogue.projectiveSpecialUnitaryGroupAlgebraCommutator]}
+- {record: M002063, module: Catalogue.ProjectiveSpecialUnitaryGroupAlgebras, declarations: [Catalogue.projectiveSpecialUnitaryGroupAlgebraInvolution]}
+- {record: M002064, module: Catalogue.ProjectiveSpecialUnitaryGroupAlgebras, declarations: [Catalogue.projectiveSpecialUnitaryGroupAlgebraConjugationAction]}
+- {record: M002065, module: Catalogue.ProjectiveSpecialUnitaryGroupAlgebras, declarations: [Catalogue.projectiveSpecialUnitaryGroupAlgebraGroupCommutator, Catalogue.SimpleGroupAlgebras.groupCommutatorMap]}
+- {record: O000556, module: Catalogue.MinusTypeOrthogonalGroupAlgebras, declarations: [Catalogue.MinusTypeOrthogonalGroupAlgebras, Catalogue.MinusTypeOrthogonalGroupAlgebras.basis]}
+- {record: M002066, module: Catalogue.MinusTypeOrthogonalGroupAlgebras, declarations: [Catalogue.minusTypeOrthogonalGroupAlgebraMultiplication]}
+- {record: M002067, module: Catalogue.MinusTypeOrthogonalGroupAlgebras, declarations: [Catalogue.minusTypeOrthogonalGroupAlgebraSquaring]}
+- {record: M002068, module: Catalogue.MinusTypeOrthogonalGroupAlgebras, declarations: [Catalogue.minusTypeOrthogonalGroupAlgebraCommutator]}
+- {record: M002069, module: Catalogue.MinusTypeOrthogonalGroupAlgebras, declarations: [Catalogue.minusTypeOrthogonalGroupAlgebraInvolution]}
+- {record: M002070, module: Catalogue.MinusTypeOrthogonalGroupAlgebras, declarations: [Catalogue.minusTypeOrthogonalGroupAlgebraConjugationAction]}
+- {record: M002071, module: Catalogue.MinusTypeOrthogonalGroupAlgebras, declarations: [Catalogue.minusTypeOrthogonalGroupAlgebraGroupCommutator, Catalogue.SimpleGroupAlgebras.groupCommutatorMap]}
+- {record: O000557, module: Catalogue.SteinbergGroupAlgebras2E6, declarations: [Catalogue.SteinbergGroupAlgebras2E6, Catalogue.SteinbergGroupAlgebras2E6.basis]}
+- {record: M002072, module: Catalogue.SteinbergGroupAlgebras2E6, declarations: [Catalogue.steinbergGroupAlgebra2e6Multiplication]}
+- {record: M002073, module: Catalogue.SteinbergGroupAlgebras2E6, declarations: [Catalogue.steinbergGroupAlgebra2e6Squaring]}
+- {record: M002074, module: Catalogue.SteinbergGroupAlgebras2E6, declarations: [Catalogue.steinbergGroupAlgebra2e6Commutator]}
+- {record: M002075, module: Catalogue.SteinbergGroupAlgebras2E6, declarations: [Catalogue.steinbergGroupAlgebra2e6Involution]}
+- {record: M002076, module: Catalogue.SteinbergGroupAlgebras2E6, declarations: [Catalogue.steinbergGroupAlgebra2e6ConjugationAction]}
+- {record: M002077, module: Catalogue.SteinbergGroupAlgebras2E6, declarations: [Catalogue.steinbergGroupAlgebra2e6GroupCommutator, Catalogue.SimpleGroupAlgebras.groupCommutatorMap]}
+- {record: O000558, module: Catalogue.SteinbergTrialityGroupAlgebras, declarations: [Catalogue.SteinbergTrialityGroupAlgebras, Catalogue.SteinbergTrialityGroupAlgebras.basis]}
+- {record: M002078, module: Catalogue.SteinbergTrialityGroupAlgebras, declarations: [Catalogue.steinbergTrialityGroupAlgebraMultiplication]}
+- {record: M002079, module: Catalogue.SteinbergTrialityGroupAlgebras, declarations: [Catalogue.steinbergTrialityGroupAlgebraSquaring]}
+- {record: M002080, module: Catalogue.SteinbergTrialityGroupAlgebras, declarations: [Catalogue.steinbergTrialityGroupAlgebraCommutator]}
+- {record: M002081, module: Catalogue.SteinbergTrialityGroupAlgebras, declarations: [Catalogue.steinbergTrialityGroupAlgebraInvolution]}
+- {record: M002082, module: Catalogue.SteinbergTrialityGroupAlgebras, declarations: [Catalogue.steinbergTrialityGroupAlgebraConjugationAction]}
+- {record: M002083, module: Catalogue.SteinbergTrialityGroupAlgebras, declarations: [Catalogue.steinbergTrialityGroupAlgebraGroupCommutator, Catalogue.SimpleGroupAlgebras.groupCommutatorMap]}
+- {record: O000559, module: Catalogue.SuzukiGroupAlgebras, declarations: [Catalogue.SuzukiGroupAlgebras, Catalogue.SuzukiGroupAlgebras.basis]}
+- {record: M002084, module: Catalogue.SuzukiGroupAlgebras, declarations: [Catalogue.suzukiGroupAlgebraMultiplication]}
+- {record: M002085, module: Catalogue.SuzukiGroupAlgebras, declarations: [Catalogue.suzukiGroupAlgebraSquaring]}
+- {record: M002086, module: Catalogue.SuzukiGroupAlgebras, declarations: [Catalogue.suzukiGroupAlgebraCommutator]}
+- {record: M002087, module: Catalogue.SuzukiGroupAlgebras, declarations: [Catalogue.suzukiGroupAlgebraInvolution]}
+- {record: M002088, module: Catalogue.SuzukiGroupAlgebras, declarations: [Catalogue.suzukiGroupAlgebraConjugationAction]}
+- {record: M002089, module: Catalogue.SuzukiGroupAlgebras, declarations: [Catalogue.suzukiGroupAlgebraGroupCommutator, Catalogue.SimpleGroupAlgebras.groupCommutatorMap]}
+- {record: O000560, module: Catalogue.SmallReeGroupAlgebras, declarations: [Catalogue.SmallReeGroupAlgebras, Catalogue.SmallReeGroupAlgebras.basis]}
+- {record: M002090, module: Catalogue.SmallReeGroupAlgebras, declarations: [Catalogue.smallReeGroupAlgebraMultiplication]}
+- {record: M002091, module: Catalogue.SmallReeGroupAlgebras, declarations: [Catalogue.smallReeGroupAlgebraSquaring]}
+- {record: M002092, module: Catalogue.SmallReeGroupAlgebras, declarations: [Catalogue.smallReeGroupAlgebraCommutator]}
+- {record: M002093, module: Catalogue.SmallReeGroupAlgebras, declarations: [Catalogue.smallReeGroupAlgebraInvolution]}
+- {record: M002094, module: Catalogue.SmallReeGroupAlgebras, declarations: [Catalogue.smallReeGroupAlgebraConjugationAction]}
+- {record: M002095, module: Catalogue.SmallReeGroupAlgebras, declarations: [Catalogue.smallReeGroupAlgebraGroupCommutator, Catalogue.SimpleGroupAlgebras.groupCommutatorMap]}
+- {record: O000561, module: Catalogue.LargeReeGroupAlgebras, declarations: [Catalogue.LargeReeGroupAlgebras, Catalogue.LargeReeGroupAlgebras.basis]}
+- {record: M002096, module: Catalogue.LargeReeGroupAlgebras, declarations: [Catalogue.largeReeGroupAlgebraMultiplication]}
+- {record: M002097, module: Catalogue.LargeReeGroupAlgebras, declarations: [Catalogue.largeReeGroupAlgebraSquaring]}
+- {record: M002098, module: Catalogue.LargeReeGroupAlgebras, declarations: [Catalogue.largeReeGroupAlgebraCommutator]}
+- {record: M002099, module: Catalogue.LargeReeGroupAlgebras, declarations: [Catalogue.largeReeGroupAlgebraInvolution]}
+- {record: M002100, module: Catalogue.LargeReeGroupAlgebras, declarations: [Catalogue.largeReeGroupAlgebraConjugationAction]}
+- {record: M002101, module: Catalogue.LargeReeGroupAlgebras, declarations: [Catalogue.largeReeGroupAlgebraGroupCommutator, Catalogue.SimpleGroupAlgebras.groupCommutatorMap]}
+- {record: O000562, module: Catalogue.SporadicSimpleGroupAlgebras, declarations: [Catalogue.SporadicSimpleGroupAlgebras, Catalogue.SporadicSimpleGroupAlgebras.basis, Catalogue.SporadicSimpleGroupAlgebras.group, Catalogue.SporadicSimpleGroupAlgebras.Name]}
+- {record: M002102, module: Catalogue.SporadicSimpleGroupAlgebras, declarations: [Catalogue.sporadicSimpleGroupAlgebraMultiplication]}
+- {record: M002103, module: Catalogue.SporadicSimpleGroupAlgebras, declarations: [Catalogue.sporadicSimpleGroupAlgebraSquaring]}
+- {record: M002104, module: Catalogue.SporadicSimpleGroupAlgebras, declarations: [Catalogue.sporadicSimpleGroupAlgebraCommutator]}
+- {record: M002105, module: Catalogue.SporadicSimpleGroupAlgebras, declarations: [Catalogue.sporadicSimpleGroupAlgebraInvolution]}
+- {record: M002106, module: Catalogue.SporadicSimpleGroupAlgebras, declarations: [Catalogue.sporadicSimpleGroupAlgebraConjugationAction]}
+- {record: M002107, module: Catalogue.SporadicSimpleGroupAlgebras, declarations: [Catalogue.sporadicSimpleGroupAlgebraGroupCommutator, Catalogue.SimpleGroupAlgebras.groupCommutatorMap]}

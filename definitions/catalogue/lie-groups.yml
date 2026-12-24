@@ -1,0 +1,102 @@
+# The Lean definitions of the records of the share lie-groups: the module that holds each record and
+# the full names of its declarations, with the main declaration first. Evaluation lemmas shared by the
+# tests are in `Catalogue.Support.LieGroups`.
+- {record: O000850, module: Catalogue.GeneralLinearGroups, declarations: [Catalogue.GeneralLinearGroups]}
+- {record: M002800, module: Catalogue.GeneralLinearGroups, declarations: [Catalogue.generalLinearGroupMultiplication]}
+- {record: M002801, module: Catalogue.GeneralLinearGroups, declarations: [Catalogue.generalLinearGroupInverse]}
+- {record: M002802, module: Catalogue.GeneralLinearGroups, declarations: [Catalogue.generalLinearGroupConjugation]}
+- {record: M002803, module: Catalogue.GeneralLinearGroups, declarations: [Catalogue.generalLinearGroupAdjointAction]}
+- {record: M002804, module: Catalogue.GeneralLinearGroups, declarations: [Catalogue.generalLinearGroupAdjointRepresentation]}
+- {record: O000851, module: Catalogue.SpecialLinearGroups, declarations: [Catalogue.SpecialLinearGroups]}
+- {record: M002805, module: Catalogue.SpecialLinearGroups, declarations: [Catalogue.specialLinearGroupMultiplication]}
+- {record: M002806, module: Catalogue.SpecialLinearGroups, declarations: [Catalogue.specialLinearGroupInverse]}
+- {record: M002807, module: Catalogue.SpecialLinearGroups, declarations: [Catalogue.specialLinearGroupConjugation]}
+- {record: O000852, module: Catalogue.ProjectiveLinearGroups, declarations: [Catalogue.ProjectiveLinearGroups]}
+- {record: M002808, module: Catalogue.ProjectiveLinearGroups, declarations: [Catalogue.projectiveLinearGroupMultiplication]}
+- {record: M002809, module: Catalogue.ProjectiveLinearGroups, declarations: [Catalogue.projectiveLinearGroupInverse, Catalogue.projectiveLinearGroupInverseIndex]}
+- {record: O000853, module: Catalogue.OrthogonalGroups, declarations: [Catalogue.OrthogonalGroups]}
+- {record: M002812, module: Catalogue.OrthogonalGroups, declarations: [Catalogue.orthogonalGroupMultiplication]}
+- {record: M002810, module: Catalogue.OrthogonalGroups, declarations: [Catalogue.isometryGroupInverse, Catalogue.LieGroups.unvec]}
+- {record: M002811, module: Catalogue.OrthogonalGroups, declarations: [Catalogue.isometryGroupConjugation]}
+- {record: O000854, module: Catalogue.SpecialOrthogonalGroups, declarations: [Catalogue.SpecialOrthogonalGroups]}
+- {record: M002813, module: Catalogue.SpecialOrthogonalGroups, declarations: [Catalogue.specialOrthogonalGroupMultiplication]}
+- {record: M002814, module: Catalogue.SpecialOrthogonalGroups, declarations: [Catalogue.cayleyTransform]}
+- {record: O000855, module: Catalogue.RotationGroup, declarations: [Catalogue.RotationGroup]}
+- {record: M002815, module: Catalogue.RotationGroup, declarations: [Catalogue.rotationGroupMultiplication]}
+- {record: M002816, module: Catalogue.RotationGroup, declarations: [Catalogue.rotationGroupAdjointAction]}
+- {record: O000856, module: Catalogue.IndefiniteOrthogonalGroups, declarations: [Catalogue.IndefiniteOrthogonalGroups]}
+- {record: M002817, module: Catalogue.IndefiniteOrthogonalGroups, declarations: [Catalogue.indefiniteOrthogonalGroupMultiplication]}
+- {record: O000857, module: Catalogue.IndefiniteSpecialOrthogonalGroups, declarations: [Catalogue.IndefiniteSpecialOrthogonalGroups]}
+- {record: M002818, module: Catalogue.IndefiniteSpecialOrthogonalGroups, declarations: [Catalogue.indefiniteSpecialOrthogonalGroupMultiplication]}
+- {record: O000858, module: Catalogue.LorentzGroup, declarations: [Catalogue.LorentzGroup]}
+- {record: M002819, module: Catalogue.LorentzGroup, declarations: [Catalogue.lorentzGroupMultiplication]}
+- {record: M002820, module: Catalogue.LorentzGroup, declarations: [Catalogue.lorentzGroupAdjointAction, Catalogue.lorentzGroupAdjointAction.conjugate, Catalogue.lorentzGroupAdjointAction.position]}
+- {record: O000859, module: Catalogue.UnitaryGroups, declarations: [Catalogue.UnitaryGroups, Catalogue.UnitaryGroups.point]}
+- {record: M002821, module: Catalogue.UnitaryGroups, declarations: [Catalogue.unitaryGroupMultiplication, Catalogue.UnitaryGroups.point]}
+- {record: M002822, module: Catalogue.UnitaryGroups, declarations: [Catalogue.unitaryGroupInverse, Catalogue.LieGroups.transposeIndex]}
+- {record: M002823, module: Catalogue.UnitaryGroups, declarations: [Catalogue.unitaryGroupConjugation]}
+- {record: O000860, module: Catalogue.SpecialUnitaryGroups, declarations: [Catalogue.SpecialUnitaryGroups, Catalogue.UnitaryGroups.point]}
+- {record: M002824, module: Catalogue.SpecialUnitaryGroups, declarations: [Catalogue.specialUnitaryGroupMultiplication, Catalogue.unitaryGroupMultiplication]}
+- {record: O000861, module: Catalogue.SpecialUnitaryGroupSu2, declarations: [Catalogue.SpecialUnitaryGroupSu2, Catalogue.SpecialUnitaryGroupSu2.point]}
+- {record: M002825, module: Catalogue.SpecialUnitaryGroupSu2, declarations: [Catalogue.su2Multiplication]}
+- {record: M002826, module: Catalogue.SpecialUnitaryGroupSu2, declarations: [Catalogue.su2Inverse]}
+- {record: M002827, module: Catalogue.SpecialUnitaryGroupSu2, declarations: [Catalogue.su2AdjointAction]}
+- {record: O000862, module: Catalogue.SpecialUnitaryGroupSu3, declarations: [Catalogue.SpecialUnitaryGroupSu3]}
+- {record: O000863, module: Catalogue.SymplecticGroups, declarations: [Catalogue.SymplecticGroups]}
+- {record: M002828, module: Catalogue.SymplecticGroups, declarations: [Catalogue.symplecticGroupMultiplication]}
+- {record: O000864, module: Catalogue.CompactSymplecticGroups, declarations: [Catalogue.CompactSymplecticGroups, Catalogue.CompactSymplecticGroups.point]}
+- {record: M002829, module: Catalogue.CompactSymplecticGroups, declarations: [Catalogue.compactSymplecticGroupMultiplication, Catalogue.LieGroups.quaternionIndex, Catalogue.LieGroups.quaternionComponent]}
+- {record: M002830, module: Catalogue.CompactSymplecticGroups, declarations: [Catalogue.compactSymplecticGroupInverse, Catalogue.LieGroups.conjugateSign]}
+- {record: O000865, module: Catalogue.SpinGroups, declarations: [Catalogue.SpinGroups, Catalogue.LieGroups.signature]}
+- {record: M002831, module: Catalogue.SpinGroups, declarations: [Catalogue.spinGroupMultiplication, Catalogue.LieGroups.cliffordProductPoly]}
+- {record: M002832, module: Catalogue.SpinGroups, declarations: [Catalogue.spinGroupInverse]}
+- {record: M002833, module: Catalogue.SpinGroups, declarations: [Catalogue.spinCoveringMap]}
+- {record: O000866, module: Catalogue.PinGroups, declarations: [Catalogue.PinGroups]}
+- {record: M002834, module: Catalogue.PinGroups, declarations: [Catalogue.pinGroupMultiplication]}
+- {record: M002835, module: Catalogue.PinGroups, declarations: [Catalogue.pinGroupInverse]}
+- {record: M002836, module: Catalogue.PinGroups, declarations: [Catalogue.pinCoveringMap]}
+- {record: O000867, module: Catalogue.ConformalOrthogonalGroups, declarations: [Catalogue.ConformalOrthogonalGroups]}
+- {record: M002837, module: Catalogue.ConformalOrthogonalGroups, declarations: [Catalogue.conformalOrthogonalGroupMultiplication]}
+- {record: M002838, module: Catalogue.ConformalOrthogonalGroups, declarations: [Catalogue.conformalOrthogonalGroupInverse]}
+- {record: O000868, module: Catalogue.AffineGroups, declarations: [Catalogue.AffineGroups]}
+- {record: M002839, module: Catalogue.AffineGroups, declarations: [Catalogue.affineGroupMultiplication, Catalogue.LieGroups.affineLinear, Catalogue.LieGroups.affineTranslation]}
+- {record: M002840, module: Catalogue.AffineGroups, declarations: [Catalogue.affineGroupInverse, Catalogue.affineGroupInverse.numerator]}
+- {record: M002841, module: Catalogue.AffineGroups, declarations: [Catalogue.affineGroupConjugation, Catalogue.affineGroupConjugation.numerator]}
+- {record: O000869, module: Catalogue.SpecialEuclideanGroups, declarations: [Catalogue.SpecialEuclideanGroups]}
+- {record: M002842, module: Catalogue.SpecialEuclideanGroups, declarations: [Catalogue.specialEuclideanGroupMultiplication, Catalogue.affineGroupMultiplication]}
+- {record: M002843, module: Catalogue.SpecialEuclideanGroups, declarations: [Catalogue.specialEuclideanGroupInverse]}
+- {record: M002844, module: Catalogue.SpecialEuclideanGroups, declarations: [Catalogue.specialEuclideanGroupConjugation]}
+- {record: O000870, module: Catalogue.RigidMotionGroup, declarations: [Catalogue.RigidMotionGroup]}
+- {record: M002845, module: Catalogue.RigidMotionGroup, declarations: [Catalogue.rigidMotionComposition, Catalogue.affineGroupMultiplication]}
+- {record: M002846, module: Catalogue.RigidMotionGroup, declarations: [Catalogue.rigidMotionAdjointAction]}
+- {record: O000871, module: Catalogue.SimilarityGroups, declarations: [Catalogue.SimilarityGroups]}
+- {record: M002847, module: Catalogue.SimilarityGroups, declarations: [Catalogue.similarityGroupMultiplication, Catalogue.affineGroupMultiplication]}
+- {record: M002848, module: Catalogue.SimilarityGroups, declarations: [Catalogue.similarityGroupInverse, Catalogue.similarityGroupInverse.numerator]}
+- {record: O000872, module: Catalogue.BorelSubgroups, declarations: [Catalogue.BorelSubgroups]}
+- {record: M002849, module: Catalogue.BorelSubgroups, declarations: [Catalogue.borelSubgroupMultiplication, Catalogue.LieGroups.upperVariables]}
+- {record: M002850, module: Catalogue.BorelSubgroups, declarations: [Catalogue.borelSubgroupInverse, Catalogue.LieGroups.upperVariables]}
+- {record: O000873, module: Catalogue.SpecialLinearBorelSubgroups, declarations: [Catalogue.SpecialLinearBorelSubgroups]}
+- {record: M002851, module: Catalogue.SpecialLinearBorelSubgroups, declarations: [Catalogue.specialLinearBorelSubgroupMultiplication]}
+- {record: M002852, module: Catalogue.SpecialLinearBorelSubgroups, declarations: [Catalogue.specialLinearBorelSubgroupInverse]}
+- {record: O000874, module: Catalogue.UnitriangularGroups, declarations: [Catalogue.UnitriangularGroups]}
+- {record: M002853, module: Catalogue.UnitriangularGroups, declarations: [Catalogue.unitriangularGroupMultiplication, Catalogue.LieGroups.strictOfCoords, Catalogue.LieGroups.strictEntries]}
+- {record: M002854, module: Catalogue.UnitriangularGroups, declarations: [Catalogue.unitriangularGroupInverse]}
+- {record: M002855, module: Catalogue.UnitriangularGroups, declarations: [Catalogue.unitriangularGroupConjugation]}
+- {record: O000875, module: Catalogue.HeisenbergGroups, declarations: [Catalogue.HeisenbergGroups]}
+- {record: M002856, module: Catalogue.HeisenbergGroups, declarations: [Catalogue.heisenbergGroupMultiplication, Catalogue.LieGroups.heisenbergParts, Catalogue.LieGroups.heisenbergVector]}
+- {record: M002857, module: Catalogue.HeisenbergGroups, declarations: [Catalogue.heisenbergGroupInverse]}
+- {record: M002858, module: Catalogue.HeisenbergGroups, declarations: [Catalogue.heisenbergGroupConjugation]}
+- {record: M002859, module: Catalogue.HeisenbergGroups, declarations: [Catalogue.heisenbergGroupAdjointAction, Catalogue.heisenbergGroupConjugation]}
+- {record: O000876, module: Catalogue.CompactG2, declarations: [Catalogue.CompactG2]}
+- {record: M002860, module: Catalogue.CompactG2, declarations: [Catalogue.compactG2Multiplication]}
+- {record: O000877, module: Catalogue.SplitG2, declarations: [Catalogue.SplitG2]}
+- {record: M002861, module: Catalogue.SplitG2, declarations: [Catalogue.splitG2Multiplication]}
+- {record: O000878, module: Catalogue.BraidGroups, declarations: [Catalogue.BraidGroups]}
+- {record: O000879, module: Catalogue.ArtinGroups, declarations: [Catalogue.ArtinGroups, Catalogue.ArtinGroups.relations, Catalogue.LieGroups.alternatingProduct]}
+- {record: O000880, module: Catalogue.CoxeterGroups, declarations: [Catalogue.CoxeterGroups]}
+- {record: O000881, module: Catalogue.AffineWeylGroups, declarations: [Catalogue.AffineWeylGroups, Catalogue.LieGroups.affineCoxeterMatrix, Catalogue.LieGroups.affineEdge]}
+- {record: O000882, module: Catalogue.FreeGroups, declarations: [Catalogue.FreeGroups]}
+- {record: M002862, module: Catalogue.FreeGroups, declarations: [Catalogue.truncatedFreeGroupAlgebraMultiplication, Catalogue.FreeGroups.truncatedTensor, Catalogue.FreeGroups.ball, Catalogue.FreeGroups.sphere, Catalogue.FreeGroups.reduce, Catalogue.FreeGroups.push, Catalogue.FreeGroups.invLetter]}
+- {record: O000883, module: Catalogue.SpecialLinearGroupsOverTheIntegers, declarations: [Catalogue.SpecialLinearGroupsOverTheIntegers]}
+- {record: O000884, module: Catalogue.IntegralHeisenbergGroup, declarations: [Catalogue.IntegralHeisenbergGroup]}
+- {record: M002863, module: Catalogue.IntegralHeisenbergGroup, declarations: [Catalogue.truncatedIntegralHeisenbergGroupAlgebraMultiplication, Catalogue.IntegralHeisenbergGroup.truncatedTensor]}

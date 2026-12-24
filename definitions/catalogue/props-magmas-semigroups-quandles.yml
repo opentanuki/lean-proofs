@@ -1,0 +1,30 @@
+# The Lean definition of each record of the partition `magmas-semigroups-quandles` (the magmas,
+# semigroups, monoids, quandles, and racks in O000630-O000655 and their algebras): the module that
+# holds it and the full names of its declarations, with the main declaration first. The checks of
+# each module against its record are in `Catalogue.Tests`.
+- {record: O000630, module: Catalogue.FreeMagmas, declarations: [Catalogue.FreeMagmas]}
+- {record: O000631, module: Catalogue.FreeMagmaAlgebras, declarations: [Catalogue.FreeMagmaAlgebras, Catalogue.FreeMagmaAlgebras.basis, Catalogue.FreeMagmas]}
+- {record: O000632, module: Catalogue.TruncatedFreeMagmaAlgebras, declarations: [Catalogue.TruncatedFreeMagmaAlgebras, Catalogue.TruncatedFreeMagmaAlgebras.basis, Catalogue.TruncatedFreeMagmaAlgebras.tensor, Catalogue.TruncatedFreeMagmaAlgebras.word, Catalogue.TruncatedFreeMagmaAlgebras.words, Catalogue.TruncatedFreeMagmaAlgebras.levels, Catalogue.TruncatedFreeMagmaAlgebras.dim, Catalogue.FreeMagmas]}
+- {record: O000633, module: Catalogue.FreeMonoids, declarations: [Catalogue.FreeMonoids]}
+- {record: O000634, module: Catalogue.FreeMonoidAlgebras, declarations: [Catalogue.FreeMonoidAlgebras, Catalogue.FreeMonoidAlgebras.basis, Catalogue.FreeMonoids]}
+- {record: O000635, module: Catalogue.FreeSemigroups, declarations: [Catalogue.FreeSemigroups]}
+- {record: O000636, module: Catalogue.FreeSemigroupAlgebras, declarations: [Catalogue.FreeSemigroupAlgebras, Catalogue.FreeSemigroupAlgebras.basis, Catalogue.FreeSemigroups]}
+- {record: O000637, module: Catalogue.PlacticMonoids, declarations: [Catalogue.PlacticMonoids, Catalogue.PlacticMonoids.Knuth, Catalogue.PlacticMonoids.mk]}
+- {record: O000638, module: Catalogue.PlacticMonoidAlgebras, declarations: [Catalogue.PlacticMonoidAlgebras, Catalogue.PlacticMonoidAlgebras.basis, Catalogue.PlacticMonoids, Catalogue.PlacticMonoids.Knuth]}
+- {record: O000639, module: Catalogue.BicyclicMonoid, declarations: [Catalogue.BicyclicMonoid, Catalogue.BicyclicMonoid.instMul, Catalogue.BicyclicMonoid.instOne]}
+- {record: O000640, module: Catalogue.BicyclicMonoidAlgebra, declarations: [Catalogue.BicyclicMonoidAlgebra, Catalogue.BicyclicMonoidAlgebra.basis, Catalogue.BicyclicMonoid, Catalogue.BicyclicMonoid.instMul]}
+- {record: O000641, module: Catalogue.ReesMatrixSemigroups, declarations: [Catalogue.ReesMatrixSemigroups, Catalogue.ReesMatrixSemigroups.instMul]}
+- {record: O000642, module: Catalogue.ReesMatrixSemigroupAlgebras, declarations: [Catalogue.ReesMatrixSemigroupAlgebras, Catalogue.ReesMatrixSemigroupAlgebras.basis, Catalogue.ReesMatrixSemigroupAlgebras.equivFin, Catalogue.ReesMatrixSemigroups, Catalogue.ReesMatrixSemigroups.instMul]}
+- {record: O000643, module: Catalogue.RectangularBands, declarations: [Catalogue.RectangularBands, Catalogue.RectangularBands.instMul]}
+- {record: O000644, module: Catalogue.BrandtSemigroups, declarations: [Catalogue.BrandtSemigroups, Catalogue.BrandtSemigroups.instMul]}
+- {record: O000645, module: Catalogue.BrandtSemigroupAlgebras, declarations: [Catalogue.BrandtSemigroupAlgebras, Catalogue.BrandtSemigroupAlgebras.basis, Catalogue.BrandtSemigroupAlgebras.equivFin, Catalogue.BrandtSemigroups, Catalogue.BrandtSemigroups.instMul]}
+- {record: O000646, module: Catalogue.Semilattices, declarations: [Catalogue.Semilattices, Catalogue.Semilattices.instMul]}
+- {record: O000647, module: Catalogue.SemilatticeAlgebras, declarations: [Catalogue.SemilatticeAlgebras, Catalogue.SemilatticeAlgebras.basis, Catalogue.Semilattices, Catalogue.Semilattices.instMul]}
+- {record: O000648, module: Catalogue.InverseSemigroups, declarations: [Catalogue.InverseSemigroups, Catalogue.IsInverseSemigroup]}
+- {record: O000649, module: Catalogue.InverseSemigroupAlgebras, declarations: [Catalogue.InverseSemigroupAlgebras, Catalogue.InverseSemigroupAlgebras.basis, Catalogue.InverseSemigroups, Catalogue.IsInverseSemigroup]}
+- {record: O000650, module: Catalogue.DihedralQuandles, declarations: [Catalogue.DihedralQuandles, Catalogue.DihedralQuandles.instMul]}
+- {record: O000651, module: Catalogue.DihedralQuandleAlgebras, declarations: [Catalogue.DihedralQuandleAlgebras, Catalogue.DihedralQuandleAlgebras.basis, Catalogue.DihedralQuandles, Catalogue.DihedralQuandles.instMul, Catalogue.DihedralQuandles.equivFin]}
+- {record: O000652, module: Catalogue.FreeRacks, declarations: [Catalogue.FreeRacks, Catalogue.FreeRacks.instMul]}
+- {record: O000653, module: Catalogue.FreeRackAlgebras, declarations: [Catalogue.FreeRackAlgebras, Catalogue.FreeRackAlgebras.basis, Catalogue.FreeRacks, Catalogue.FreeRacks.instMul]}
+- {record: O000654, module: Catalogue.FreeQuandles, declarations: [Catalogue.FreeQuandles, Catalogue.FreeQuandles.instMul]}
+- {record: O000655, module: Catalogue.FreeQuandleAlgebras, declarations: [Catalogue.FreeQuandleAlgebras, Catalogue.FreeQuandleAlgebras.basis, Catalogue.FreeQuandles, Catalogue.FreeQuandles.instMul]}
