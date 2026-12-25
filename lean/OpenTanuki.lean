@@ -242,5 +242,6 @@ import OpenTanuki.Tensor.Substitution
 import OpenTanuki.Tensor.Sum
 import OpenTanuki.Tensor.Transform
 import OpenTanuki.Tensor.Young
+import OpenTanuki.Tensor.Additivity
 
 /-! The shared framework for proofs of catalogue results. -/
