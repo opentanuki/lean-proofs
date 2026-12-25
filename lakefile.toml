@@ -40,3 +40,10 @@ name = "Catalogue"
 srcDir = "definitions"
 globs = ["Catalogue.*"]
 moreLeanArgs = ["-DwarningAsError=true", "-DElab.async=false", "-s", "65536"]
+
+# The proofs that the catalogue's circuits compute their maps, one module per circuit written by
+# code/circuit_to_lean.py, all imported by circuits/Circuits.lean.
+[[lean_lib]]
+name = "Circuits"
+srcDir = "circuits"
+moreLeanArgs = ["-DwarningAsError=true", "-DElab.async=false", "-s", "65536"]

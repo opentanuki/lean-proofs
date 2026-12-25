@@ -1,11 +1,14 @@
 #!/usr/bin/env python3
-"""Build the framework, the results, and the tests with Lake, audit their axioms, and optionally replay them.
+"""Build the framework, the results, the tests, and the circuits with Lake, audit their axioms, and optionally replay
+them.
 
 The framework is the library OpenTanuki in lean/, the results are the library Results in results/,
-and the tests, which apply the framework's certificates to concrete tensors, are the library Tests
-in tests/. Each result lives in results/<Object>/<Result>/ with a result.yml that names the
-catalogue result and the theorems that state it. This script requires that the three root modules
-import every module and that every result directory has a valid result.yml. It then builds the
+the tests, which apply the framework's certificates to concrete tensors, are the library Tests
+in tests/, and the circuits, which prove that each circuit of the database computes its map, are the
+library Circuits in circuits/, written by code/circuit_to_lean.py. Each result lives in
+results/<Object>/<Result>/ with a result.yml that names the catalogue result and the theorems that
+state it. This script requires that the four root modules import every module and that every result
+directory has a valid result.yml. It then builds the
 libraries and writes an audit to .lake/audit/Audit.lean. The audit checks the axioms of every
 declaration in every module, and in the catalogue modules that prove statements of their own (the
 tensor rank helpers and the character data), and prints a report for each theorem named in a
@@ -25,7 +28,8 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-LIBRARIES = {"OpenTanuki": ROOT / "lean", "Results": ROOT / "results", "Tests": ROOT / "tests"}
+LIBRARIES = {"OpenTanuki": ROOT / "lean", "Results": ROOT / "results", "Tests": ROOT / "tests",
+             "Circuits": ROOT / "circuits"}
 # catalogue modules that prove statements of their own, audited with the libraries; the Catalogue library has no
 # root module that imports them, so they are listed by directory
 CATALOGUE = ROOT / "definitions"
