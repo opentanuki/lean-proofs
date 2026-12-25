@@ -1,0 +1,7 @@
+# The catalogue record of the result.
+result: R010148
+# The catalogue record of the map, which belongs to no object.
+map: M000020
+# The theorems that state the result, by full name.
+theorems:
+  - PolynomialMultiplication.R010148.main

@@ -1,0 +1,7 @@
+# The catalogue record of the result.
+result: R008035
+# The catalogue record of the object.
+object: O000346
+# The theorems that state the result, by full name.
+theorems:
+  - MotorAlgebra.R008035.main

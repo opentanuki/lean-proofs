@@ -1,0 +1,7 @@
+# The catalogue record of the result.
+result: R007083
+# The catalogue record of the object.
+object: O000013
+# The theorems that state the result, by full name.
+theorems:
+  - Pentarnions.R007083.main

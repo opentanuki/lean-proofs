@@ -1,0 +1,7 @@
+# The catalogue record of the result.
+result: R007035
+# The catalogue record of the object.
+object: O000244
+# The theorems that state the result, by full name.
+theorems:
+  - OneParametricFiliformLeibnizAlgebras.R007035.main

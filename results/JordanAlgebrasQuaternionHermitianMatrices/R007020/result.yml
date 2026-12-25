@@ -1,0 +1,7 @@
+# The catalogue record of the result.
+result: R007020
+# The catalogue record of the object.
+object: O000411
+# The theorems that state the result, by full name.
+theorems:
+  - JordanAlgebrasQuaternionHermitianMatrices.R007020.main

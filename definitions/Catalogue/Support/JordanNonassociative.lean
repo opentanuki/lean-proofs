@@ -1,11 +1,11 @@
 import Catalogue.Basic
+import Catalogue.Support.Associator
 
 /-! Definitions shared by the Jordan algebras, the axial and Norton algebras, the Jordan
 superalgebras, and the genetic algebras.
 
-* `associatorMap R A` is the associator `(x, y, z) := (xy)z - x(yz)` of an algebra `A`, and
-  `jordanTripleMap R A` is the Jordan triple product `{x, y, z} := (xy)z + x(yz) - (xz)y`, both as
-  trilinear maps.
+* `jordanTripleMap R A` is the Jordan triple product `{x, y, z} := (xy)z + x(yz) - (xz)y`, a
+  trilinear map; the associator `associatorMap R A` comes from `Catalogue.Support.Associator`.
 * `quadraticRepresentationPolynomial b` gives the coordinates of the quadratic representation
   `U_x y := 2x(xy) - (xx)y` in a basis `b` as polynomials in the coordinates of `x` and then of `y`.
   Evaluating it, and the squaring polynomials `diagonalPolynomial`, at the coordinates of
@@ -29,18 +29,6 @@ namespace Catalogue
 open OpenTanuki Finset MvPolynomial Module
 
 /-! ### Trilinear maps of an algebra -/
-
-/-- The associator `(x, y, z) := (xy)z - x(yz)` of an algebra `A` over `R`, a trilinear map. -/
-noncomputable def associatorMap (R : Type*) [CommRing R] (A : Type*) [NonUnitalNonAssocRing A]
-    [Module R A] [IsScalarTower R A A] [SMulCommClass R A A] : A →ₗ[R] A →ₗ[R] A →ₗ[R] A :=
-  (LinearMap.mul R A).compr₂ (LinearMap.mul R A) -
-    (LinearMap.llcomp R A A A).compl₁₂ (LinearMap.mul R A) (LinearMap.mul R A)
-
-/-- The value of the associator is `(xy)z - x(yz)`. -/
-@[simp] theorem associatorMap_apply (R : Type*) [CommRing R] (A : Type*) [NonUnitalNonAssocRing A]
-    [Module R A] [IsScalarTower R A A] [SMulCommClass R A A] (x y z : A) :
-    associatorMap R A x y z = x * y * z - x * (y * z) := by
-  simp [associatorMap]
 
 /-- The Jordan triple product `{x, y, z} := (xy)z + x(yz) - (xz)y` of an algebra `A` over `R`, a
 trilinear map. -/
@@ -80,16 +68,6 @@ noncomputable def quadraticRepresentationPolynomial (b : Basis (Fin d) R A) :
   let x : Fin d → MvPolynomial (Fin (d + d)) R := fun i => X (Fin.castAdd d i)
   let y : Fin d → MvPolynomial (Fin (d + d)) R := fun i => X (Fin.natAdd d i)
   fun k => 2 * tensorPolyMul T x (tensorPolyMul T x y) k - tensorPolyMul T (tensorPolyMul T x x) y k
-
-/-- The coordinates of a product are given by the structure tensor:
-`b.repr (u * v) k = ∑ i j, T i j k * b.repr u i * b.repr v j`. -/
-theorem repr_mul (b : Basis (Fin d) R A) (u v : A) (k : Fin d) :
-    b.repr (u * v) k = ∑ i, ∑ j, structureTensor b i j k * b.repr u i * b.repr v j := by
-  conv_lhs => rw [← b.sum_repr u, ← b.sum_repr v]
-  simp only [sum_mul, mul_sum, smul_mul_smul_comm, map_sum, map_smul, Finsupp.coe_finsetSum,
-    Finset.sum_apply, Finsupp.coe_smul, Pi.smul_apply, smul_eq_mul, structureTensor_apply]
-  rw [sum_comm]
-  exact sum_congr rfl fun i _ => sum_congr rfl fun j _ => by ring
 
 /-- Evaluating `tensorPolyMul` of the structure tensor at polynomials whose values are the
 coordinates of `u` and `v` gives the coordinates of `u * v`. -/

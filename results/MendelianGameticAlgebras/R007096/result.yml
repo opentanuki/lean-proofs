@@ -1,0 +1,7 @@
+# The catalogue record of the result.
+result: R007096
+# The catalogue record of the object.
+object: O000253
+# The theorems that state the result, by full name.
+theorems:
+  - MendelianGameticAlgebras.R007096.main

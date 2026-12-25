@@ -1,0 +1,21 @@
+import OpenTanuki.Algebra.NaiveBounds
+import Catalogue.FaceSemigroupAlgebrasLineArrangements
+
+/-! Over every field `F`, the commutator `x y - y x` of the face semigroup algebra `F[𝓕_c]` of an
+arrangement of `c ≥ 2` lines has tensor rank at most `(4 c + 1)²`: one product for each pair of
+basis elements of the algebra, which has dimension `4 c + 1`. -/
+
+namespace FaceSemigroupAlgebrasLineArrangements.R008085
+
+open OpenTanuki Catalogue Module
+
+/-- Over every field `F`, the commutator `x y - y x` of the face semigroup algebra `F[𝓕_c]` of an
+arrangement of `c ≥ 2` lines has tensor rank at most `(4 c + 1)²`. -/
+theorem main (c : ℕ) (hc : 2 ≤ c) (F : Type*) [Field F] :
+    bilinearRank (lineArrangementFaceCommutator c hc F) ≤ (4 * c + 1) * (4 * c + 1) := by
+  have h := bilinearRank_le_finrank_mul_finrank (lineArrangementFaceCommutator c hc F)
+  rw [finrank_eq_of_basis (Catalogue.FaceSemigroupAlgebrasLineArrangements.basis c hc F)] at h
+  rw [← Catalogue.FaceSemigroupAlgebrasLineArrangements.length_faces c]
+  exact h
+
+end FaceSemigroupAlgebrasLineArrangements.R008085

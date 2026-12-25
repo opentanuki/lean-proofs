@@ -1,0 +1,7 @@
+# The catalogue record of the result.
+result: R009028
+# The catalogue record of the object.
+object: O000221
+# The theorems that state the result, by full name.
+theorems:
+  - FiniteSemifields.R009028.main

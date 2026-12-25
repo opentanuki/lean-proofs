@@ -1,0 +1,7 @@
+# The catalogue record of the result.
+result: R007052
+# The catalogue record of the object.
+object: O000200
+# The theorems that state the result, by full name.
+theorems:
+  - SpecialLinearLieAlgebras.R007052.main

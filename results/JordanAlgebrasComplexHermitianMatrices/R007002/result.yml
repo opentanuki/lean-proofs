@@ -1,0 +1,7 @@
+# The catalogue record of the result.
+result: R007002
+# The catalogue record of the object.
+object: O000230
+# The theorems that state the result, by full name.
+theorems:
+  - JordanAlgebrasComplexHermitianMatrices.R007002.main

@@ -1,0 +1,7 @@
+# The catalogue record of the result.
+result: R010037
+# The catalogue record of the object.
+object: O000345
+# The theorems that state the result, by full name.
+theorems:
+  - ProjectiveGeometricAlgebra.R010037.main

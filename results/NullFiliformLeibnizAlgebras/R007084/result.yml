@@ -1,0 +1,7 @@
+# The catalogue record of the result.
+result: R007084
+# The catalogue record of the object.
+object: O000245
+# The theorems that state the result, by full name.
+theorems:
+  - NullFiliformLeibnizAlgebras.R007084.main

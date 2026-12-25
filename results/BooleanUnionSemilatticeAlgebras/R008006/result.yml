@@ -1,0 +1,7 @@
+# The catalogue record of the result.
+result: R008006
+# The catalogue record of the object.
+object: O000286
+# The theorems that state the result, by full name.
+theorems:
+  - BooleanUnionSemilatticeAlgebras.R008006.main

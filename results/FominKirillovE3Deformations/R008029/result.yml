@@ -1,0 +1,7 @@
+# The catalogue record of the result.
+result: R008029
+# The catalogue record of the object.
+object: O000274
+# The theorems that state the result, by full name.
+theorems:
+  - FominKirillovE3Deformations.R008029.main

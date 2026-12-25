@@ -1,4 +1,5 @@
 import Catalogue.Basic
+import Catalogue.Support.Associator
 import Mathlib.RingTheory.AlgebraTower
 import Mathlib.LinearAlgebra.Matrix.Trace
 import Mathlib.Data.Nat.Bitwise
@@ -131,20 +132,6 @@ theorem coordPow_repr (x : A) (k : ℕ) : coordPow b R (b.repr x) k = b.repr (x 
 end Unital
 
 end Coordinates
-
-/-! ### Associators -/
-
-/-- The associator `(x, y, z) ↦ (xy)z - x(yz)` of an algebra `A` over `R`, as a trilinear map. -/
-noncomputable def associatorMap (R A : Type*) [CommRing R] [NonUnitalNonAssocRing A] [Module R A]
-    [SMulCommClass R A A] [IsScalarTower R A A] : A →ₗ[R] A →ₗ[R] A →ₗ[R] A :=
-  (LinearMap.mul R A).compr₂ (LinearMap.mul R A) -
-    (LinearMap.llcomp R A A A).compl₁₂ (LinearMap.mul R A) (LinearMap.mul R A)
-
-/-- The value of the associator map is `(xy)z - x(yz)`. -/
-theorem associatorMap_apply {R A : Type*} [CommRing R] [NonUnitalNonAssocRing A] [Module R A]
-    [SMulCommClass R A A] [IsScalarTower R A A] (x y z : A) :
-    associatorMap R A x y z = x * y * z - x * (y * z) := by
-  simp [associatorMap]
 
 /-! ### Norm, trace, and inverse -/
 

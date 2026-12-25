@@ -1,0 +1,7 @@
+# The catalogue record of the result.
+result: R010001
+# The catalogue record of the object.
+object: O000127
+# The theorems that state the result, by full name.
+theorems:
+  - CliffordAlgebras.R010001.main

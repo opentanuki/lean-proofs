@@ -1,0 +1,7 @@
+# The catalogue record of the result.
+result: R008114
+# The catalogue record of the object.
+object: O000287
+# The theorems that state the result, by full name.
+theorems:
+  - CatalanMonoidAlgebras.R008114.main

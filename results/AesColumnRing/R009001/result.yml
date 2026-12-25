@@ -1,0 +1,7 @@
+# The catalogue record of the result.
+result: R009001
+# The catalogue record of the object.
+object: O000376
+# The theorems that state the result, by full name.
+theorems:
+  - AesColumnRing.R009001.main

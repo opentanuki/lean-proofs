@@ -28,6 +28,7 @@ import Tests.GroupAlgebra
 import Tests.GroupCertificates
 import Tests.MultiquadraticModel
 import Tests.MultiquadraticSpeed
+import Tests.NaiveRankPipeline
 import Tests.PermutationCertificates
 import Tests.QuasigroupCharacters
 import Tests.QuasigroupCharacters.OctonionLoopAlgebra

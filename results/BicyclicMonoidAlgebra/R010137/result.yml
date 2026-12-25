@@ -1,0 +1,7 @@
+# The catalogue record of the result.
+result: R010137
+# The catalogue record of the object.
+object: O000640
+# The theorems that state the result, by full name.
+theorems:
+  - BicyclicMonoidAlgebra.R010137.main

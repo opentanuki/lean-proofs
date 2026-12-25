@@ -1,0 +1,7 @@
+# The catalogue record of the result.
+result: R008068
+# The catalogue record of the object.
+object: O000299
+# The theorems that state the result, by full name.
+theorems:
+  - VerlindeFusionAlgebrasA1.R008068.main

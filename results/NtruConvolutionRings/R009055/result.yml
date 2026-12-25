@@ -1,0 +1,7 @@
+# The catalogue record of the result.
+result: R009055
+# The catalogue record of the object.
+object: O000384
+# The theorems that state the result, by full name.
+theorems:
+  - NtruConvolutionRings.R009055.main

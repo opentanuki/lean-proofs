@@ -7,8 +7,9 @@ in tests/. Each result lives in results/<Object>/<Result>/ with a result.yml tha
 catalogue result and the theorems that state it. This script requires that the three root modules
 import every module and that every result directory has a valid result.yml. It then builds the
 libraries and writes an audit to .lake/audit/Audit.lean. The audit checks the axioms of every
-declaration in every module and prints a report for each theorem named in a result.yml, and every
-report must list only propext, Classical.choice, and Quot.sound. With --replay the script also
+declaration in every module, and in the catalogue modules that prove statements of their own (the
+tensor rank helpers and the character data), and prints a report for each theorem named in a
+result.yml, and every report must list only propext, Classical.choice, and Quot.sound. With --replay the script also
 runs Lean's leanchecker on every library, starting from an empty environment.
 
     python3 code/check_lean.py --jobs 1 --memory 14
@@ -25,9 +26,15 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 LIBRARIES = {"OpenTanuki": ROOT / "lean", "Results": ROOT / "results", "Tests": ROOT / "tests"}
+# catalogue modules that prove statements of their own, audited with the libraries; the Catalogue library has no
+# root module that imports them, so they are listed by directory
+CATALOGUE = ROOT / "definitions"
+AUDITED_CATALOGUE = ("Catalogue/RankHelpers", "Catalogue/Properties/Characters")
 STANDARD = {"propext", "Classical.choice", "Quot.sound"}
 RESULT_ID = re.compile(r"^result:\s*(R\d{6})\s*$", re.M)
 OBJECT_ID = re.compile(r"^object:\s*(O\d{6})\s*$", re.M)
+# a result about a map that belongs to no object, such as a matrix product, names the map instead
+MAP_ID = re.compile(r"^map:\s*(M\d{6})\s*$", re.M)
 THEOREM = re.compile(r"^\s+-\s+([\w.']+)\s*$", re.M)
 
 
@@ -65,8 +72,8 @@ def result_theorems():
         if not record.exists():
             raise ValueError(f"{directory.relative_to(ROOT)} has no result.yml")
         text = record.read_text(encoding="utf-8")
-        if not RESULT_ID.search(text) or not OBJECT_ID.search(text):
-            raise ValueError(f"{record.relative_to(ROOT)} needs a result and an object identifier")
+        if not RESULT_ID.search(text) or not (OBJECT_ID.search(text) or MAP_ID.search(text)):
+            raise ValueError(f"{record.relative_to(ROOT)} needs a result and an object or map identifier")
         found = THEOREM.findall(text.split("theorems:", 1)[1]) if "theorems:" in text else []
         if not found:
             raise ValueError(f"{record.relative_to(ROOT)} names no theorems")
@@ -76,17 +83,23 @@ def result_theorems():
     return names
 
 
-def audit_source(modules, theorems):
-    listed = ", ".join("`" + m for m in sorted(modules))
+def catalogue_modules():
+    """The catalogue modules in the audited directories, as module names."""
+    return {module_name(CATALOGUE, path) for d in AUDITED_CATALOGUE for path in sorted((CATALOGUE / d).rglob("*.lean"))}
+
+
+def audit_source(modules, theorems, extra=()):
+    # one string split at run time: an array literal of thousands of names overflows the code generator
+    listed = " ".join(sorted(modules))
     reports = "\n".join(f"#print axioms {name}" for name in theorems)
-    imports = "\n".join(f"import {name}" for name in LIBRARIES)
+    imports = "\n".join(f"import {name}" for name in [*LIBRARIES, *sorted(extra)])
     return f"""{imports}
 import Lean.Util.CollectAxioms
 
 open Lean in
 set_option maxHeartbeats 8000000 in
 run_cmd do
-  let ours : Array Name := #[{listed}]
+  let ours : Std.HashSet Name := ("{listed}".splitOn " ").foldl (fun s m => s.insert m.toName) {{}}
   let h := (← getEnv).header
   let mut total : Nat := 0
   let mut modules : Nat := 0
@@ -156,11 +169,13 @@ def main():
             if missing:
                 raise ValueError(f"{name} does not import {', '.join(sorted(missing))}")
             modules |= found
+        extra = catalogue_modules()
+        modules |= extra
         theorems = result_theorems()
-        run(["lake", "build", *LIBRARIES], args.jobs, args.memory, check=True)
+        run(["lake", "build", *LIBRARIES, *sorted(extra)], args.jobs, args.memory, check=True)
         audit = ROOT / ".lake" / "audit" / "Audit.lean"
         audit.parent.mkdir(parents=True, exist_ok=True)
-        audit.write_text(audit_source(modules, theorems), encoding="utf-8")
+        audit.write_text(audit_source(modules, theorems, extra), encoding="utf-8")
         threads = [f"-j{args.jobs}"] if args.jobs else []
         result = run(["lake", "env", "lean", *threads, "-DwarningAsError=true", "-DElab.async=false", "-s", "65536",
                       str(audit)], args.jobs, args.memory, capture_output=True, text=True)

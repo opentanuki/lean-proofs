@@ -1,0 +1,7 @@
+# The catalogue record of the result.
+result: R006126
+# The catalogue record of the object.
+object: O000762
+# The theorems that state the result, by full name.
+theorems:
+  - MetacyclicGroupAlgebras.R006126.main

@@ -1,0 +1,7 @@
+# The catalogue record of the result.
+result: R007004
+# The catalogue record of the object.
+object: O000231
+# The theorems that state the result, by full name.
+theorems:
+  - HermitianJordanAlgebrasRankThree.R007004.main

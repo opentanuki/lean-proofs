@@ -1,0 +1,7 @@
+# The catalogue record of the result.
+result: R010153
+# The catalogue record of the map, which belongs to no object.
+map: M001276
+# The theorems that state the result, by full name.
+theorems:
+  - FiniteImpulseResponseFiltering.R010153.main

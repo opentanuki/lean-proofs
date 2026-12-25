@@ -1,0 +1,7 @@
+# The catalogue record of the result.
+result: R010050
+# The catalogue record of the object.
+object: O000101
+# The theorems that state the result, by full name.
+theorems:
+  - UpperTriangularMatrixAlgebras.R010050.main

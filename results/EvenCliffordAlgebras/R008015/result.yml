@@ -1,0 +1,7 @@
+# The catalogue record of the result.
+result: R008015
+# The catalogue record of the object.
+object: O000341
+# The theorems that state the result, by full name.
+theorems:
+  - EvenCliffordAlgebras.R008015.main
