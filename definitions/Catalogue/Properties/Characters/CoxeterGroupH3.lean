@@ -128,7 +128,7 @@ theorem classSum : Fintype.card CoxeterGroupH3 = 120 ∧ ∀ f : CoxeterGroupH3 
   refine Finset.sum_congr rfl fun c _ => ?_
   rw [sizes_eq, nsmul_eq_mul]
 
-/-- The permutations of the simple reflections on the `1` cosets of a subgroup. -/
+/-- The action of the simple reflections on one point. -/
 def perm0 : Fin 3 → Equiv.Perm (Fin 1) :=
   ![permOfCode 1 1 0 0 (by decide +kernel),
     permOfCode 1 1 0 0 (by decide +kernel),
@@ -145,7 +145,7 @@ def val0 : Fin 10 → GoldenInt := ![gi 1 0, gi 1 0, gi 1 0, gi 1 0, gi 1 0, gi 
 /-- The fixed points of the class representatives in the source 0. -/
 def fix0 : Fin 10 → ℕ := ![1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
 
-/-- The source 0: the permutation representation on `1` points. -/
+/-- The source 0: the trivial representation. -/
 noncomputable def src0 : CharSource CoxeterGroupH3 := permSource cs perm0 perm0_lift
 
 theorem src0_val (c : Fin 10) : (src0).character (rep c) = GoldenInt.toComplex (val0 c) := by

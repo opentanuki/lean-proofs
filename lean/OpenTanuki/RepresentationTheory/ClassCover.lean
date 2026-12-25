@@ -18,11 +18,12 @@ coded by the natural number `∑_i p(i) 2^{b i}` with `b`-bit fields (`permCode`
 reads a point's image with a shift and a remainder. Through a homomorphism `φ : G → S_n`, the
 conjugate `s y s⁻¹` of an element by a generator `s` has a code computed from the codes of `φ(s)`
 and `φ(y)` (`conjCode_permCode`). Each conjugacy class is a tree under conjugation by the
-generators, given in depth-first preorder as a stack program (`runCover`), and the program is cut
+generators, given in depth-first preorder as a stack program (`Config.run`), and the program is cut
 into chunks whose outputs are checked separately. The codes of distinct elements are told apart by
 the images `h(x)` of a few base points; the sorted values of `h` on each chunk are compared with a
 packed list, and the merged packed lists are checked to be strictly increasing, so the codes of
-the whole cover are pairwise distinct (`nodup_cover`). -/
+the whole cover are pairwise distinct (`Config.nodup_entries`), which gives the class sums
+(`Config.classSum`). -/
 
 namespace OpenTanuki.RepresentationTheory.ClassCover
 
