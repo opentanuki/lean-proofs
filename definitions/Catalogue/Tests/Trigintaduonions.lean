@@ -2,7 +2,7 @@ import Catalogue.Trigintaduonions
 import Catalogue.Tests.CayleyDicksonAlgebras
 
 /-! Checks of the trigintaduonion definitions against the records O000012, M000019, M000628,
-M000629, M000630, M000631, M000632, and M000633. The expected values come from the doubling rule
+M000629, M000630, M000631, M000632, M000633, and M003707. The expected values come from the doubling rule
 `(a, b)(c, d) := (ac - d̄b, da + bc̄)` of the records, evaluated outside Lean on nested pairs of
 integers. The products of basis elements are those of the examples in the records and associators of
 basis elements with indices at least `16`, and the coordinates checked at sample points include
@@ -156,5 +156,36 @@ example (F : Type*) [Field F] :
   rw [trigintaduonionInverse, inverse_eq, smul_mul_assoc, CayleyDicksonAlgebras.conjugation_mul, smul_smul]
   exact (congrArg (· • CayleyDicksonAlgebras.basis 5 (RatFun (2 ^ 5) F) 0)
     (inv_mul_cancel₀ (norm_ne_zero 5 F))).trans (one_smul _ _)
+
+/-! The cross product of pure trigintaduonions: `e_1 × e_2 = e_3` and `e_16 × e_1 = -e_17` over
+every commutative ring, and coordinates of its value at the imaginary parts of `x` and `y`, which
+are half the coordinates of the commutator above, at `e_7`, `e_21`, and `e_29`. -/
+
+example : pureTrigintaduonionCrossProduct R (Pi.single 0 1) (Pi.single 1 1) = Pi.single 2 1 := by
+  rw [pureTrigintaduonionCrossProduct, CayleyDicksonAlgebras.crossProduct_single]
+  funext k
+  rw [Pi.smul_apply, CayleyDicksonAlgebras.imPart_basis]
+  fin_cases k <;> simp [cdSign]
+
+example : pureTrigintaduonionCrossProduct R (Pi.single 15 1) (Pi.single 0 1) = -Pi.single 16 1 := by
+  rw [pureTrigintaduonionCrossProduct, CayleyDicksonAlgebras.crossProduct_single]
+  funext k
+  rw [Pi.smul_apply, CayleyDicksonAlgebras.imPart_basis]
+  fin_cases k <;> simp [cdSign]
+
+/-- The imaginary part of `x`. -/
+def u : Fin 31 → ℤ := ![-1, 0, 2, 3, -1, 1, 2, 3, 5, 1, 2, 4, 5, 6, 3, 4, 5, 7, 8, 4, 6, 7, 8, 10, 6, 7, 9, 10, 11, 8, 9]
+
+/-- The imaginary part of `y`. -/
+def w : Fin 31 → ℤ := ![0, 3, -1, 2, -2, 1, -3, 0, 3, -1, 2, -2, 1, -3, 0, 3, -1, 2, -2, 1, -3, 0, 3, -1, 2, -2, 1, -3, 0, 3, -1]
+
+example : pureTrigintaduonionCrossProduct ℤ u w 6 = -20 := by
+  decide +kernel
+
+example : pureTrigintaduonionCrossProduct ℤ u w 20 = -210 := by
+  decide +kernel
+
+example : pureTrigintaduonionCrossProduct ℤ u w 28 = 12 := by
+  decide +kernel
 
 end Catalogue.Tests.Trigintaduonions

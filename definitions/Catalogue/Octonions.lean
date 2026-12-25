@@ -2,13 +2,16 @@ import Catalogue.CayleyDicksonAlgebras
 
 /-! The octonions and their maps: O000010 (Octonions), M000017 (Octonion multiplication), M000616
 (Octonion squaring), M000617 (Octonion commutator), M000618 (Octonion associator), M000619 (Octonion
-conjugation), M000620 (Octonion norm), and M000621 (Octonion inverse).
+conjugation), M000620 (Octonion norm), M000621 (Octonion inverse), and M003705 (Cross product of
+pure octonions).
 
 The octonions over a commutative ring `R` are the Cayley-Dickson algebra `A_3` of
 `Catalogue.CayleyDicksonAlgebras`, with the basis `e_0, …, e_7` and `e_i e_j = s_3(i, j) e_{i ⊕ j}`,
 and their maps are those of `A_3`. Over the integers they are not associative, so they have no
 `Ring` instance; `e_0` is the identity. The squaring and norm maps are polynomials in the
-coordinates of their input, and the inverse is a rational map over a field. -/
+coordinates of their input, and the inverse is a rational map over a field. A pure octonion
+`u_1 e_1 + ⋯ + u_7 e_7` is given by its coordinates `u : Fin 7 → R`, and the cross product of two
+pure octonions is the imaginary part of their product. -/
 
 namespace Catalogue
 
@@ -56,5 +59,10 @@ the coordinates of `x` over a field `F`. -/
 noncomputable def octonionInverse (F : Type*) [Field F] :
     Fin 8 → StraightLine.Division.RatFun 8 F :=
   cayleyDicksonInverse 3 F
+
+/-- The cross product of pure octonions `u × v := Im(uv)` on their coordinates in `e_1, …, e_7`. -/
+noncomputable def pureOctonionCrossProduct (R : Type*) [CommRing R] :
+    (Fin 7 → R) →ₗ[R] (Fin 7 → R) →ₗ[R] (Fin 7 → R) :=
+  cayleyDicksonCrossProduct 3 R
 
 end Catalogue

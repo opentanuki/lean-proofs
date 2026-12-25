@@ -1,0 +1,7 @@
+# The catalogue record of the result.
+result: R010174
+# The catalogue record of the object.
+object: O000012
+# The theorems that state the result, by full name.
+theorems:
+  - Trigintaduonions.R010174.main

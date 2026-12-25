@@ -1,0 +1,7 @@
+# The catalogue record of the result.
+result: R010171
+# The catalogue record of the object.
+object: O000011
+# The theorems that state the result, by full name.
+theorems:
+  - Sedenions.R010171.main

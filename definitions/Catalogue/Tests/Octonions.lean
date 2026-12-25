@@ -2,7 +2,7 @@ import Catalogue.Octonions
 import Catalogue.Tests.CayleyDicksonAlgebras
 
 /-! Checks of the octonion definitions against the records O000010, M000017, M000616, M000617,
-M000618, M000619, M000620, and M000621. The expected values come from the doubling rule
+M000618, M000619, M000620, M000621, and M003705. The expected values come from the doubling rule
 `(a, b)(c, d) := (ac - d̄b, da + bc̄)` of the records, evaluated outside Lean on nested pairs of
 integers. The structure constants are checked in full, and the products of basis elements of the
 examples in the records. -/
@@ -110,5 +110,23 @@ example (F : Type*) [Field F] :
   rw [octonionInverse, inverse_eq, smul_mul_assoc, CayleyDicksonAlgebras.conjugation_mul, smul_smul]
   exact (congrArg (· • CayleyDicksonAlgebras.basis 3 (RatFun (2 ^ 3) F) 0)
     (inv_mul_cancel₀ (norm_ne_zero 3 F))).trans (one_smul _ _)
+
+/-! The cross product of pure octonions: `e_1 × e_2 = e_3` and `e_1 × e_1 = 0` over every
+commutative ring, and its value at the imaginary parts of `x` and `y`, which is half the imaginary
+part of their commutator above. -/
+
+example : pureOctonionCrossProduct R (Pi.single 0 1) (Pi.single 1 1) = Pi.single 2 1 := by
+  rw [pureOctonionCrossProduct, CayleyDicksonAlgebras.crossProduct_single]
+  funext k
+  rw [Pi.smul_apply, CayleyDicksonAlgebras.imPart_basis]
+  fin_cases k <;> simp [cdSign]
+
+example : pureOctonionCrossProduct R (Pi.single 0 1) (Pi.single 0 1) = 0 := by
+  rw [pureOctonionCrossProduct]
+  exact CayleyDicksonAlgebras.crossProduct_single_self 3 (0 : Fin 7)
+
+example : pureOctonionCrossProduct ℤ ![-1, 0, 2, 3, -1, 1, 2] ![0, 3, -1, 2, -2, 1, -3] =
+    ![-5, 7, -17, 5, 7, -1, 11] := by
+  decide
 
 end Catalogue.Tests.Octonions

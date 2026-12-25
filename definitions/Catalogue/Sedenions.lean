@@ -2,13 +2,16 @@ import Catalogue.CayleyDicksonAlgebras
 
 /-! The sedenions and their maps: O000011 (Sedenions), M000018 (Sedenion multiplication), M000622
 (Sedenion squaring), M000623 (Sedenion commutator), M000624 (Sedenion associator), M000625 (Sedenion
-conjugation), M000626 (Sedenion norm), and M000627 (Sedenion inverse).
+conjugation), M000626 (Sedenion norm), M000627 (Sedenion inverse), and M003706 (Cross product of
+pure sedenions).
 
 The sedenions over a commutative ring `R` are the Cayley-Dickson algebra `A_4` of
 `Catalogue.CayleyDicksonAlgebras`, with the basis `e_0, …, e_15` and
 `e_i e_j = s_4(i, j) e_{i ⊕ j}`, and their maps are those of `A_4`. Over the integers they are not
 associative, so they have no `Ring` instance; `e_0` is the identity. The squaring and norm maps are
-polynomials in the coordinates of their input, and the inverse is a rational map over a field. -/
+polynomials in the coordinates of their input, and the inverse is a rational map over a field. A
+pure sedenion `u_1 e_1 + ⋯ + u_15 e_15` is given by its coordinates `u : Fin 15 → R`, and the cross
+product of two pure sedenions is the imaginary part of their product. -/
 
 namespace Catalogue
 
@@ -56,5 +59,10 @@ the coordinates of `x` over a field `F`. -/
 noncomputable def sedenionInverse (F : Type*) [Field F] :
     Fin 16 → StraightLine.Division.RatFun 16 F :=
   cayleyDicksonInverse 4 F
+
+/-- The cross product of pure sedenions `u × v := Im(uv)` on their coordinates in `e_1, …, e_15`. -/
+noncomputable def pureSedenionCrossProduct (R : Type*) [CommRing R] :
+    (Fin 15 → R) →ₗ[R] (Fin 15 → R) →ₗ[R] (Fin 15 → R) :=
+  cayleyDicksonCrossProduct 4 R
 
 end Catalogue

@@ -1,6 +1,6 @@
 import OpenTanuki.Additivity.ExplicitPair.CoreTangent
 import OpenTanuki.Additivity.ExplicitPair.StripBounds.ImageRecurrence
-import OpenTanuki.Additivity.ExplicitPair.StripBounds.OrdinaryImageData
+import OpenTanuki.Additivity.ExplicitPair.StripBounds.SplitImageData
 
 /-!
 # The explicit pair: strip profiles closed by the recurrence of restored images
@@ -11,12 +11,12 @@ profile `p = (rank L_0, rank L_1, rank L_2)`, and write `D(p) = ∑ p_i (2 n_i -
 factors (`Tensor/FullFrozenDerivative.lean`) gives the rank bound `27` as soon as its rank exceeds
 `26 (37 - 2) + D(p)` (`le_tensorRank_genericModifiedCore_of_frozenFull`).
 
-The recurrence of restored images with ordinary pair bounds, started from the projected tangent
+The recurrence of restored images with split pair bounds, started from the projected tangent
 seed `1851 + ∏ f_i - ∏ n_i`, stays below that rank (`StripBounds/ImageRecurrence.lean`). For the
-`149` strip profiles of `ProfileCheck.ordinaryImageProfiles` its value exceeds
-`26 (37 - 2) + D(p)`, by the certificates of `StripBounds/OrdinaryImageData.lean`. Hence every
-generic modified core whose maps have one of these profiles has rank at least `27` over `F`
-(`le_tensorRank_genericModifiedCore_of_mem_ordinaryImageProfiles`).
+`615` strip profiles of `ProfileCheck.splitImageProfiles` its value exceeds `26 (37 - 2) + D(p)`,
+by the certificates of `StripBounds/SplitImageData.lean`. Hence every generic modified core whose
+maps have one of these profiles has rank at least `27` over `F`
+(`le_tensorRank_genericModifiedCore_of_mem_splitImageProfiles`).
 -/
 
 namespace OpenTanuki.Additivity.ExplicitPair.Explicit
@@ -55,17 +55,16 @@ theorem le_tensorRank_genericModifiedCore_of_frozenFull (s : Fin 2)
 
 /-- Generic modified cores of the strip profiles closed by the recurrence of restored images. Let
 `L_i` be maps over the algebraic closure `F` of `ℚ(z)` whose rank profile
-`(rank L_0, rank L_1, rank L_2)` is one of the `149` profiles of
-`ProfileCheck.ordinaryImageProfiles`. Then the generic modified core of either side with maps
-`L_i` has rank at least `27` over `F`. -/
-theorem le_tensorRank_genericModifiedCore_of_mem_ordinaryImageProfiles (s : Fin 2)
+`(rank L_0, rank L_1, rank L_2)` is one of the `615` profiles of `ProfileCheck.splitImageProfiles`.
+Then the generic modified core of either side with maps `L_i` has rank at least `27` over `F`. -/
+theorem le_tensorRank_genericModifiedCore_of_mem_splitImageProfiles (s : Fin 2)
     (L₀ : Matrix (Fin 12) (Fin 12) GenericField) (L₁ : Matrix (Fin 12) (Fin 12) GenericField)
     (L₂ : Matrix (Fin 13) (Fin 13) GenericField)
-    (h : (L₀.rank, L₁.rank, L₂.rank) ∈ ProfileCheck.ordinaryImageProfiles) :
+    (h : (L₀.rank, L₁.rank, L₂.rank) ∈ ProfileCheck.splitImageProfiles) :
     27 ≤ tensorRank (genericModifiedCore s L₀ L₁ L₂) := by
   refine le_tensorRank_genericModifiedCore_of_frozenFull s L₀ L₁ L₂ ?_
-  have hval := ProfileCheck.threshold_lt_value_of_mem_ordinaryImageProfiles h le_rfl
-  exact lt_of_lt_of_le hval (value_ordinaryImageSystem_le_rank_frozenFull s
+  have hval := ProfileCheck.threshold_lt_value_of_mem_splitImageProfiles h le_rfl
+  exact lt_of_lt_of_le hval (value_splitImageSystem_le_rank_frozenFull s
     (Params.modeMaps (S := explicitShape) L₀ L₁ L₂) le_rfl)
 
 end OpenTanuki.Additivity.ExplicitPair.Explicit

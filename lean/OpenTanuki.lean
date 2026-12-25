@@ -343,5 +343,35 @@ import OpenTanuki.Additivity.ExplicitPair.CoreSystem
 import OpenTanuki.Additivity.ExplicitPair.Specialize
 import OpenTanuki.Additivity.ExplicitPair.AgreementSystem
 import OpenTanuki.Algebra.SpecializationExplicit
+import OpenTanuki.Tensor.FullFrozenDerivative
+import OpenTanuki.Additivity.ExplicitPair.StripBounds.ImageBoxes
+import OpenTanuki.Additivity.ExplicitPair.StripBounds.RelativeFlag
+import OpenTanuki.Additivity.ExplicitPair.StripBounds.ImagePair
+import OpenTanuki.Additivity.ExplicitPair.StripBounds.ImageSpan
+import OpenTanuki.Additivity.ExplicitPair.StripBounds.SplitImageCheck
+import OpenTanuki.Additivity.ExplicitPair.StripBounds.SplitImageData
+import OpenTanuki.Additivity.ExplicitPair.StripBounds.ImageRecurrence
+import OpenTanuki.Additivity.ExplicitPair.CoreStrips
+import OpenTanuki.Algebra.BlockDeterminantal
+import OpenTanuki.Additivity.ExplicitPair.StripBounds.PairedDifference
+import OpenTanuki.Additivity.ExplicitPair.StripBounds.PairedImageTerm
+import OpenTanuki.Additivity.ExplicitPair.StripBounds.AugmentedLinear
+import OpenTanuki.Additivity.ExplicitPair.StripBounds.AugmentedCount
+import OpenTanuki.Additivity.ExplicitPair.StripBounds.AugmentedQuotient
+import OpenTanuki.Additivity.ExplicitPair.StripBounds.AugmentedSpan
+import OpenTanuki.Additivity.ExplicitPair.StripBounds.AugmentedImage
+import OpenTanuki.Additivity.ExplicitPair.StripBounds.QuotientChart
+import OpenTanuki.Additivity.ExplicitPair.StripBounds.QuotientModels
+import OpenTanuki.Additivity.ExplicitPair.StripBounds.QuotientSeeds
+import OpenTanuki.Additivity.ExplicitPair.StripBounds.SeededRecurrence
+import OpenTanuki.Additivity.ExplicitPair.StripBounds.AugmentedIndividual
+import OpenTanuki.Additivity.ExplicitPair.StripBounds.ProfileMerge
+import OpenTanuki.Additivity.ExplicitPair.StripBounds.CombinedImageCheck
+import OpenTanuki.Additivity.ExplicitPair.StripBounds.CombinedRecurrence
+import OpenTanuki.Additivity.ExplicitPair.StripBounds.CombinedImageData
+import OpenTanuki.Additivity.ExplicitPair.StripBounds.FullRecurrence
+import OpenTanuki.Additivity.ExplicitPair.StripBounds.FullImageData
+import OpenTanuki.Additivity.ExplicitPair.CoreStripsCombined
+import OpenTanuki.Additivity.ExplicitPair.Nonadditivity
 
 /-! The shared framework for proofs of catalogue results. -/

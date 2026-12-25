@@ -18,6 +18,7 @@
 - {record: M000619, module: Catalogue.Octonions, declarations: [Catalogue.octonionConjugation, Catalogue.cayleyDicksonConjugation, Catalogue.Hypercomplex.diagonalMap]}
 - {record: M000620, module: Catalogue.Octonions, declarations: [Catalogue.octonionNorm, Catalogue.cayleyDicksonNorm]}
 - {record: M000621, module: Catalogue.Octonions, declarations: [Catalogue.octonionInverse, Catalogue.cayleyDicksonInverse]}
+- {record: M003705, module: Catalogue.Octonions, declarations: [Catalogue.pureOctonionCrossProduct, Catalogue.cayleyDicksonCrossProduct, Catalogue.CayleyDicksonAlgebras.ofPure, Catalogue.CayleyDicksonAlgebras.imPart]}
 - {record: O000011, module: Catalogue.Sedenions, declarations: [Catalogue.Sedenions, Catalogue.Sedenions.basis, Catalogue.CayleyDicksonAlgebras]}
 - {record: M000018, module: Catalogue.Sedenions, declarations: [Catalogue.sedenionMultiplication, Catalogue.cayleyDicksonMultiplication]}
 - {record: M000622, module: Catalogue.Sedenions, declarations: [Catalogue.sedenionSquaring, Catalogue.cayleyDicksonSquaring]}
@@ -26,6 +27,7 @@
 - {record: M000625, module: Catalogue.Sedenions, declarations: [Catalogue.sedenionConjugation, Catalogue.cayleyDicksonConjugation, Catalogue.Hypercomplex.diagonalMap]}
 - {record: M000626, module: Catalogue.Sedenions, declarations: [Catalogue.sedenionNorm, Catalogue.cayleyDicksonNorm]}
 - {record: M000627, module: Catalogue.Sedenions, declarations: [Catalogue.sedenionInverse, Catalogue.cayleyDicksonInverse]}
+- {record: M003706, module: Catalogue.Sedenions, declarations: [Catalogue.pureSedenionCrossProduct, Catalogue.cayleyDicksonCrossProduct, Catalogue.CayleyDicksonAlgebras.ofPure, Catalogue.CayleyDicksonAlgebras.imPart]}
 - {record: O000012, module: Catalogue.Trigintaduonions, declarations: [Catalogue.Trigintaduonions, Catalogue.Trigintaduonions.basis, Catalogue.CayleyDicksonAlgebras]}
 - {record: M000019, module: Catalogue.Trigintaduonions, declarations: [Catalogue.trigintaduonionMultiplication, Catalogue.cayleyDicksonMultiplication]}
 - {record: M000628, module: Catalogue.Trigintaduonions, declarations: [Catalogue.trigintaduonionSquaring, Catalogue.cayleyDicksonSquaring]}
@@ -34,6 +36,7 @@
 - {record: M000631, module: Catalogue.Trigintaduonions, declarations: [Catalogue.trigintaduonionConjugation, Catalogue.cayleyDicksonConjugation, Catalogue.Hypercomplex.diagonalMap]}
 - {record: M000632, module: Catalogue.Trigintaduonions, declarations: [Catalogue.trigintaduonionNorm, Catalogue.cayleyDicksonNorm]}
 - {record: M000633, module: Catalogue.Trigintaduonions, declarations: [Catalogue.trigintaduonionInverse, Catalogue.cayleyDicksonInverse]}
+- {record: M003707, module: Catalogue.Trigintaduonions, declarations: [Catalogue.pureTrigintaduonionCrossProduct, Catalogue.cayleyDicksonCrossProduct, Catalogue.CayleyDicksonAlgebras.ofPure, Catalogue.CayleyDicksonAlgebras.imPart]}
 - {record: O000007, module: Catalogue.CayleyDicksonLoops, declarations: [Catalogue.CayleyDicksonLoops, Catalogue.CayleyDicksonLoops.instMul, Catalogue.CayleyDicksonLoops.instOne, Catalogue.CayleyDicksonLoops.instMulOneClass, Catalogue.cdSignUnit, Catalogue.CayleyDicksonLoops.toCayleyDickson, Catalogue.CayleyDicksonLoops.toCayleyDickson_mul, Catalogue.CayleyDicksonLoops.bijective_mul_left, Catalogue.CayleyDicksonLoops.bijective_mul_right, Catalogue.CayleyDicksonLoops.indexEquiv, Catalogue.CayleyDicksonLoops.toIndex, Catalogue.CayleyDicksonLoops.ofIndex]}
 - {record: O000008, module: Catalogue.CayleyDicksonLoopAlgebras, declarations: [Catalogue.CayleyDicksonLoopAlgebras, Catalogue.CayleyDicksonLoopAlgebras.basis, Catalogue.CayleyDicksonLoopAlgebras.tensor, Catalogue.CayleyDicksonLoopAlgebras.basis_mul_basis]}
 - {record: M000014, module: Catalogue.CayleyDicksonLoopAlgebras, declarations: [Catalogue.cayleyDicksonLoopAlgebraMultiplication]}

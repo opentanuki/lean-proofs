@@ -18,7 +18,14 @@ so it has no `Ring` instance. For `n = 1` and `n = 2` its structure tensor is th
 numbers in the basis `1, i` and of the quaternions in the basis `1, i, j, k`
 (`structureTensor_complexNumbers`, `structureTensor_quaternions`). The conjugation negates the
 coordinates of `e_1, …, e_{2^n - 1}`, and `x x̄ = x̄ x = N(x) e_0` with `N(x) := ∑ i, x_i^2`
-(`mul_conjugation`, `conjugation_mul`). -/
+(`mul_conjugation`, `conjugation_mul`).
+
+A pure element `u_1 e_1 + ⋯ + u_{2^n - 1} e_{2^n - 1}` is given by its coordinates
+`u : Fin (2^n - 1) → R`, in which `u i` is the coordinate of `e_{i + 1}`. The cross product
+`u × v := Im(uv)` of two pure elements, `cayleyDicksonCrossProduct`, defines the cross products
+of the octonions, the sedenions, and the trigintaduonions. Since every sign is `±1`
+(`cdSign_mul_self`) and distinct imaginary basis elements anticommute, the imaginary part of the
+commutator of two pure elements is twice their cross product (`imPart_commutator_ofPure`). -/
 
 namespace Catalogue
 
@@ -78,6 +85,36 @@ noncomputable def cayleyDicksonInverse (n : ℕ) (F : Type*) [Field F] :
   let x := StraightLine.Division.vars (2 ^ n) F
   fun k => (if (k : ℕ) = 0 then x k else -x k) / ∑ i, x i ^ 2
 
+/-! ### Pure elements and the cross product -/
+
+/-- The pure element `u_1 e_1 + ⋯ + u_{2^n - 1} e_{2^n - 1}` of `A_n` with coordinates `u` in
+`e_1, …, e_{2^n - 1}`, where `u i` is the coordinate of `e_{i + 1}`. -/
+def CayleyDicksonAlgebras.ofPure (n : ℕ) (R : Type*) [CommRing R] :
+    (Fin (2 ^ n - 1) → R) →ₗ[R] CayleyDicksonAlgebras n R where
+  toFun u := fun k : Fin (2 ^ n) =>
+    if h : (k : ℕ) = 0 then 0 else u ⟨k - 1, by have := k.isLt; omega⟩
+  map_add' u v := StructAlg.ext fun k => by
+    change (if h : (k : ℕ) = 0 then 0 else (u + v) _) =
+      (if h : (k : ℕ) = 0 then 0 else u _) + (if h : (k : ℕ) = 0 then 0 else v _)
+    split_ifs <;> simp
+  map_smul' c u := StructAlg.ext fun k => by
+    change (if h : (k : ℕ) = 0 then 0 else (c • u) _) = c * (if h : (k : ℕ) = 0 then 0 else u _)
+    split_ifs <;> simp
+
+/-- The imaginary part of an element of `A_n`, its coordinates in `e_1, …, e_{2^n - 1}`. -/
+def CayleyDicksonAlgebras.imPart (n : ℕ) (R : Type*) [CommRing R] :
+    CayleyDicksonAlgebras n R →ₗ[R] (Fin (2 ^ n - 1) → R) where
+  toFun x := fun i => x ⟨i + 1, by have := i.isLt; omega⟩
+  map_add' _ _ := rfl
+  map_smul' _ _ := rfl
+
+/-- The cross product `u × v := Im(uv)` of pure elements of `A_n` on their coordinates in
+`e_1, …, e_{2^n - 1}`. -/
+noncomputable def cayleyDicksonCrossProduct (n : ℕ) (R : Type*) [CommRing R] :
+    (Fin (2 ^ n - 1) → R) →ₗ[R] (Fin (2 ^ n - 1) → R) →ₗ[R] (Fin (2 ^ n - 1) → R) :=
+  ((LinearMap.mul R (CayleyDicksonAlgebras n R)).compl₁₂ (CayleyDicksonAlgebras.ofPure n R)
+    (CayleyDicksonAlgebras.ofPure n R)).compr₂ (CayleyDicksonAlgebras.imPart n R)
+
 /-! ### The signs `s_n(i, j)` -/
 
 /-- Products with `e_0` on either side have the sign `1`. -/
@@ -130,6 +167,18 @@ theorem cdSign_anticomm : ∀ (n i j : ℕ), 0 < i → 0 < j → i ≠ j → i <
       · rw [ite_eq_right hi0, ite_eq_right hj0, cdSign_anticomm n (i - 2 ^ n) (j - 2 ^ n)
           (Nat.pos_of_ne_zero hi0) (Nat.pos_of_ne_zero hj0) (by omega) (by omega) (by omega)]
         ring
+
+/-- Every sign is `1` or `-1`, so it squares to `1`. -/
+theorem cdSign_mul_self : ∀ (n i j : ℕ), cdSign n i j * cdSign n i j = 1
+  | 0, _, _ => rfl
+  | n + 1, i, j => by
+    have h₁ := cdSign_mul_self n i j
+    have h₂ := cdSign_mul_self n (j - 2 ^ n) i
+    have h₃ := cdSign_mul_self n (i - 2 ^ n) j
+    have h₄ := cdSign_mul_self n (j - 2 ^ n) (i - 2 ^ n)
+    simp only [cdSign]
+    split_ifs <;> first | linear_combination h₁ | linear_combination h₂ |
+      linear_combination h₃ | linear_combination h₄
 
 /-! ### The identity and the norm -/
 
@@ -270,6 +319,72 @@ theorem conjugation_mul (n : ℕ) {R : Type*} [CommRing R] (x : CayleyDicksonAlg
       rw [Tensor.cayleyDickson, Nat.xor_self, ite_eq_right (Ne.symm hk)]
     rw [ite_eq_right hk', mul_zero]
     simp only [hT, zero_mul, Finset.sum_const_zero]
+
+/-! ### Pure elements and the cross product -/
+
+/-- The pure element with coordinate `1` at `e_{i + 1}` and `0` elsewhere is the basis element
+`e_{i + 1}`. -/
+theorem ofPure_single (n : ℕ) {R : Type*} [CommRing R] (i : Fin (2 ^ n - 1)) :
+    ofPure n R (Pi.single i 1) = basis n R ⟨i + 1, by have := i.isLt; omega⟩ := by
+  refine StructAlg.ext fun k => ?_
+  rw [basis, StructAlg.basis_apply]
+  change (if h : (k : ℕ) = 0 then 0 else (Pi.single (M := fun _ => R) i 1) _) = _
+  simp only [Fin.ext_iff]
+  by_cases hk : (k : ℕ) = 0
+  · rw [dite_eq_left hk, ite_eq_right (by omega)]
+  · rw [dite_eq_right hk, Pi.single_apply]
+    simp only [Fin.ext_iff]
+    split_ifs <;> first | rfl | (exfalso; omega)
+
+/-- The coordinate of the imaginary part of a basis element at `e_{i + 1}`: `1` for `e_{i + 1}`
+and `0` for every other basis element, including `e_0`. -/
+theorem imPart_basis (n : ℕ) {R : Type*} [CommRing R] (a : Fin (2 ^ n)) (i : Fin (2 ^ n - 1)) :
+    imPart n R (basis n R a) i = if (a : ℕ) = i + 1 then 1 else 0 := by
+  change (basis n R a) ⟨(i : ℕ) + 1, by have := i.isLt; omega⟩ = _
+  rw [basis, StructAlg.basis_apply]
+  simp only [Fin.ext_iff]
+
+/-- The cross product of basis elements: `e_a × e_b = s_n(a, b) Im(e_{a ⊕ b})` with
+`a := i + 1` and `b := j + 1`. -/
+theorem crossProduct_single (n : ℕ) {R : Type*} [CommRing R] (i j : Fin (2 ^ n - 1)) :
+    cayleyDicksonCrossProduct n R (Pi.single i 1) (Pi.single j 1) =
+      (cdSign n (i + 1) (j + 1) : R) • imPart n R (basis n R
+        ⟨((i : ℕ) + 1) ^^^ ((j : ℕ) + 1), Nat.xor_lt_two_pow (by have := i.isLt; omega)
+          (by have := j.isLt; omega)⟩) := by
+  rw [cayleyDicksonCrossProduct, LinearMap.compr₂_apply, LinearMap.compl₁₂_apply, ofPure_single,
+    ofPure_single, LinearMap.mul_apply', basis_mul_basis, map_smul]
+
+/-- The cross product of a basis element with itself vanishes: `e_a e_a = -e_0` is real. -/
+theorem crossProduct_single_self (n : ℕ) {R : Type*} [CommRing R] (i : Fin (2 ^ n - 1)) :
+    cayleyDicksonCrossProduct n R (Pi.single i 1) (Pi.single i 1) = 0 := by
+  rw [crossProduct_single]
+  funext k
+  rw [Pi.smul_apply, imPart_basis]
+  simp
+
+/-- On pure elements the imaginary part of the commutator is twice the cross product:
+`Im(uv - vu) = 2 Im(uv)`, since `Im(vu) = -Im(uv)`. -/
+theorem imPart_commutator_ofPure (n : ℕ) {R : Type*} [CommRing R] :
+    ((cayleyDicksonCommutator n R).compl₁₂ (ofPure n R) (ofPure n R)).compr₂ (imPart n R) =
+      (2 : R) • cayleyDicksonCrossProduct n R := by
+  refine LinearMap.ext_basis (Pi.basisFun R _) (Pi.basisFun R _) fun i j => ?_
+  simp only [Pi.basisFun_apply, LinearMap.compr₂_apply, LinearMap.compl₁₂_apply,
+    LinearMap.smul_apply, cayleyDicksonCommutator, LinearMap.sub_apply, LinearMap.flip_apply,
+    LinearMap.mul_apply', ofPure_single, map_sub]
+  rw [basis_mul_basis, basis_mul_basis, crossProduct_single]
+  simp only [map_smul]
+  have hx : ((j : ℕ) + 1) ^^^ ((i : ℕ) + 1) = ((i : ℕ) + 1) ^^^ ((j : ℕ) + 1) := Nat.xor_comm _ _
+  simp only [hx]
+  by_cases hij : i = j
+  · subst hij
+    rw [sub_self]
+    funext k
+    simp [imPart_basis]
+  · have hij' : (i : ℕ) + 1 ≠ j + 1 := fun h => hij (Fin.ext (by omega))
+    rw [cdSign_anticomm n (i + 1) (j + 1) (by omega) (by omega) hij'
+      (by have := i.isLt; omega) (by have := j.isLt; omega)]
+    push_cast
+    module
 
 /-! ### The complex numbers and the quaternions -/
 

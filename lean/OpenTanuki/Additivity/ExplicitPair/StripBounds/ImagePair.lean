@@ -258,4 +258,66 @@ theorem ordinary_le_pairRank_stackRows (s : Fin 2) {i j : Fin 3} (hij : i ≠ j)
   rw [Nat.cast_add]
   exact add_le_add hΔi hΔj
 
+/-- The pivot chart of a matrix of full row rank. Let `K ⊆ L` be fields and let `P` be an `m × N`
+matrix over `L` of rank at least `m`. Then there is an invertible matrix `M` such that `M P` has
+rank at least `m` and its entries generate a field of transcendence degree at most `m (N - m)`
+over `K`. -/
+theorem exists_chart_full {K : Type*} [Field K] [Algebra K L] {m N : ℕ}
+    (P : Matrix (Fin m) (Fin N) L) (hP : m ≤ P.rank) :
+    ∃ (M : Matrix (Fin m) (Fin m) L), IsUnit M ∧ m ≤ (M * P).rank ∧
+      Algebra.trdeg K (IntermediateField.adjoin K (Set.range fun c : Fin m × Fin N =>
+        (M * P) c.1 c.2)) ≤ (m * (N - m) : ℕ) :=
+  exists_chart_of_rows (f := m) (a := 0) P hP (0 : Matrix (Fin 0) (Fin N) K) fun t => t.elim0
+
+/-- The coordinates of two distinct generic core factors, over all `53` terms, are algebraically
+independent over `ℚ`. The factors are those of side `s` in mode `i` and of side `s'` in mode `j`,
+with `(s, i) ≠ (s', j)`. -/
+theorem algebraicIndependent_factorPair {s s' : Fin 2} {i j : Fin 3} (hne : (s, i) ≠ (s', j)) :
+    AlgebraicIndependent ℚ fun c : Fin 53 × (Fin (explicitShape.n i) ⊕ Fin (explicitShape.n j)) =>
+      Sum.elim (Explicit.genericParams.x s i c.1) (Explicit.genericParams.x s' j c.1) c.2 := by
+  let g : Fin 53 × (Fin (explicitShape.n i) ⊕ Fin (explicitShape.n j)) → explicitShape.CoreVar
+    | (h, Sum.inl d) => ⟨s, i, h, d⟩
+    | (h, Sum.inr d) => ⟨s', j, h, d⟩
+  have hg : Function.Injective g := by
+    rintro ⟨h, d | d⟩ ⟨h', d' | d'⟩ e <;>
+      simp only [g, Sigma.mk.inj_iff, heq_eq_eq, true_and] at e
+    · have h1 : h = h' := congrArg Prod.fst e
+      have h2 : d = d' := congrArg Prod.snd e
+      subst h1 h2
+      rfl
+    · exact absurd (Prod.ext e.1 (by simpa using e.2.1)) hne
+    · exact absurd (Prod.ext e.1.symm (by simpa using e.2.1.symm)) hne
+    · have h1 : h = h' := congrArg Prod.fst e
+      have h2 : d = d' := congrArg Prod.snd e
+      subst h1 h2
+      rfl
+  have := Explicit.algebraicIndependent_genericParams.comp g hg
+  convert this using 1
+  funext c
+  rcases c with ⟨h, d | d⟩ <;> rfl
+
+/-- The ordinary bound for projections of two distinct generic core factors. Let `x` be the
+generic core factor of side `s` in mode `i` and `x'` that of side `s'` in mode `j`, with
+`(s, i) ≠ (s', j)`, and let `P` and `Q` be matrices over `F` with `a` and `b` rows and full row
+rank. Then the pair rank of the `P x_h` and `Q x'_h` is at least the ordinary pair test with `53`
+pairs, raw widths `n_i` and `n_j`, output widths `a` and `b` and budget
+`a (n_i - a) + b (n_j - b)`. -/
+theorem ordinary_le_pairRank_factors {s s' : Fin 2} {i j : Fin 3} (hne : (s, i) ≠ (s', j))
+    {a b : ℕ} (P : Matrix (Fin a) (Fin (explicitShape.n i)) Explicit.GenericField)
+    (Q : Matrix (Fin b) (Fin (explicitShape.n j)) Explicit.GenericField) (hP : a ≤ P.rank)
+    (hQ : b ≤ Q.rank) :
+    ordinary 53 (explicitShape.n i) (explicitShape.n j) a b
+        (a * (explicitShape.n i - a) + b * (explicitShape.n j - b)) ≤
+      pairRank (fun h => P *ᵥ Explicit.genericParams.x s i h)
+        (fun h => Q *ᵥ Explicit.genericParams.x s' j h) := by
+  have := finTrdeg_genericField
+  obtain ⟨M, hM, hMP, hΔP⟩ := exists_chart_full (K := ℚ) P hP
+  obtain ⟨M', hM', hMQ, hΔQ⟩ := exists_chart_full (K := ℚ) Q hQ
+  rw [← pairRank_mulVec_of_isUnit M M' hM hM']
+  simp only [Matrix.mulVec_mulVec]
+  refine ordinary_le_pairRank_of_rank _ _ (algebraicIndependent_factorPair hne) _ _ hMP hMQ _ ?_
+  refine (trdeg_adjoin_union_le _ _).trans ?_
+  rw [Nat.cast_add]
+  exact add_le_add hΔP hΔQ
+
 end OpenTanuki.Additivity.ExplicitPair.StripBound

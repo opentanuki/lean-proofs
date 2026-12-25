@@ -10,6 +10,30 @@ import OpenTanuki.Additivity.ExplicitPair.StripBounds.Generic
 import OpenTanuki.Additivity.ExplicitPair.StripBounds.Seeds
 import OpenTanuki.Additivity.ExplicitPair.StripBounds.PairTest
 import OpenTanuki.Additivity.ExplicitPair.StripBounds.ShiftedTest
+import OpenTanuki.Additivity.ExplicitPair.StripBounds.ImageBoxes
+import OpenTanuki.Additivity.ExplicitPair.StripBounds.RelativeFlag
+import OpenTanuki.Additivity.ExplicitPair.StripBounds.ImagePair
+import OpenTanuki.Additivity.ExplicitPair.StripBounds.ImageSpan
+import OpenTanuki.Additivity.ExplicitPair.StripBounds.SplitImageCheck
+import OpenTanuki.Additivity.ExplicitPair.StripBounds.ImageRecurrence
+import OpenTanuki.Additivity.ExplicitPair.StripBounds.SplitImageData
+import OpenTanuki.Additivity.ExplicitPair.StripBounds.QuotientChart
+import OpenTanuki.Additivity.ExplicitPair.StripBounds.QuotientModels
+import OpenTanuki.Additivity.ExplicitPair.StripBounds.QuotientSeeds
+import OpenTanuki.Additivity.ExplicitPair.StripBounds.SeededRecurrence
+import OpenTanuki.Additivity.ExplicitPair.StripBounds.PairedDifference
+import OpenTanuki.Additivity.ExplicitPair.StripBounds.PairedImageTerm
+import OpenTanuki.Additivity.ExplicitPair.StripBounds.AugmentedLinear
+import OpenTanuki.Additivity.ExplicitPair.StripBounds.AugmentedCount
+import OpenTanuki.Additivity.ExplicitPair.StripBounds.AugmentedQuotient
+import OpenTanuki.Additivity.ExplicitPair.StripBounds.AugmentedIndividual
+import OpenTanuki.Additivity.ExplicitPair.StripBounds.AugmentedSpan
+import OpenTanuki.Additivity.ExplicitPair.StripBounds.AugmentedImage
+import OpenTanuki.Additivity.ExplicitPair.StripBounds.CombinedImageCheck
+import OpenTanuki.Additivity.ExplicitPair.StripBounds.CombinedRecurrence
+import OpenTanuki.Additivity.ExplicitPair.StripBounds.CombinedImageData
+import OpenTanuki.Additivity.ExplicitPair.StripBounds.FullRecurrence
+import OpenTanuki.Additivity.ExplicitPair.StripBounds.FullImageData
 
 /-!
 # The explicit pair: lower bounds behind the strip comparisons
@@ -17,7 +41,7 @@ import OpenTanuki.Additivity.ExplicitPair.StripBounds.ShiftedTest
 The strip comparisons of `ProfileChecks/Recurrences.lean` are integer recurrences. Their base
 functions bound pair ranks from below, that is, dimensions of spans of products of projected
 factors. Their steps and seeds bound the ranks of derivatives in boxes of retained coordinates.
-The modules in `StripBounds/` prove the following parts of these bounds for the true quantities.
+The modules in `StripBounds/` prove these bounds for the true quantities, as follows.
 
 * `StripBounds/PairSpan.lean`: pair spans and pair ranks, with monotonicity, submodularity and
   concavity in the retained coordinates, and the closure of a table below a concave table.
@@ -49,9 +73,49 @@ The modules in `StripBounds/` prove the following parts of these bounds for the 
 * `StripBounds/ShiftedTest.lean`: the shifted pair test is a lower bound for pair ranks of
   shifted factors `x_h + U ξ_h` paired with `y_h + V η_h`, hence so are the pair bounds of the
   quotient boxes in the retained mode.
+* `StripBounds/ImageBoxes.lean`, `StripBounds/ImageSpan.lean`: projections of arbitrary spaces of
+  tensors and of matrices to boxes, the steps for them, prefixed coordinates, the closure of
+  tables below box projections with an exchange property, and generic coordinate flags over `ℚ`
+  after a fixed block of coordinates for spans of matrices.
+* `StripBounds/RelativeFlag.lean`: generic coordinate flags over `ℚ` after a fixed block of
+  coordinates for pair ranks.
+* `StripBounds/ImagePair.lean`: pivot charts of row spaces with rows over `ℚ`, and the ordinary
+  pair test for the retained coordinates of projected core factors and for any two distinct
+  generic core factors.
+* `StripBounds/SplitImageCheck.lean`, `StripBounds/SplitImageData.lean`: the recurrence of
+  restored images with the ordinary bound and the split bound (the ordinary test of the quotiented
+  corner plus the larger ordinary test of the two shifted blocks), its certificates and the `615`
+  strip profiles they cover.
+* `StripBounds/ImageRecurrence.lean`: a recurrence of restored images whose pair bounds are at most
+  the split bounds and whose seed is at most the projected tangent seed has value at most the rank
+  of the frozen derivative in the directions of all factors.
+* `StripBounds/QuotientChart.lean`, `StripBounds/QuotientModels.lean`,
+  `StripBounds/QuotientSeeds.lean`: quotient charts of the maps, models of the quotient factors
+  and of the partial quotient factors, and the recurrence in quotient boxes as a lower bound for
+  the tangent spaces at these factors. This covers the bottom value without a retained mode and
+  the start of every mode with any number of restored directions (`modeStart`), which contains
+  the extra starts and the retained modes.
+* `StripBounds/SeededRecurrence.lean`: the recurrence of restored images with split pair bounds
+  and the seed bound `seedBound` (the projected tangent seed, the bottom value without a retained
+  mode, and the bottom values of the starts of all modes) bounds the frozen derivative.
+* `StripBounds/PairedDifference.lean`, `StripBounds/PairedImageTerm.lean`: the two-block test
+  `pairedDifference` bounds block pair ranks, and the two-block bound `pairedImageTerm` is at most
+  the gain of a step of the recurrence of restored images.
+* `StripBounds/AugmentedLinear.lean`, `StripBounds/AugmentedCount.lean`,
+  `StripBounds/AugmentedQuotient.lean`, `StripBounds/AugmentedIndividual.lean`,
+  `StripBounds/AugmentedSpan.lean`, `StripBounds/AugmentedImage.lean`: the joint bounds `augmented`
+  are at most the gains, and so are the pair bounds `augmentedImagePair`.
+* `StripBounds/CombinedImageCheck.lean`, `StripBounds/CombinedRecurrence.lean`: certificates of the
+  recurrence of restored images for any pair bound and with seeds from quotient boxes. Every pair
+  bound below the gains (`PairBoundBelowGains`) gives a recurrence with the seed bound whose value
+  is at most the rank of the frozen derivative, and the maximum of two such pair bounds is again
+  one. The combined pair bound (the larger of the split and the two-block bounds) is one.
+* `StripBounds/CombinedImageData.lean`: the certificates with combined pair bounds of `754` strip
+  profiles, and the list of the other `266`.
+* `StripBounds/FullRecurrence.lean`, `StripBounds/FullImageData.lean`: the pair bound `imagePair`
+  and the full pair bound `fullImagePair` are below the gains, and the certificates with full pair
+  bounds of the other `266` strip profiles.
 
-The two-block and augmented tests (`pairedDifference`, `augmented`), and hence the full pair
-bound `imagePair` of the recurrence of restored images, the extra starts, and the identification
-of the projected factors of the strip boxes with the factors in these statements are outside
-these modules.
+Together, the certificates of `StripBounds/CombinedImageData.lean` and
+`StripBounds/FullImageData.lean` cover all `1020` strip profiles.
 -/

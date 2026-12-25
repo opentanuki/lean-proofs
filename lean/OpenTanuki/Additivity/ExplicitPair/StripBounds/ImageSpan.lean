@@ -1,4 +1,5 @@
 import OpenTanuki.Additivity.ExplicitPair.StripBounds.RelativeFlag
+import OpenTanuki.Algebra.AnnihilatorLocus
 
 /-!
 # Strip bounds: box projections of spaces of matrices
@@ -44,7 +45,7 @@ def boxProj {a b : ℕ} (I : Finset (Fin a)) (J : Finset (Fin b)) :
 theorem boxProj_apply {a b : ℕ} (I : Finset (Fin a)) (J : Finset (Fin b))
     (M : Matrix (Fin a) (Fin b) L) (r : Fin a) (c : Fin b) :
     boxProj I J M r c = if r ∈ I then (if c ∈ J then M r c else 0) else 0 := by
-  change (keep I * M * (keep J)ᵀ) r c = _
+  change (keep I * M * (keep J)ᵀ : Matrix (Fin a) (Fin b) L) r c = _
   rw [keep, keep, Matrix.diagonal_transpose, Matrix.mul_diagonal, Matrix.diagonal_mul]
   split_ifs <;> simp
 
@@ -64,8 +65,8 @@ theorem rowMask_boxProj {a b : ℕ} (I : Finset (Fin a)) (J : Finset (Fin b))
   ext r c
   have h1 : rowMask I (boxProj Finset.univ J M) r c = if r ∈ I then boxProj Finset.univ J M r c
       else 0 := by
-    change (Matrix.diagonal (fun i => if i ∈ I then (1 : L) else 0) * _ *
-      (1 : Matrix (Fin b) (Fin b) L)ᵀ) r c = _
+    change ((Matrix.diagonal (fun i => if i ∈ I then (1 : L) else 0) : Matrix (Fin a) (Fin a) L) *
+      boxProj Finset.univ J M * (1 : Matrix (Fin b) (Fin b) L)ᵀ) r c = _
     rw [Matrix.transpose_one, Matrix.mul_one, Matrix.diagonal_mul]
     split_ifs <;> simp
   rw [h1, boxProj_apply, boxProj_apply]
@@ -157,9 +158,9 @@ theorem finrank_boxProj_initial_concave {a b : ℕ} (S : Submodule L (Matrix (Fi
     omega
   have := finrank_map_rowMask_union_add_inter_le (S.map (boxProj Finset.univ J)) (initial a d)
     (insert ⟨d, hda⟩ (initial a (d - 1)))
-  rw [hU, hI] at this
-  simp only [← map_boxProj_eq] at this
-  rw [hex] at this
+  rw [hU, hI, ← map_boxProj_eq S (initial a (d + 1)) J, ← map_boxProj_eq S (initial a (d - 1)) J,
+    ← map_boxProj_eq S (initial a d) J, ← map_boxProj_eq S (insert ⟨d, hda⟩ (initial a (d - 1))) J,
+    hex] at this
   omega
 
 /-- Monotonicity of box projections in the retained rows. -/
@@ -171,7 +172,7 @@ theorem finrank_boxProj_mono_left {a b : ℕ} (S : Submodule L (Matrix (Fin a) (
     congr 1
     refine LinearMap.ext fun M => ?_
     ext r c
-    simp only [LinearMap.comp_apply, boxProj_apply, Finset.mem_univ, if_true]
+    simp only [LinearMap.comp_apply, boxProj_apply, Finset.mem_univ, ite_true]
     by_cases hr : r ∈ I
     · simp [hr, hII' hr]
     · simp [hr]
@@ -361,5 +362,274 @@ theorem finrank_map_boxMask_add_le_span₂ {N₀ N₁ N₂ : ℕ} (W : Submodule
     · subst ho
       simp [hx]
     · simp [ho]
+
+/-! ## Generic flags for spans of matrices -/
+
+omit [Field L] in
+/-- `appendEquiv f e` fixes the first `f` coordinates. -/
+@[simp] theorem appendEquiv_castAdd (f : ℕ) {n : ℕ} (e : Fin n ≃ Fin n) (r : Fin f) :
+    appendEquiv f e (Fin.castAdd n r) = Fin.castAdd n r := by
+  simp [appendEquiv]
+
+omit [Field L] in
+/-- `appendEquiv f e` permutes the shifted coordinates by `e`. -/
+@[simp] theorem appendEquiv_natAdd (f : ℕ) {n : ℕ} (e : Fin n ≃ Fin n) (t : Fin n) :
+    appendEquiv f e (Fin.natAdd f t) = Fin.natAdd f (e t) := by
+  simp [appendEquiv]
+
+omit [Field L] in
+/-- Permuting the rows of the lower block of a stacked matrix permutes the rows of the stack. -/
+theorem stackRows_submatrix {f n m : ℕ} (A : Matrix (Fin f) (Fin m) L)
+    (B : Matrix (Fin n) (Fin m) L) (e : Fin n ≃ Fin n) :
+    stackRows A (B.submatrix e id) = (stackRows A B).submatrix (appendEquiv f e) id := by
+  ext r c
+  refine Fin.addCases (fun r => ?_) (fun t => ?_) r <;> simp
+
+/-- A shifted coordinate set is permuted with the shift. If `e` maps the first `|I|` coordinates
+onto `I`, then `appendEquiv f e` maps `extSet f n (initial n |I|)` onto `extSet f n I`. -/
+theorem mem_extSet_appendEquiv {f n : ℕ} (e : Fin n ≃ Fin n) (I : Finset (Fin n))
+    (he : ∀ a, a ∈ initial n I.card ↔ e a ∈ I) (r : Fin (f + n)) :
+    r ∈ extSet f n (initial n I.card) ↔ appendEquiv f e r ∈ extSet f n I := by
+  refine Fin.addCases (fun r => ?_) (fun t => ?_) r
+  · simp [castAdd_mem_extSet]
+  · rw [appendEquiv_natAdd, natAdd_mem_extSet, natAdd_mem_extSet, he]
+
+/-- Generic coordinate flags after fixed coordinates, for spans of matrices. Let `A_{ij t}` be
+`n_i × n_j` matrices over `L`, for modes `i, j` of a finite set and indices `t` of a finite set,
+let `Φ_i` be `f_i × n_i` matrices over `L`, let `M_i` be matrices with `n_i` rows and rank at
+least `p_i ≤ n_i`, and let `k ⊆ L` be an infinite subfield. Then there are matrices `G_i` over
+`k` with the following properties. The first `p_i` rows of `G_i` times `M_i` have rank at least
+`p_i`. For every two distinct modes `i ≠ j`, write `Z_i` for the matrix with the rows of `Φ_i`
+followed by those of `G_i`. Then the dimension of the projection of the span of the
+`Z_i A_{ij t} Z_jᵀ` to the box of the first `f_i` rows, the first `f_j` columns and the shifts of
+sets `I` and `J` depends only on `|I|` and `|J|`. -/
+theorem exists_relative_flags_span {k : Type*} [Field k] [Infinite k] [Algebra k L]
+    {ι κ : Type*} [Fintype ι] [DecidableEq ι] [Fintype κ] {n f m p : ι → ℕ}
+    (A : (i j : ι) → κ → Matrix (Fin (n i)) (Fin (n j)) L)
+    (Φ : (i : ι) → Matrix (Fin (f i)) (Fin (n i)) L)
+    (M : (i : ι) → Matrix (Fin (n i)) (Fin (m i)) L) (hpn : ∀ i, p i ≤ n i)
+    (hM : ∀ i, p i ≤ (M i).rank) :
+    ∃ G : (i : ι) → Matrix (Fin (n i)) (Fin (n i)) k,
+      (∀ i, p i ≤ ((((G i).map (algebraMap k L)).submatrix (Fin.castLE (hpn i)) id :
+        Matrix (Fin (p i)) (Fin (n i)) L) * M i).rank) ∧
+      ∀ i j, i ≠ j → ∀ (I : Finset (Fin (n i))) (J : Finset (Fin (n j))),
+        finrank L ((Submodule.span L (Set.range fun t =>
+            stackRows (Φ i) ((G i).map (algebraMap k L)) * A i j t *
+              (stackRows (Φ j) ((G j).map (algebraMap k L)))ᵀ)).map
+            (boxProj (extSet (f i) (n i) I) (extSet (f j) (n j) J))) =
+          finrank L ((Submodule.span L (Set.range fun t =>
+            stackRows (Φ i) ((G i).map (algebraMap k L)) * A i j t *
+              (stackRows (Φ j) ((G j).map (algebraMap k L)))ᵀ)).map
+            (boxProj (extSet (f i) (n i) (initial (n i) I.card))
+              (extSet (f j) (n j) (initial (n j) J.card)))) := by
+  classical
+  let R : ((i : ι) → Matrix (Fin (n i)) (Fin (n i)) L) → (i j : ι) → Finset (Fin (n i)) →
+      Finset (Fin (n j)) → ℕ := fun G' i j I J =>
+    finrank L ((Submodule.span L (Set.range fun t =>
+      stackRows (Φ i) (G' i) * A i j t * (stackRows (Φ j) (G' j))ᵀ)).map
+        (boxProj (extSet (f i) (n i) I) (extSet (f j) (n j) J)))
+  have hRle : ∀ G' i j I J, R G' i j I J ≤ Fintype.card κ := by
+    intro G' i j I J
+    exact (Submodule.finrank_map_le _ _).trans (finrank_range_le_card (R := L) _)
+  let vals : (i j : ι) → Finset (Fin (n i)) → Finset (Fin (n j)) → Set ℕ :=
+    fun i j I J => Set.range fun G' => R G' i j I J
+  have hbdd : ∀ i j I J, BddAbove (vals i j I J) := fun i j I J =>
+    ⟨Fintype.card κ, by rintro _ ⟨G', rfl⟩; exact hRle G' i j I J⟩
+  let Mx : (i j : ι) → Finset (Fin (n i)) → Finset (Fin (n j)) → ℕ :=
+    fun i j I J => sSup (vals i j I J)
+  have hMx_mem : ∀ i j I J, Mx i j I J ∈ vals i j I J := fun i j I J =>
+    Nat.sSup_mem (Set.range_nonempty _) (hbdd i j I J)
+  have hle_Mx : ∀ G' i j I J, R G' i j I J ≤ Mx i j I J := fun G' i j I J =>
+    le_csSup (hbdd i j I J) ⟨G', rfl⟩
+  -- Polynomial matrices in the entries of generic flags.
+  let σ := (i : ι) × (Fin (n i) × Fin (n i))
+  let Zp : (i : ι) → Matrix (Fin (f i + n i)) (Fin (n i)) (MvPolynomial σ L) := fun i =>
+    Matrix.of fun r c => Fin.addCases (motive := fun _ => MvPolynomial σ L)
+      (fun r' => MvPolynomial.C (Φ i r' c)) (fun t => MvPolynomial.X ⟨i, (t, c)⟩) r
+  let Cp : (i j : ι) → Finset (Fin (n i)) → Finset (Fin (n j)) →
+      Matrix κ (Fin (f i + n i) × Fin (f j + n j)) (MvPolynomial σ L) := fun i j I J =>
+    Matrix.of fun t rc => if rc.1 ∈ extSet (f i) (n i) I then
+      (if rc.2 ∈ extSet (f j) (n j) J then
+        (Zp i * (A i j t).map MvPolynomial.C * (Zp j)ᵀ :
+          Matrix (Fin (f i + n i)) (Fin (f j + n j)) (MvPolynomial σ L)) rc.1 rc.2 else 0) else 0
+  let pt : ((i : ι) → Matrix (Fin (n i)) (Fin (n i)) L) → σ → L := fun G' c => G' c.1 c.2.1 c.2.2
+  have hZp : ∀ G' i, (Zp i).map (MvPolynomial.eval (pt G')) = stackRows (Φ i) (G' i) := by
+    intro G' i
+    ext r c
+    refine Fin.addCases (fun r => ?_) (fun t => ?_) r
+    · simp [Zp]
+    · simp [Zp, pt]
+  have hprod : ∀ G' i j t, (Zp i * (A i j t).map MvPolynomial.C * (Zp j)ᵀ).map
+      (MvPolynomial.eval (pt G')) =
+        stackRows (Φ i) (G' i) * A i j t * (stackRows (Φ j) (G' j))ᵀ := by
+    intro G' i j t
+    rw [Matrix.map_mul, Matrix.map_mul, Matrix.transpose_map, hZp, hZp]
+    congr 2
+    ext a b
+    simp
+  have hCp : ∀ G' i j I J, ((Cp i j I J).map (MvPolynomial.eval (pt G'))).rank =
+      R G' i j I J := by
+    intro G' i j I J
+    simp only [R]
+    rw [Submodule.map_span, ← Set.range_comp, ← rank_flatten_eq_finrank_span]
+    congr 1
+    ext t rc
+    simp only [Cp, Matrix.map_apply, Matrix.of_apply, Function.comp_apply, boxProj_apply]
+    split_ifs
+    · rw [← Matrix.map_apply (f := MvPolynomial.eval (pt G')), hprod]
+    · simp
+    · simp
+  have hpoly : ∀ i j I J, ∃ P : MvPolynomial σ L, P ≠ 0 ∧
+      ∀ G', MvPolynomial.eval (pt G') P ≠ 0 → Mx i j I J ≤ R G' i j I J := by
+    intro i j I J
+    obtain ⟨G', hG'⟩ := hMx_mem i j I J
+    have hrk : Mx i j I J ≤ ((Cp i j I J).map (MvPolynomial.eval (pt G'))).rank := by
+      rw [hCp]
+      exact hG'.ge
+    obtain ⟨r, c, hdet⟩ := OpenTanuki.exists_submatrix_det_ne_zero_of_le_rank _ hrk
+    refine ⟨((Cp i j I J).submatrix r c).det, fun h0 => hdet ?_, fun G'' hG'' => ?_⟩
+    · have := congrArg (MvPolynomial.eval (pt G')) h0
+      rwa [RingHom.map_det, RingHom.mapMatrix_apply, ← Matrix.submatrix_map, map_zero] at this
+    · rw [← hCp]
+      refine le_rank_of_det_submatrix_ne_zero _ r c ?_
+      rwa [RingHom.map_det, RingHom.mapMatrix_apply, ← Matrix.submatrix_map] at hG''
+  choose P hP0 hPM using hpoly
+  -- The polynomials of the rank condition on the first rows.
+  have hrank : ∀ i, ∃ Pr : MvPolynomial σ L, Pr ≠ 0 ∧ ∀ G', MvPolynomial.eval (pt G') Pr ≠ 0 →
+      p i ≤ (((G' i).submatrix (Fin.castLE (hpn i)) id : Matrix (Fin (p i)) (Fin (n i)) L) *
+        M i).rank := by
+    intro i
+    obtain ⟨r, e, hdet⟩ := OpenTanuki.exists_submatrix_det_ne_zero_of_le_rank (M i) (hM i)
+    let genMat : Matrix (Fin (p i)) (Fin (n i)) (MvPolynomial σ L) :=
+      Matrix.of fun t l => MvPolynomial.X ⟨i, (Fin.castLE (hpn i) t, l)⟩
+    have hmap : ∀ G', (genMat * (M i).map MvPolynomial.C).map (MvPolynomial.eval (pt G')) =
+        ((G' i).submatrix (Fin.castLE (hpn i)) id : Matrix (Fin (p i)) (Fin (n i)) L) * M i := by
+      intro G'
+      rw [Matrix.map_mul]
+      congr 1
+      · ext t l
+        simp [genMat, pt]
+      · ext l c
+        simp
+    refine ⟨((genMat * (M i).map MvPolynomial.C).submatrix id e).det, fun h0 => ?_,
+      fun G' hG' => ?_⟩
+    · let A₀ : Matrix (Fin (n i)) (Fin (n i)) L := Matrix.of fun a l =>
+        if h : (a : ℕ) < p i then (if l = r ⟨a, h⟩ then 1 else 0) else 0
+      let G₀ : (i' : ι) → Matrix (Fin (n i')) (Fin (n i')) L :=
+        Function.update (fun i' => (0 : Matrix (Fin (n i')) (Fin (n i')) L)) i A₀
+      have hG₀i : G₀ i = A₀ := Function.update_self _ _ _
+      have hG₀ : ((G₀ i).submatrix (Fin.castLE (hpn i)) id : Matrix (Fin (p i)) (Fin (n i)) L) *
+          M i = (M i).submatrix r id := by
+        rw [hG₀i]
+        ext t c
+        simp only [A₀, Matrix.mul_apply, Matrix.submatrix_apply, Matrix.of_apply, id,
+          Fin.val_castLE, t.2, dite_true, ite_mul, one_mul, zero_mul]
+        rw [Finset.sum_eq_single (r t)]
+        · simp
+        · intro l _ hl
+          have : l ≠ r ⟨t, t.2⟩ := by simpa using hl
+          simp [this]
+        · simp
+      have := congrArg (MvPolynomial.eval (pt G₀)) h0
+      rw [RingHom.map_det, RingHom.mapMatrix_apply, ← Matrix.submatrix_map, hmap, hG₀,
+        map_zero, Matrix.submatrix_submatrix] at this
+      exact hdet this
+    · rw [RingHom.map_det, RingHom.mapMatrix_apply, ← Matrix.submatrix_map, hmap] at hG'
+      exact le_rank_of_det_submatrix_ne_zero _ id e hG'
+  choose Pr hPr0 hPrM using hrank
+  let κ' := ((i : ι) × (j : ι) × Finset (Fin (n i)) × Finset (Fin (n j))) ⊕ ι
+  let PP : κ' → MvPolynomial σ L
+    | Sum.inl c => P c.1 c.2.1 c.2.2.1 c.2.2.2
+    | Sum.inr i => Pr i
+  obtain ⟨z, hz⟩ := exists_eval_ne_zero (k := k) Finset.univ PP (by
+    rintro (c | i) _
+    · exact hP0 _ _ _ _
+    · exact hPr0 i)
+  let G : (i : ι) → Matrix (Fin (n i)) (Fin (n i)) k := fun i a b => z ⟨i, (a, b)⟩
+  let G' : (i : ι) → Matrix (Fin (n i)) (Fin (n i)) L := fun i => (G i).map (algebraMap k L)
+  have hpt : pt G' = fun c => algebraMap k L (z c) := rfl
+  have hmax : ∀ i j I J, R G' i j I J = Mx i j I J := fun i j I J =>
+    le_antisymm (hle_Mx G' i j I J) (hPM i j I J G' (by
+      rw [hpt]
+      exact hz (Sum.inl ⟨i, j, I, J⟩) (Finset.mem_univ _)))
+  refine ⟨G, fun i => hPrM i G' (by rw [hpt]; exact hz (Sum.inr i) (Finset.mem_univ _)),
+    fun i j hij I J => ?_⟩
+  change R G' i j I J = R G' i j (initial (n i) I.card) (initial (n j) J.card)
+  rw [hmax, hmax]
+  obtain ⟨e, he⟩ := exists_equiv_initial I
+  obtain ⟨e', he'⟩ := exists_equiv_initial J
+  have hperm : ∀ G₁ G₂ : (i : ι) → Matrix (Fin (n i)) (Fin (n i)) L,
+      G₂ i = (G₁ i).submatrix e id → G₂ j = (G₁ j).submatrix e' id →
+      R G₁ i j I J = R G₂ i j (initial (n i) I.card) (initial (n j) J.card) := by
+    intro G₁ G₂ h1 h2
+    set σ₁ := appendEquiv (f i) e
+    set τ₁ := appendEquiv (f j) e'
+    have hbox : ∀ t, (boxProj (extSet (f i) (n i) (initial (n i) I.card))
+        (extSet (f j) (n j) (initial (n j) J.card)))
+          ((stackRows (Φ i) (G₁ i)).submatrix σ₁ id * A i j t *
+            ((stackRows (Φ j) (G₁ j)).submatrix τ₁ id)ᵀ) =
+        ((boxProj (extSet (f i) (n i) I) (extSet (f j) (n j) J))
+          (stackRows (Φ i) (G₁ i) * A i j t * (stackRows (Φ j) (G₁ j))ᵀ)).submatrix σ₁ τ₁ := by
+      intro t
+      ext r c
+      rw [boxProj_apply, Matrix.submatrix_apply, boxProj_apply]
+      simp only [mem_extSet_appendEquiv e I he r, mem_extSet_appendEquiv e' J he' c]
+      split_ifs <;> simp [Matrix.mul_apply, Matrix.transpose_apply]
+    have hre : ∀ C : κ → Matrix (Fin (f i + n i)) (Fin (f j + n j)) L,
+        finrank L (Submodule.span L (Set.range fun t => (C t).submatrix σ₁ τ₁)) =
+          finrank L (Submodule.span L (Set.range C)) := by
+      intro C
+      let E : Matrix (Fin (f i + n i)) (Fin (f j + n j)) L ≃ₗ[L]
+          Matrix (Fin (f i + n i)) (Fin (f j + n j)) L :=
+        Matrix.reindexLinearEquiv L L σ₁.symm τ₁.symm
+      have : (fun t => (C t).submatrix σ₁ τ₁) = E ∘ C := by
+        funext t
+        ext r c
+        simp [E]
+      rw [this, Set.range_comp]
+      rw [show (⇑E '' Set.range C) =
+          ((E : Matrix (Fin (f i + n i)) (Fin (f j + n j)) L →ₗ[L] _) '' Set.range C) from rfl,
+        ← Submodule.map_span, LinearEquiv.finrank_map_eq]
+    show finrank L ((Submodule.span L (Set.range fun t =>
+          stackRows (Φ i) (G₁ i) * A i j t * (stackRows (Φ j) (G₁ j))ᵀ)).map
+          (boxProj (extSet (f i) (n i) I) (extSet (f j) (n j) J))) =
+        finrank L ((Submodule.span L (Set.range fun t =>
+          stackRows (Φ i) (G₂ i) * A i j t * (stackRows (Φ j) (G₂ j))ᵀ)).map
+          (boxProj (extSet (f i) (n i) (initial (n i) I.card))
+            (extSet (f j) (n j) (initial (n j) J.card))))
+    rw [h1, h2, stackRows_submatrix, stackRows_submatrix, Submodule.map_span, Submodule.map_span,
+      ← Set.range_comp, ← Set.range_comp]
+    have e1 : ((boxProj (extSet (f i) (n i) (initial (n i) I.card))
+        (extSet (f j) (n j) (initial (n j) J.card))) ∘ fun t =>
+          (stackRows (Φ i) (G₁ i)).submatrix σ₁ id * A i j t *
+            ((stackRows (Φ j) (G₁ j)).submatrix τ₁ id)ᵀ) =
+        fun t => ((boxProj (extSet (f i) (n i) I) (extSet (f j) (n j) J))
+          (stackRows (Φ i) (G₁ i) * A i j t * (stackRows (Φ j) (G₁ j))ᵀ)).submatrix σ₁ τ₁ :=
+      funext hbox
+    rw [e1, hre]
+    rfl
+  have hvals : vals i j I J = vals i j (initial (n i) I.card) (initial (n j) J.card) := by
+    ext v
+    constructor
+    · rintro ⟨G₁, rfl⟩
+      refine ⟨Function.update (Function.update G₁ i ((G₁ i).submatrix e id)) j
+        ((G₁ j).submatrix e' id), (hperm G₁ _ ?_ ?_).symm⟩
+      · rw [Function.update_of_ne hij, Function.update_self]
+      · rw [Function.update_self]
+    · rintro ⟨G₂, rfl⟩
+      let G₁ := Function.update (Function.update G₂ i ((G₂ i).submatrix e.symm id)) j
+        ((G₂ j).submatrix e'.symm id)
+      have h1 : G₁ i = (G₂ i).submatrix e.symm id := by
+        simp only [G₁]
+        rw [Function.update_of_ne hij, Function.update_self]
+      have h2 : G₁ j = (G₂ j).submatrix e'.symm id := by
+        simp only [G₁]
+        rw [Function.update_self]
+      refine ⟨G₁, (hperm G₁ G₂ ?_ ?_)⟩
+      · rw [h1, Matrix.submatrix_submatrix]
+        simp
+      · rw [h2, Matrix.submatrix_submatrix]
+        simp
+  simp only [Mx, hvals]
 
 end OpenTanuki.Additivity.ExplicitPair.StripBound

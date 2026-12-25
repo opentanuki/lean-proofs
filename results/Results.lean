@@ -1992,6 +1992,11 @@ import OctavianUnitLoopAlgebra.R006051.Main
 import OctavianUnitLoopAlgebra.R006052.Main
 import OctavianUnitLoopAlgebra.R006053.Main
 import OctavianUnitLoopAlgebra.R006054.Main
+import Octonions.R010163.Main
+import Octonions.R010164.Main
+import Octonions.R010165.Main
+import Octonions.R010166.Main
+import Octonions.R010167.Main
 import OctonionsCharacteristic2.R007098.Main
 import OneParametricFiliformLeibnizAlgebras.R007034.Main
 import OneParametricFiliformLeibnizAlgebras.R007035.Main
@@ -2130,6 +2135,12 @@ import SandwichMatrixAlgebras.R010057.Main
 import SandwichMatrixAlgebras.R010058.Main
 import Se3LieAlgebra.R007060.Main
 import Se3LieAlgebra.R007061.Main
+import Sedenions.R010168.Main
+import Sedenions.R010169.Main
+import Sedenions.R010170.Main
+import Sedenions.R010171.Main
+import Sedenions.R010172.Main
+import Sedenions.R010173.Main
 import SimpleBolLoopOrder96Algebra.R006034.Main
 import SimpleBolLoopOrder96Algebra.R006035.Main
 import SimpleBolLoopOrder96Algebra.R006036.Main
@@ -2459,6 +2470,12 @@ import TotalDegreeTruncatedPolynomialAlgebras.R004057.Main
 import TotalDegreeTruncatedPolynomialAlgebras.R004062.Main
 import TotalDegreeTruncatedPolynomialAlgebras.R009071.Main
 import TotalDegreeTruncatedPolynomialAlgebras.R009072.Main
+import Trigintaduonions.R010174.Main
+import Trigintaduonions.R010175.Main
+import Trigintaduonions.R010176.Main
+import Trigintaduonions.R010177.Main
+import Trigintaduonions.R010178.Main
+import Trigintaduonions.R010179.Main
 import Trionions.R007028.Main
 import Trionions.R007029.Main
 import Trionions.R007080.Main

@@ -214,7 +214,10 @@ theorem natAdd_mem_extSet {f n : ℕ} (I : Finset (Fin n)) (t : Fin n) :
   constructor
   · rintro (h | ⟨t', ht', e⟩)
     · omega
-    · have : t' = t := Fin.ext (by have := congrArg Fin.val e; simp only [Fin.val_natAdd] at this; omega)
+    · have : t' = t := Fin.ext (by
+        have := congrArg Fin.val e
+        simp only [Fin.val_natAdd] at this
+        omega)
       rwa [← this]
   · intro h
     exact Or.inr ⟨t, h, rfl⟩
