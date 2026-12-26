@@ -373,5 +373,6 @@ import OpenTanuki.Additivity.ExplicitPair.StripBounds.FullRecurrence
 import OpenTanuki.Additivity.ExplicitPair.StripBounds.FullImageData
 import OpenTanuki.Additivity.ExplicitPair.CoreStripsCombined
 import OpenTanuki.Additivity.ExplicitPair.Nonadditivity
+import OpenTanuki.Standard.ExponentLowerBound
 
 /-! The shared framework for proofs of catalogue results. -/

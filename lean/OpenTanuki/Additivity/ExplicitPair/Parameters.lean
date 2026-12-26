@@ -23,7 +23,7 @@ For a general shape the right modes 0 and 1 may have different base widths, so t
 placement scales the core by the product `d₀ d₁` of the two determinants and multiplies each
 coordinate change by the determinant of the other mode. With this placement every factor of every
 term is an integer, and the tensors are `d₀ d₁` times the rational construction. For the explicit
-pair `d₀ = d₁ = ∏_{j ≤ 11} j!`. The integer tensors `T₁` and `T₂` of the explicit pair multiply
+pair `d₀ = d₁ = ∏_{j ≤ 11} j!`. The integer tensors `T_0` and `T_1` of the explicit pair multiply
 every factor of the rational construction by `D_* = ∏_{j ≤ 12} j!` instead, so they are `D_*³`
 times the rational tensors and `12!² · D_*` times the integral tensors.
 
@@ -248,7 +248,7 @@ theorem explicitPlacement_scale (R : Type*) [CommRing R] :
     (headQ (11 + 1) : Matrix (Fin (11 + 1)) (Fin (11 + 1)) R).det = _
   rw [headQ_det, sq]
 
-/-- The two integer tensors `T₁` and `T₂` of the explicit pair, for `s = 0` and `s = 1`, of format
+/-- The two integer tensors `T_0` and `T_1` of the explicit pair, for `s = 0` and `s = 1`, of format
 `831 × 738 × 938`. They are the rational construction with every factor of every term multiplied by
 `D_* = ∏_{j ≤ 12} j!`. Since the integral placement scales the rational construction by
 `(∏_{j ≤ 11} j!)²`, these tensors are `12!² · D_*` times the integral tensors. -/

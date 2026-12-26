@@ -26,8 +26,9 @@ With assertion 2 (`Explicit.assertion₂`), this proves the main theorem without
 (`explicitTensor_main`). Over each of `ℚ`, `ℝ` and `ℂ`, each integer tensor `T_s` has rank in
 `[2056, 2069]`, their direct sum has rank in `[4085, 4111]`, and
 `R(T_0 ⊕ T_1) ≤ 4111 < 4112 ≤ R(T_0) + R(T_1)`. In particular the tensor rank over `ℂ` is not
-additive on the pair `T_0, T_1` (`explicitTensor_not_additive`), which answers Strassen's additivity
-question in the negative.
+additive on the pair `T_0, T_1` (`explicitTensor_not_additive`). The two tensors are given by closed
+formulas with integer entries, so they form an explicit counterexample to Strassen's direct sum
+conjecture.
 -/
 
 namespace OpenTanuki.Additivity.ExplicitPair

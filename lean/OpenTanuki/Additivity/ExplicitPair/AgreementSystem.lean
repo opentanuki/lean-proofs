@@ -532,7 +532,7 @@ end Explicit
 modified core with generic core entries has rank at least `27` over the algebraic closure of
 `ℚ(z)`. Then over each of `ℚ`, `ℝ` and `ℂ`, each integer tensor `T_s` has rank in
 `[2056, 2069]`, their direct sum has rank in `[4085, 4111]`, and
-`R(T₁ ⊕ T₂) ≤ 4111 < 4112 ≤ R(T₁) + R(T₂)`. -/
+`R(T_0 ⊕ T_1) ≤ 4111 < 4112 ≤ R(T_0) + R(T_1)`. -/
 theorem explicitTensor_main_of_genericAssertion₁ (h : Explicit.GenericAssertion₁) :
     (∀ s, 2056 ≤ tensorRank (fun i j o => (explicitTensor s i j o : ℚ)) ∧
         tensorRank (fun i j o => (explicitTensor s i j o : ℚ)) ≤ 2069) ∧
