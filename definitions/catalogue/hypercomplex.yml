@@ -10,6 +10,7 @@
 - {record: M000609, module: Catalogue.CayleyDicksonAlgebras, declarations: [Catalogue.cayleyDicksonConjugation, Catalogue.Hypercomplex.diagonalMap]}
 - {record: M000610, module: Catalogue.CayleyDicksonAlgebras, declarations: [Catalogue.cayleyDicksonNorm]}
 - {record: M000611, module: Catalogue.CayleyDicksonAlgebras, declarations: [Catalogue.cayleyDicksonInverse]}
+- {record: M003708, module: Catalogue.CayleyDicksonAlgebras, declarations: [Catalogue.cayleyDicksonCrossProduct, Catalogue.CayleyDicksonAlgebras.ofPure, Catalogue.CayleyDicksonAlgebras.imPart]}
 - {record: O000010, module: Catalogue.Octonions, declarations: [Catalogue.Octonions, Catalogue.Octonions.basis, Catalogue.CayleyDicksonAlgebras]}
 - {record: M000017, module: Catalogue.Octonions, declarations: [Catalogue.octonionMultiplication, Catalogue.cayleyDicksonMultiplication]}
 - {record: M000616, module: Catalogue.Octonions, declarations: [Catalogue.octonionSquaring, Catalogue.cayleyDicksonSquaring]}

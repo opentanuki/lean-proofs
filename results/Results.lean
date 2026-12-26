@@ -103,6 +103,7 @@ import CliffordAlgebras.R010009.Main
 import CliffordAlgebras.R010010.Main
 import CliffordAlgebras.R010011.Main
 import CliffordAlgebras.R010012.Main
+import CliffordAlgebras.R010359.Main
 import CodeLoopAlgebras.R006055.Main
 import CodeLoopAlgebras.R006056.Main
 import CodeLoopAlgebras.R006057.Main
@@ -2110,6 +2111,8 @@ import QuasiassociativeMatrixMutations.R010066.Main
 import QuasiassociativeMatrixMutations.R010067.Main
 import QuaternionGroupAlgebra.R006024.Main
 import QuaternionGroupAlgebra.R006025.Main
+import Quaternions.R010180.Main
+import Quaternions.R010190.Main
 import QueerLieSuperalgebras.R007051.Main
 import RadicalSquareZeroPathAlgebras.R004851.Main
 import RadicalSquareZeroPathAlgebras.R004852.Main
@@ -2190,6 +2193,7 @@ import SpecialLinearLieAlgebras.R007059.Main
 import SpecialLinearLieAlgebras.R007092.Main
 import SplitComplexNumbers.R006026.Main
 import SplitComplexNumbers.R006027.Main
+import SplitOctonions.R010238.Main
 import SplitQuaternions.R008052.Main
 import SplitQuaternions.R008053.Main
 import SplitQuaternions.R008054.Main

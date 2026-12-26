@@ -374,5 +374,10 @@ import OpenTanuki.Additivity.ExplicitPair.StripBounds.FullImageData
 import OpenTanuki.Additivity.ExplicitPair.CoreStripsCombined
 import OpenTanuki.Additivity.ExplicitPair.Nonadditivity
 import OpenTanuki.Standard.ExponentLowerBound
+import OpenTanuki.FloatingPoint.Basic
+import OpenTanuki.FloatingPoint.Program
+import OpenTanuki.FloatingPoint.Scale
+import OpenTanuki.FloatingPoint.Analysis
+import OpenTanuki.FloatingPoint.Norm
 
 /-! The shared framework for proofs of catalogue results. -/

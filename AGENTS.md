@@ -9,13 +9,18 @@ docstrings of the modules you use before writing Lean.
 ## How contributions arrive
 
 A new result reaches this repository through the maintainers' tooling, which
-takes a single staged module, checks it on its own, allocates the result's
-identifier, places it at `results/<Object>/<Result>/` with its `result.yml`,
-registers it, builds it, and audits its axioms. Hand your module to that
-tooling rather than placing files here yourself, and leave commits, pushes, and
-every other change to the Git history to the maintainers.
+checks a single staged module on its own before it allocates the result's
+identifier. The tooling then places the module at `results/<Object>/<Result>/`
+with its `result.yml`, registers it, builds it, and audits its axioms. Hand your
+module to that tooling rather than placing files here yourself, and leave
+commits, pushes, and every other change to the Git history to the maintainers.
 
 ## What may and may not change
+
+The rules below govern contributions made through the maintainers' submission
+tooling. The maintainers themselves change the framework, the definitions, the
+build configuration, the generators, and the root import files, so these rules
+describe what a contribution may touch, not what the repository never changes.
 
 - A contribution adds exactly one result directory, written by the tooling.
   Helper lemmas belong in the result's own module, inside its namespace.
@@ -45,7 +50,7 @@ that it no longer says what the result claims. Finite checks use `decide` or
 ## Build limits
 
 Lean builds are heavy, and several run at once on shared machines. Every build
-runs through the maintainers' capped build wrapper, which allows at most three
+runs through the maintainers' capped build wrapper, which allows at most six
 builds at a time, each with two Lean threads and an address-space limit of 10 GB
 per process. Never run `lake update` or `lake clean`, and never delete anything
 under `.lake`, since that discards hours of compiled modules. The full check of
