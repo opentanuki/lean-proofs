@@ -81,7 +81,7 @@ theorem correct (R : Type*) [CommRing R] (a : Fin 4 → R) (k : Fin 4) :
     Finsupp.coe_add, Finsupp.coe_neg, Pi.sub_apply, Pi.add_apply, Pi.neg_apply, StructAlg.sub_apply,
     StructAlg.add_apply, StructAlg.neg_apply, basisAddition, structAlg_sum_smul_basis,
     StructAlg.basis_repr, StructAlg.mul_apply, structAlg_equivFun_symm_apply_apply,
-    structAlg_constr_apply]
+    structAlg_constr_apply, Pi.single_apply]
   all_goals ring
 
 end Circuits.C000221
