@@ -212,5 +212,53 @@ theorem finProdFinEquiv_pair {n m : ℕ} (i : Fin n) (j : Fin m) :
       nlinarith⟩ :=
   Fin.ext (finProdFinEquiv_apply_val _)
 
+/-- In the basis of matrix units numbered row by row, `∑ k, x k • E_k` is the matrix whose entry at
+`(i, j)` is `x (m i + j)`, with the index written as a number. -/
+theorem matrix_sum_smul_basis_rowMajor {n m : ℕ} (x : Fin (n * m) → R) :
+    ∑ k, x k • (Matrix.stdBasis R (Fin n) (Fin m)).reindex finProdFinEquiv k =
+      Matrix.of fun (i : Fin n) (j : Fin m) => x ⟨(j : ℕ) + m * i, by
+        have hi := i.isLt
+        have hj := j.isLt
+        nlinarith⟩ := by
+  rw [matrix_sum_smul_basis_reindex]
+  ext i j
+  simp only [Matrix.of_apply, finProdFinEquiv_pair]
+
+/-- Coordinate `k` of a matrix in the basis of matrix units numbered row by row is its entry in
+row `k / m` and column `k % m`. -/
+theorem matrix_basis_repr_rowMajor {n m : ℕ} (A : Matrix (Fin n) (Fin m) R) (k : Fin (n * m)) :
+    ((Matrix.stdBasis R (Fin n) (Fin m)).reindex finProdFinEquiv).repr A k = A k.divNat k.modNat := by
+  rw [matrix_basis_repr_reindex, finProdFinEquiv_symm_apply]
+
+/-! ### Linear maps given on a basis -/
+
+/-- A linear map of an algebra given by structure constants, defined on the standard basis by `f`,
+sends the element with coordinates `x` to `∑ i, x i • f i`, whose coordinate `k` is
+`∑ i, x i * f i k`. -/
+theorem structAlg_constr_apply {d : ℕ} {T : Tensor d d d R} (f : Fin d → StructAlg R T) (x : Fin d → R)
+    (k : Fin d) :
+    ((StructAlg.basis : Basis (Fin d) R (StructAlg R T)).constr R f) (StructAlg.equivFun.symm x) k =
+      ∑ i, x i * f i k := by
+  rw [Basis.constr_apply_fintype]
+  have h := StructAlg.basis_repr (R := R) (T := T)
+    (∑ i, (StructAlg.basis : Basis (Fin d) R (StructAlg R T)).equivFun (StructAlg.equivFun.symm x) i • f i) k
+  rw [← h, map_sum]
+  simp only [map_smul, Finsupp.coe_finsetSum, Finset.sum_apply, Finsupp.smul_apply, smul_eq_mul,
+    Basis.equivFun_apply, StructAlg.basis_repr]
+  rfl
+
+/-! ### Quaternion algebras -/
+
+/-- In the basis `1, i, j, k` of a quaternion algebra `ℍ[R, a, b, c]`, `∑ i, x i • e_i` is the
+quaternion with components `x`. -/
+theorem quaternionAlgebra_sum_smul_basis {a b c : R} (x : Fin 4 → R) :
+    ∑ i, x i • QuaternionAlgebra.basisOneIJK a b c i = (⟨x 0, x 1, x 2, x 3⟩ : QuaternionAlgebra R a b c) := by
+  ext <;> simp [Fin.sum_univ_four, QuaternionAlgebra.basisOneIJK]
+
+/-- The coordinates of a quaternion in the basis `1, i, j, k` are its four components. -/
+theorem quaternionAlgebra_repr {a b c : R} (q : QuaternionAlgebra R a b c) (k : Fin 4) :
+    (QuaternionAlgebra.basisOneIJK a b c).repr q k = ![q.re, q.imI, q.imJ, q.imK] k := by
+  rw [QuaternionAlgebra.coe_basisOneIJK_repr]
+
 end Circuits
 

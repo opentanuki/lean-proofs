@@ -25,6 +25,8 @@ def program (R : Type*) [CommRing R] (z : Fin 2 → R) : Fin 2 → R :=
   let o1 := -a1
   ![a0, o1]
 
+-- the evaluation of the map's structure constants takes many steps
+set_option maxHeartbeats 2000000 in
 -- one list of simp arguments serves every output, and not every output needs all of them
 set_option linter.unusedSimpArgs false in
 -- `simp` closes each output whose coordinate it evaluates to the program's expression, which may

@@ -27,8 +27,13 @@ import sys
 from fractions import Fraction
 from pathlib import Path
 
-import sympy
 import yaml
+
+try:
+    import sympy
+except ImportError:
+    # applies() needs no sympy, so that the general rules run without it
+    sympy = None
 
 ROOT = Path(__file__).resolve().parents[1]
 SUPPORT = "Circuits.Support.Algebraic"
@@ -60,9 +65,9 @@ class Family:
     parameters, the entries of its matrix, the lemmas that unfold its definition, and the denominator N of the angles
     of its cosines, or None for a map with √2 alone."""
 
-    def __init__(self, parameter, size, entry, angles, haar=False, arguments="", unfold=()):
+    def __init__(self, parameter, size, entry, angles, haar=False, arguments="", unfold=(), basis=None):
         self.parameter, self.size_of, self.entry, self.angles, self.haar = parameter, size, entry, angles, haar
-        self.arguments, self.extra = arguments, list(unfold)
+        self.arguments, self.extra, self.basis = arguments, list(unfold), basis
 
     def value(self, values):
         if self.parameter not in values:
@@ -90,7 +95,14 @@ def _dct_i(n, k, j):
 FILTERED = ["LinearMap.coe_mk", "AddHom.coe_mk", "Finset.sum_filter", "Nat.reduceLeDiff", "and_self", "and_true",
             "true_and", "and_false", "false_and"]
 
+# the lemmas that read the coordinates of an element of an algebra written in its basis
+BASIS = ["LinearMap.coe_comp", "Function.comp_apply", "LinearEquiv.coe_coe", "Module.Basis.equivFun_apply",
+         "Module.Basis.repr_sum_self"]
+
 FAMILIES = {
+    "Catalogue.discreteHartleyTransform": Family(
+        "n", lambda n: n, lambda n, k, j: ("sum", [_cos(Fraction(2 * j * k, n)), _sin(Fraction(2 * j * k, n))]),
+        lambda n: max(4, 2 * n if n % 2 else n), basis="CyclicGroupAlgebras.basis {n} ℝ"),
     "Catalogue.discreteCosineTransformI": Family(
         "n", lambda n: n, _dct_i, lambda n: 2 * (n - 1), arguments=" (by norm_num)", unfold=FILTERED),
     "Catalogue.discreteSineTransformI": Family(
@@ -142,6 +154,10 @@ def _combine(a, b, sign):
 
 
 # atoms, facts, and the substitution of facts ---------------------------------------------------------------------
+
+def _integer(n):
+    return f"({n})" if n < 0 else str(n)
+
 
 def _frac_text(q):
     return str(q.numerator) if q.denominator == 1 else f"{q.numerator} / {q.denominator}"
@@ -292,7 +308,7 @@ class System:
         target = self.chain(a)
         lemma = "cos_reduce_neg" if negative else "cos_reduce"
         statement = f"Real.cos (Real.pi * ({_frac_text(q)})) = {self._poly_text(sign * target)}"
-        proof = f"by\n      rw [{LEMMAS}.{lemma} (x := {self.multiple(a)}) {n} (by push_cast; ring)]\n      norm_num"
+        proof = f"by\n      rw [{LEMMAS}.{lemma} (x := {self.multiple(a)}) {_integer(n)} (by push_cast; ring)]\n      norm_num"
         self.substitution(name, symbol, sign * target, statement, proof, [f"a{a}"] if self._has(f"a{a}") else [])
         return symbol
 
@@ -306,7 +322,7 @@ class System:
         lemma = "sin_reduce_neg" if negative else "sin_reduce"
         angle = "0" if q == 0 else f"Real.pi * ({_frac_text(q)})"
         statement = f"Real.sin ({angle}) = {self._poly_text(sign * target)}"
-        proof = f"by\n      rw [{LEMMAS}.{lemma} (x := {self.multiple(a)}) {n} (by push_cast; ring)]\n      norm_num"
+        proof = f"by\n      rw [{LEMMAS}.{lemma} (x := {self.multiple(a)}) {_integer(n)} (by push_cast; ring)]\n      norm_num"
         self.substitution(name, symbol, sign * target, statement, proof, [f"a{a}"] if self._has(f"a{a}") else [])
         return symbol
 
@@ -346,6 +362,8 @@ class System:
         """A matrix entry, a rational number or a cosine or sine of a rational multiple of π, as an expression."""
         if isinstance(value, Fraction):
             return sympy.Rational(value.numerator, value.denominator)
+        if value[0] == "sum":
+            return sum((self.entry(item) for item in value[1]), sympy.Integer(0))
         kind, q = value
         return self.cosine(q) if kind == "cos" else self.sine(q)
 
@@ -475,7 +493,11 @@ def applies(db, record, directory):
     whose Lean definition the rule reads, such as a cosine transform with rational coefficients at small sizes."""
     if record.get("format", "circuit-text") != "circuit-text":
         return False
-    program = db.checker.parse((Path(directory) / record["file"]).read_text(encoding="utf-8"))
+    try:
+        program = db.checker.parse((Path(directory) / record["file"]).read_text(encoding="utf-8"))
+    except (OSError, db.checker.CircuitError):
+        # the general rules report a file that does not parse
+        return False
     if getattr(program, "algebraic", None):
         return True
     mapping = db.find("map", db.find("algorithm", record["algorithm"])["map"])
@@ -555,13 +577,15 @@ class Proof:
             raise error(f"{key}: the rule for algebraic constants has no reading of {self.decl}, the Lean definition of "
                         f"{mapping['id']}")
         self.family = FAMILIES[self.decl]
-        self.parameter = self.family.value(values)
-        self.size = self.family.size_of(self.parameter)
-        if len(program.inputs) != 1 or len(program.input_names()) != self.size or len(program.outputs) != self.size:
-            raise error(f"{key}: the program has the shape {[len(g) for g in program.inputs]} → "
-                        f"{len(program.outputs)}, and {mapping['id']} maps {self.size} coordinates to {self.size}")
-        self.system = System(self.family.angles(self.parameter), self.family.haar)
         try:
+            self.parameter = self.family.value(values)
+            self.size = self.family.size_of(self.parameter)
+            if len(program.inputs) != 1 or len(program.input_names()) != self.size or \
+                    len(program.outputs) != self.size:
+                raise AlgebraicError(f"the program has the shape {[len(g) for g in program.inputs]} → "
+                                     f"{len(program.outputs)}, and {mapping['id']} maps {self.size} coordinates to "
+                                     f"{self.size}")
+            self.system = System(self.family.angles(self.parameter), self.family.haar)
             self.rows = self.matrix()
             self.constants = self.instantiate()
         except AlgebraicError as failure:
@@ -618,10 +642,14 @@ class Proof:
         return out
 
     def poly_in_constants(self, value):
+        """The Lean text of a polynomial in earlier constants. The factors of each term and the terms follow the order
+        in which the circuit file declares the constants, since the variable numbers of the constants depend on the
+        circuits that the process has read before."""
+        position = {c.index: k for k, c in enumerate(self.program.algebraic.values())}
         names = {c.index: lean_name(n) for n, c in self.program.algebraic.items()}
         terms = []
-        for m, c in sorted(value.items()):
-            factors = [names[i] for i in m]
+        for m, c in sorted(value.items(), key=lambda t: sorted(position[i] for i in t[0])):
+            factors = [names[i] for i in sorted(m, key=position.get)]
             if abs(c) != 1 or not factors:
                 factors.insert(0, _coefficient(abs(c)))
             term = " * ".join(factors)
@@ -689,6 +717,10 @@ class Proof:
             f"than editing this file. -/"))
         lines += ["", f"namespace Circuits.{key}", "", "open Catalogue", ""]
         names = ", ".join(f"`{x}`" for x in inputs[:3]) + (", ..." if len(inputs) > 3 else "")
+        used = {name for line in program.lines for name in line.operands()} | set(program.outputs)
+        if any(name not in used for name in program.constants):
+            lines.append("-- a constant that only defines later constants stays, as the circuit file declares it")
+            lines.append("set_option linter.unusedVariables false in")
         lines.append(wrap_doc(
             f"/-- The straight-line program of the circuit over the real numbers. The inputs {names} are the "
             f"entries of `x`, each algebraic constant holds its real value, and each further `let` is one line of the "
@@ -706,17 +738,25 @@ class Proof:
                   "set_option linter.unusedSimpArgs false in",
                   "-- `ring_nf` closes an output whose two sides agree once their angles take one form",
                   "set_option linter.unusedTactic false in", "set_option linter.unreachableTactic false in"]
+        argument, reading = "x", f"a real sequence of length {n}"
+        if self.family.basis:
+            basis = self.family.basis.format(n=self.parameter)
+            argument = f"(∑ i, x i • {basis} i)"
+            reading = f"the coordinates of an element in the basis `{basis}`"
         lines.append(wrap_doc(
-            f"/-- Let `x` in `Fin {n} → ℝ` be a real sequence of length {n}. Then output `k` of `program x` is "
-            f"coordinate `k` of `{application} x`. -/"))
+            f"/-- Let `x` in `Fin {n} → ℝ` be {reading}. Then output `k` of `program x` is coordinate `k` of "
+            f"`{application}` at {'that element' if self.family.basis else '`x`'}. -/"))
         lines.append(f"theorem correct (x : Fin {n} → ℝ) (k : Fin {n}) :")
-        lines.append(f"    program x k = {application} x k := by")
+        lines.append(wrap(f"    program x k = {application} {argument} k := by", 6))
         lines += self.haves()
         for fact in facts:
             lines += fact.lines()
         lines.append("  simp only [program]")
         lines.append("  fin_cases k")
         lines.append("  all_goals simp only [Fin.zero_eta, Fin.mk_one, Fin.reduceFinMk, Fin.isValue, Matrix.cons_val]")
+        if self.family.basis:
+            # the coordinates of the element are read before the sums of the matrix product are expanded
+            lines.append(wrap_list("  all_goals conv_rhs => simp only [", [self.decl, *BASIS], "]", 4))
         lines.append(wrap_list("  all_goals conv_rhs => simp only [", self.unfold(), "]", 4))
         lines += closings
         lines += ["", f"end Circuits.{key}", ""]
@@ -738,7 +778,8 @@ class Proof:
                     *logs, *INDICES]
         if self.size not in SUMS:
             raise self.error(f"{self.key}: the rule reads matrices of size at most 8")
-        return [self.decl, *MATRIX, *self.family.extra, SUMS[self.size], *INDICES]
+        extra = [] if self.family.basis else [self.decl, *self.family.extra]
+        return [*extra, *MATRIX, SUMS[self.size], *INDICES]
 
 
 def wrap_doc(text):
@@ -774,6 +815,8 @@ def module_text(db, record, directory, error=AlgebraicError):
     """The Lean module of one circuit record whose program has algebraic constants, with db a database of
     code/circuit_to_lean.py."""
     directory = Path(directory)
+    if sympy is None:
+        raise error(f"{record['id']}: the rule for algebraic constants needs the Python package sympy")
     checker = db.checker
     program = checker.parse((directory / record["file"]).read_text(encoding="utf-8"))
     algorithm = db.find("algorithm", record["algorithm"])

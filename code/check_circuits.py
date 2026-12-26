@@ -8,7 +8,10 @@ script reads that definition back from the module source and prints it as circui
 `let` that reads coordinate j of an input vector becomes a name of an input line, a `let` with a
 type ascription becomes a constant line, the final vector becomes the output line, and every other
 `let` becomes one assignment. Coefficients written with inverses `⅟p` become fractions in their one
-spelling of the circuit-text format, and `x * y + w` becomes `fma(x, y, w)`.
+spelling of the circuit-text format, and `x * y + w` becomes `fma(x, y, w)`. A real constant of a
+module for a circuit with algebraic constants, `constant c = root(p, a)`, is compared by its name
+and by its value: the value of the module's expression, such as `Real.cos (Real.pi / 8)`, must lie
+at the approximation a, and p must vanish there.
 
 The printed text must equal the circuit file once comments, blank lines, and spaces are removed,
 and the names must agree after `«name»` becomes `name`. The script shares no code with
@@ -21,6 +24,7 @@ differs from its circuit file, or when a module belongs to no circuit.
 """
 
 import argparse
+import math
 import re
 import sys
 from fractions import Fraction
@@ -53,9 +57,122 @@ def text_tokens(line):
     return out
 
 
+# the values of the real constants of the last module read, by name, which compare checks against the circuit file
+REAL_VALUES = {}
+ROOTS = {}
+
+
 def circuit_lines(text):
-    """The lines of a circuit file without comments and blank lines, each as its list of tokens."""
-    return [text_tokens(line) for line in text.split("\n") if line.strip() and not line.strip().startswith("#")]
+    """The lines of a circuit file without comments and blank lines, each as its list of tokens. An algebraic
+    constant, `constant c = root(p, a)`, reads as `constant c = real`, as the module prints it, and its polynomial
+    and approximation are kept in ROOTS for compare."""
+    out = []
+    ROOTS.clear()
+    for line in text.split("\n"):
+        if not line.strip() or line.strip().startswith("#"):
+            continue
+        algebraic = re.fullmatch(r"constant\s+(\w+)\s*=\s*root\((.*),\s*([-0-9.eE]+)\)\s*", line.strip())
+        if algebraic:
+            ROOTS[algebraic[1]] = (algebraic[2], float(algebraic[3]))
+        out.append(text_tokens(f"constant {algebraic[1]} = real" if algebraic else line))
+    return out
+
+
+REAL_TOKEN = re.compile(r"\s*(?:(Real\.cos|Real\.sin|Real\.sqrt|Real\.pi|π)|([A-Za-z_][\w']*)|(\d+(?:\.\d+)?)|(⁻¹)|(\S))")
+
+
+def real_value(text, names):
+    """The value of a Lean expression for a real constant: numerals, earlier constants, `Real.pi`, `Real.cos`,
+    `Real.sin`, `Real.sqrt`, `+`, `-`, `*`, `/`, `^`, `⁻¹`, and parentheses."""
+    tokens, position = [], 0
+    while position < len(text):
+        found = REAL_TOKEN.match(text, position)
+        if not found or found.end() == position:
+            break
+        tokens.append(next((i, g) for i, g in enumerate(found.groups()) if g is not None))
+        position = found.end()
+    k = [0]
+
+    def peek():
+        return tokens[k[0]] if k[0] < len(tokens) else (None, None)
+
+    def take():
+        k[0] += 1
+        return tokens[k[0] - 1]
+
+    def atom():
+        kind, value = take()
+        if kind == 0:
+            if value in ("Real.pi", "π"):
+                return math.pi
+            argument = atom()
+            return {"Real.cos": math.cos, "Real.sin": math.sin, "Real.sqrt": math.sqrt}[value](argument)
+        if kind == 1:
+            if value not in names:
+                raise Mismatch(f"the real constant uses the unknown name {value}")
+            return names[value]
+        if kind == 2:
+            return float(value)
+        if value == "(":
+            v = expression()
+            if take() != (4, ")"):
+                raise Mismatch("unbalanced parentheses in a real constant")
+            return v
+        if value == "-":
+            return -atom()
+        raise Mismatch(f"cannot read the real constant {text!r}")
+
+    def power():
+        v = atom()
+        while True:
+            if peek() == (3, "⁻¹"):
+                take()
+                v = 1 / v
+            elif peek() == (4, "^"):
+                take()
+                v = v ** atom()
+            else:
+                return v
+
+    def product():
+        v = power()
+        while peek() in ((4, "*"), (4, "/")):
+            op = take()[1]
+            w = power()
+            v = v * w if op == "*" else v / w
+        return v
+
+    def expression():
+        v = -product() if peek() == (4, "-") and take() else product()
+        while peek() in ((4, "+"), (4, "-")):
+            op = take()[1]
+            w = product()
+            v = v + w if op == "+" else v - w
+        return v
+
+    value = expression()
+    if k[0] != len(tokens):
+        raise Mismatch(f"cannot read the real constant {text!r}")
+    return value
+
+
+def check_real_constants():
+    """Each real constant of the module lies at the approximation of the circuit file's algebraic constant, and its
+    polynomial, with the earlier constants at their values, vanishes there."""
+    for name, (poly, approximation) in ROOTS.items():
+        if name not in REAL_VALUES:
+            raise Mismatch(f"the module has no real constant {name}")
+        value = REAL_VALUES[name]
+        if abs(value - approximation) > 1e-9 * max(1.0, abs(approximation)):
+            raise Mismatch(f"the constant {name} is {value} in the module and about {approximation} in the circuit file")
+        names = dict(REAL_VALUES)
+        expression = poly.replace("^", "**")
+        try:
+            residual = eval(expression, {"__builtins__": {}}, names)
+        except Exception as error:
+            raise Mismatch(f"cannot evaluate the polynomial of the constant {name}: {error}") from None
+        if abs(residual) > 1e-8:
+            raise Mismatch(f"the polynomial of the constant {name} does not vanish at its value in the module")
 
 
 def lean_tokens(text):
@@ -118,6 +235,10 @@ def product_of(factors):
         else:
             raise Mismatch(f"unexpected {value!r} in a product")
         k += 1
+        # a division by a positive integer, as the modules over the real numbers write a coefficient 1/q
+        while k + 1 < len(factors) and factors[k] == ("op", "/") and factors[k + 1][0] == "int":
+            coefficient /= factors[k + 1][1]
+            k += 2
         if k < len(factors):
             if factors[k] != ("op", "*"):
                 raise Mismatch(f"expected * in a product, found {factors[k][1]!r}")
@@ -173,8 +294,8 @@ def assignment_text(name, expression):
 
 def program_text(source):
     """The circuit text of the `program` definition in a module's source."""
-    found = re.search(r"^def program (?P<binders>.*?):\s*Fin (?:\d+|\([^()]*\)) → \w+ :=\n(?P<body>(?:  [^\n]*\n)+)",
-                      source, re.M | re.S)
+    found = re.search(r"^(?:noncomputable )?def program (?P<binders>.*?):\s*Fin (?:\d+|\([^()]*\)) → \w+ :=\n"
+                      r"(?P<body>(?:  [^\n]*\n)+)", source, re.M | re.S)
     if not found:
         raise Mismatch("the module has no definition `program`")
     vectors = re.findall(r"\(([\w ]+) : Fin (\d+) → \w+\)", found["binders"])
@@ -185,6 +306,8 @@ def program_text(source):
     statements = [re.sub(r"\s*\n\s+", " ", s.strip()) for s in statements]
     inputs = {v: [] for v, _ in order}
     constants, assignments = [], []
+    reals = REAL_VALUES
+    reals.clear()
     for statement in statements[:-1]:
         let = re.fullmatch(r"let (?:«([^»]+)»|(\S+))(?: : (\w+))? := (.+)", statement)
         if not let:
@@ -199,10 +322,20 @@ def program_text(source):
         elif ascription is not None:
             if assignments:
                 raise Mismatch(f"the constant {name} follows an assignment")
-            value = product_of(lean_tokens(expression))
-            if value[1]:
-                raise Mismatch(f"the constant {name} depends on {value[1]}")
-            constants.append(f"constant {name} = {fraction_text(value[0])}")
+            try:
+                value = product_of(lean_tokens(expression))
+            except Mismatch:
+                value = None
+            if value is None or value[1]:
+                if ascription != "ℝ":
+                    raise Mismatch(f"the constant {name} depends on {value[1] if value else expression}")
+                # a real constant: its value, computed from the Lean expression, is compared with the algebraic
+                # constant of the circuit file
+                reals[name] = real_value(expression, reals)
+                constants.append(f"constant {name} = real")
+            else:
+                constants.append(f"constant {name} = {fraction_text(value[0])}")
+                reals[name] = float(value[0])
         else:
             assignments.append(assignment_text(name, expression))
     last = re.fullmatch(r"!\[(.*)\]", statements[-1])
@@ -231,6 +364,7 @@ def compare(record, directory, modules):
         raise Mismatch("has no module")
     printed = [text_tokens(line) for line in program_text(module.read_text(encoding="utf-8"))]
     original = circuit_lines((directory / record["file"]).read_text(encoding="utf-8"))
+    check_real_constants()
     for k, (a, b) in enumerate(zip(printed, original), 1):
         if a != b:
             raise Mismatch(f"line {k} of the program reads {' '.join(a)!r}, and the circuit file has {' '.join(b)!r}")

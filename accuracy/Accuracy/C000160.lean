@@ -92,7 +92,8 @@ set_option linter.unusedTactic false in
 set_option linter.unreachableTactic false in
 set_option linter.unnecessarySeqFocus false in
 set_option maxRecDepth 100000 in
-/-- The exact value of output `k` of `prog` is output `k` of the circuit's program over the reals. -/
+/-- The exact value of output `k` of `prog` is output `k` of the circuit's program over the reals.
+-/
 theorem exact_eq (z : Fin 8 → ℝ) (k : Fin 8) :
     (run Instr.exact (prog.map Prod.fst) (inputs z)).getD (outputs.getD k 0) 0 =
       Circuits.C000160.program ℝ z k := by
@@ -105,20 +106,28 @@ theorem exact_eq (z : Fin 8 → ℝ) (k : Fin 8) :
 /-- The error analysis of `prog` in binary32: the format, the intervals of the scales, and the
 bounds of the inputs. -/
 def spec32 : Spec :=
-  ⟨⟨binary32, [((2 : ℚ) ^ (-60 : ℤ)), ((2 : ℚ) ^ (-40 : ℤ))], [((2 : ℚ) ^ (60 : ℤ)), ((2 : ℚ) ^ (60 : ℤ))]⟩,
-    [Spec.inputInfo [1, 0], Spec.inputInfo [1, 0], Spec.inputInfo [1, 0], Spec.inputInfo [1, 0], Spec.inputInfo [1, 1], Spec.inputInfo [1, 1], Spec.inputInfo [1, 1], Spec.inputInfo [1, 1]], prog⟩
+  ⟨⟨binary32, [((2 : ℚ) ^ (-60 : ℤ)), ((2 : ℚ) ^ (-40 : ℤ))], [((2 : ℚ) ^ (60 : ℤ)), ((2 : ℚ) ^
+      (60 : ℤ))]⟩,
+    [Spec.inputInfo [1, 0], Spec.inputInfo [1, 0], Spec.inputInfo [1, 0], Spec.inputInfo [1, 0],
+        Spec.inputInfo [1, 1], Spec.inputInfo [1, 1], Spec.inputInfo [1, 1], Spec.inputInfo [1,
+        1]], prog⟩
 
 /-- The relative error bounds of the outputs in binary32. -/
-def rho32 : Fin 8 → ℚ := ![(4001 / 1000 : ℚ), (4001 / 1000 : ℚ), (4001 / 1000 : ℚ), (4001 / 1000 : ℚ), 1, 1, 1, 1]
+def rho32 : Fin 8 → ℚ := ![(4001 / 1000 : ℚ), (4001 / 1000 : ℚ), (4001 / 1000 : ℚ),
+    (4001 / 1000 : ℚ), 1, 1, 1, 1]
 
 /-- The absolute error bounds of the outputs in binary32. -/
-def kap32 : Fin 8 → ℚ := ![(63 / 1000 : ℚ), (63 / 1000 : ℚ), (63 / 1000 : ℚ), (63 / 1000 : ℚ), (101063 / 1000 : ℚ), (101063 / 1000 : ℚ), (101063 / 1000 : ℚ), (101063 / 1000 : ℚ)]
+def kap32 : Fin 8 → ℚ := ![(63 / 1000 : ℚ), (63 / 1000 : ℚ), (63 / 1000 : ℚ), (63 / 1000 : ℚ),
+    (101063 / 1000 : ℚ), (101063 / 1000 : ℚ), (101063 / 1000 : ℚ), (101063 / 1000 : ℚ)]
 
 /-- The total error bounds of the outputs in binary32. -/
-def bound32 : Fin 8 → ℚ := ![(4063 / 1000 : ℚ), (4063 / 1000 : ℚ), (4063 / 1000 : ℚ), (4063 / 1000 : ℚ), (110063 / 1000 : ℚ), (110063 / 1000 : ℚ), (110063 / 1000 : ℚ), (110063 / 1000 : ℚ)]
+def bound32 : Fin 8 → ℚ := ![(4063 / 1000 : ℚ), (4063 / 1000 : ℚ), (4063 / 1000 : ℚ),
+    (4063 / 1000 : ℚ), (110063 / 1000 : ℚ), (110063 / 1000 : ℚ), (110063 / 1000 : ℚ),
+    (110063 / 1000 : ℚ)]
 
 /-- The exponents of the scales in the error bounds of the outputs in binary32. -/
-def edeg32 : Fin 8 → List ℤ := ![[-1, 0], [-1, 0], [-1, 0], [-1, 0], [-1, 1], [-1, 1], [-1, 1], [-1, 1]]
+def edeg32 : Fin 8 → List ℤ := ![[-1, 0], [-1, 0], [-1, 0], [-1, 0], [-1, 1], [-1, 1], [-1, 1],
+    [-1, 1]]
 
 /-- The bounds of the outputs in binary32. -/
 def bounds32 : List (ℕ × ℚ × ℚ × ℚ × List ℤ) :=
@@ -149,37 +158,46 @@ theorem accuracy_binary32 (fused : Bool) (z : Fin 8 → ℝ) (r : ℝ)
       ∀ k : Fin 8,
         |res.getD (outputs.getD k 0) 0 - Circuits.C000160.program ℝ z k| ≤
           (2 : ℝ) ^ (-24 : ℤ) * ((rho32 k : ℝ) * |Circuits.C000160.program ℝ z k| +
-            (kap32 k : ℝ) * (if (k : ℕ) < 4 then (Real.sqrt (normSq z))⁻¹ else (Real.sqrt (normSq z))⁻¹ * r)) := by
+            (kap32 k : ℝ) * (if (k : ℕ) < 4 then (Real.sqrt (normSq z))⁻¹ else (Real.sqrt
+                (normSq z))⁻¹ * r)) := by
   have hN0 : 0 ≤ normSq z := by unfold normSq; positivity
   have hs : (2 : ℝ) ^ (-60 : ℤ) ≤ Real.sqrt (normSq z) ∧ Real.sqrt (normSq z) ≤ (2 : ℝ) ^ (60 : ℤ) :=
     ⟨two_zpow_le_sqrt (by norm_num) hN.1, sqrt_le_two_zpow (by norm_num) hN.2⟩
   have hx : ∀ i : Fin 8, (i : ℕ) < 4 → |z i| ≤ Real.sqrt (normSq z) := by
     intro i hi
     apply Real.abs_le_sqrt
-    fin_cases i <;> simp only [normSq, Fin.zero_eta, Fin.mk_one, Fin.isValue, Fin.reduceFinMk] at hi ⊢ <;>
-      first | omega | nlinarith [sq_nonneg (z 0), sq_nonneg (z 1), sq_nonneg (z 2), sq_nonneg (z 3), sq_nonneg (z 4), sq_nonneg (z 5), sq_nonneg (z 6), sq_nonneg (z 7)]
-  have hbox : InBox spec32.params.lo spec32.params.hi [Real.sqrt (normSq z), r] := .cons_zpow hs.1 hs.2 (.cons_zpow hr.1 hr.2 .nil)
+    fin_cases i <;> simp only [normSq, Fin.zero_eta, Fin.mk_one, Fin.isValue,
+        Fin.reduceFinMk] at hi ⊢ <;>
+      first | omega | nlinarith [sq_nonneg (z 0), sq_nonneg (z 1), sq_nonneg (z 2), sq_nonneg (z 3),
+                                 sq_nonneg (z 4), sq_nonneg (z 5), sq_nonneg (z 6), sq_nonneg (z 7)]
+  have hbox : InBox spec32.params.lo spec32.params.hi [Real.sqrt (normSq z),
+      r] := .cons_zpow hs.1 hs.2 (.cons_zpow hr.1 hr.2 .nil)
   have hin : ∀ k < spec32.inputs.length, WireGood spec32.params [Real.sqrt (normSq z), r]
       ((inputs z).getD k 0) ((inputs z).getD k 0) (spec32.inputs.getD k default) := by
     intro k hk
     have hk' : k < 8 := by simpa [spec32] using hk
+    have hms : Real.sqrt (normSq z) ≤ binary32.maxFinite :=
+      le_trans hs.2 (binary32.two_zpow_le_maxFinite (by decide))
+    have hmr : Real.sqrt (normSq z) * r ≤ binary32.maxFinite := by
+      refine le_trans (mul_le_mul hs.2 hr.2 (le_trans (by positivity) hr.1) (by positivity)) ?_
+      rw [← zpow_add₀ two_ne_zero]; exact binary32.two_zpow_le_maxFinite (by decide)
     interval_cases k
     · exact Spec.wireGood_input (by simpa [inputs, mono] using hx 0 (by decide))
-        (by simp only [mono, zpow_one, zpow_zero, one_mul, mul_one]; exact le_trans hs.2 (binary32.two_zpow_le_maxFinite (by decide))) (hzf 0)
+        (by simp only [mono, zpow_one, zpow_zero, one_mul, mul_one]; exact hms) (hzf 0)
     · exact Spec.wireGood_input (by simpa [inputs, mono] using hx 1 (by decide))
-        (by simp only [mono, zpow_one, zpow_zero, one_mul, mul_one]; exact le_trans hs.2 (binary32.two_zpow_le_maxFinite (by decide))) (hzf 1)
+        (by simp only [mono, zpow_one, zpow_zero, one_mul, mul_one]; exact hms) (hzf 1)
     · exact Spec.wireGood_input (by simpa [inputs, mono] using hx 2 (by decide))
-        (by simp only [mono, zpow_one, zpow_zero, one_mul, mul_one]; exact le_trans hs.2 (binary32.two_zpow_le_maxFinite (by decide))) (hzf 2)
+        (by simp only [mono, zpow_one, zpow_zero, one_mul, mul_one]; exact hms) (hzf 2)
     · exact Spec.wireGood_input (by simpa [inputs, mono] using hx 3 (by decide))
-        (by simp only [mono, zpow_one, zpow_zero, one_mul, mul_one]; exact le_trans hs.2 (binary32.two_zpow_le_maxFinite (by decide))) (hzf 3)
+        (by simp only [mono, zpow_one, zpow_zero, one_mul, mul_one]; exact hms) (hzf 3)
     · exact Spec.wireGood_input (by simpa [inputs, mono, mul_comm] using hq 4 (by decide))
-        (by simp only [mono, zpow_one, zpow_zero, one_mul, mul_one]; exact le_trans (mul_le_mul hs.2 hr.2 (le_trans (by positivity) hr.1) (by positivity)) (by rw [← zpow_add₀ two_ne_zero]; exact binary32.two_zpow_le_maxFinite (by decide))) (hzf 4)
+        (by simp only [mono, zpow_one, zpow_zero, one_mul, mul_one]; exact hmr) (hzf 4)
     · exact Spec.wireGood_input (by simpa [inputs, mono, mul_comm] using hq 5 (by decide))
-        (by simp only [mono, zpow_one, zpow_zero, one_mul, mul_one]; exact le_trans (mul_le_mul hs.2 hr.2 (le_trans (by positivity) hr.1) (by positivity)) (by rw [← zpow_add₀ two_ne_zero]; exact binary32.two_zpow_le_maxFinite (by decide))) (hzf 5)
+        (by simp only [mono, zpow_one, zpow_zero, one_mul, mul_one]; exact hmr) (hzf 5)
     · exact Spec.wireGood_input (by simpa [inputs, mono, mul_comm] using hq 6 (by decide))
-        (by simp only [mono, zpow_one, zpow_zero, one_mul, mul_one]; exact le_trans (mul_le_mul hs.2 hr.2 (le_trans (by positivity) hr.1) (by positivity)) (by rw [← zpow_add₀ two_ne_zero]; exact binary32.two_zpow_le_maxFinite (by decide))) (hzf 6)
+        (by simp only [mono, zpow_one, zpow_zero, one_mul, mul_one]; exact hmr) (hzf 6)
     · exact Spec.wireGood_input (by simpa [inputs, mono, mul_comm] using hq 7 (by decide))
-        (by simp only [mono, zpow_one, zpow_zero, one_mul, mul_one]; exact le_trans (mul_le_mul hs.2 hr.2 (le_trans (by positivity) hr.1) (by positivity)) (by rw [← zpow_add₀ two_ne_zero]; exact binary32.two_zpow_le_maxFinite (by decide))) (hzf 7)
+        (by simp only [mono, zpow_one, zpow_zero, one_mul, mul_one]; exact hmr) (hzf 7)
   have hv : (run Instr.exact (prog.map Prod.fst) (inputs z)).getD 14 0 = normSq z := by
     simp only [run, Instr.exact, prog, inputs, List.map_cons, List.map_nil, List.cons_append,
       List.nil_append, List.getD_cons_succ, List.getD_cons_zero, Rat.cast_ofNat, Rat.cast_one]
@@ -204,7 +222,8 @@ theorem accuracy_binary32 (fused : Bool) (z : Fin 8 → ℝ) (r : ℝ)
   dsimp only at h
   rw [← exact_eq z k]
   have hu : (spec32.params.u : ℝ) = (2 : ℝ) ^ (-24 : ℤ) := binary32_unitRoundoff
-  have hσ : mono [Real.sqrt (normSq z), r] (edeg32 k) = (if (k : ℕ) < 4 then (Real.sqrt (normSq z))⁻¹ else (Real.sqrt (normSq z))⁻¹ * r) := by
+  have hσ : mono [Real.sqrt (normSq z),
+      r] (edeg32 k) = (if (k : ℕ) < 4 then (Real.sqrt (normSq z))⁻¹ else (Real.sqrt (normSq z))⁻¹ * r) := by
     fin_cases k <;> simp [edeg32, mono]
   rw [hu, hσ] at h
   exact le_of_le_of_eq h (by simp [spec32, Spec.instrs])
@@ -212,20 +231,28 @@ theorem accuracy_binary32 (fused : Bool) (z : Fin 8 → ℝ) (r : ℝ)
 /-- The error analysis of `prog` in binary64: the format, the intervals of the scales, and the
 bounds of the inputs. -/
 def spec64 : Spec :=
-  ⟨⟨binary64, [((2 : ℚ) ^ (-508 : ℤ)), ((2 : ℚ) ^ (-480 : ℤ))], [((2 : ℚ) ^ (508 : ℤ)), ((2 : ℚ) ^ (480 : ℤ))]⟩,
-    [Spec.inputInfo [1, 0], Spec.inputInfo [1, 0], Spec.inputInfo [1, 0], Spec.inputInfo [1, 0], Spec.inputInfo [1, 1], Spec.inputInfo [1, 1], Spec.inputInfo [1, 1], Spec.inputInfo [1, 1]], prog⟩
+  ⟨⟨binary64, [((2 : ℚ) ^ (-508 : ℤ)), ((2 : ℚ) ^ (-480 : ℤ))], [((2 : ℚ) ^ (508 : ℤ)), ((2 : ℚ) ^
+      (480 : ℤ))]⟩,
+    [Spec.inputInfo [1, 0], Spec.inputInfo [1, 0], Spec.inputInfo [1, 0], Spec.inputInfo [1, 0],
+        Spec.inputInfo [1, 1], Spec.inputInfo [1, 1], Spec.inputInfo [1, 1], Spec.inputInfo [1,
+        1]], prog⟩
 
 /-- The relative error bounds of the outputs in binary64. -/
-def rho64 : Fin 8 → ℚ := ![(4001 / 1000 : ℚ), (4001 / 1000 : ℚ), (4001 / 1000 : ℚ), (4001 / 1000 : ℚ), 1, 1, 1, 1]
+def rho64 : Fin 8 → ℚ := ![(4001 / 1000 : ℚ), (4001 / 1000 : ℚ), (4001 / 1000 : ℚ),
+    (4001 / 1000 : ℚ), 1, 1, 1, 1]
 
 /-- The absolute error bounds of the outputs in binary64. -/
-def kap64 : Fin 8 → ℚ := ![(63 / 1000 : ℚ), (63 / 1000 : ℚ), (63 / 1000 : ℚ), (63 / 1000 : ℚ), (101063 / 1000 : ℚ), (101063 / 1000 : ℚ), (101063 / 1000 : ℚ), (101063 / 1000 : ℚ)]
+def kap64 : Fin 8 → ℚ := ![(63 / 1000 : ℚ), (63 / 1000 : ℚ), (63 / 1000 : ℚ), (63 / 1000 : ℚ),
+    (101063 / 1000 : ℚ), (101063 / 1000 : ℚ), (101063 / 1000 : ℚ), (101063 / 1000 : ℚ)]
 
 /-- The total error bounds of the outputs in binary64. -/
-def bound64 : Fin 8 → ℚ := ![(4063 / 1000 : ℚ), (4063 / 1000 : ℚ), (4063 / 1000 : ℚ), (4063 / 1000 : ℚ), (110063 / 1000 : ℚ), (110063 / 1000 : ℚ), (110063 / 1000 : ℚ), (110063 / 1000 : ℚ)]
+def bound64 : Fin 8 → ℚ := ![(4063 / 1000 : ℚ), (4063 / 1000 : ℚ), (4063 / 1000 : ℚ),
+    (4063 / 1000 : ℚ), (110063 / 1000 : ℚ), (110063 / 1000 : ℚ), (110063 / 1000 : ℚ),
+    (110063 / 1000 : ℚ)]
 
 /-- The exponents of the scales in the error bounds of the outputs in binary64. -/
-def edeg64 : Fin 8 → List ℤ := ![[-1, 0], [-1, 0], [-1, 0], [-1, 0], [-1, 1], [-1, 1], [-1, 1], [-1, 1]]
+def edeg64 : Fin 8 → List ℤ := ![[-1, 0], [-1, 0], [-1, 0], [-1, 0], [-1, 1], [-1, 1], [-1, 1],
+    [-1, 1]]
 
 /-- The bounds of the outputs in binary64. -/
 def bounds64 : List (ℕ × ℚ × ℚ × ℚ × List ℤ) :=
@@ -256,37 +283,46 @@ theorem accuracy_binary64 (fused : Bool) (z : Fin 8 → ℝ) (r : ℝ)
       ∀ k : Fin 8,
         |res.getD (outputs.getD k 0) 0 - Circuits.C000160.program ℝ z k| ≤
           (2 : ℝ) ^ (-53 : ℤ) * ((rho64 k : ℝ) * |Circuits.C000160.program ℝ z k| +
-            (kap64 k : ℝ) * (if (k : ℕ) < 4 then (Real.sqrt (normSq z))⁻¹ else (Real.sqrt (normSq z))⁻¹ * r)) := by
+            (kap64 k : ℝ) * (if (k : ℕ) < 4 then (Real.sqrt (normSq z))⁻¹ else (Real.sqrt
+                (normSq z))⁻¹ * r)) := by
   have hN0 : 0 ≤ normSq z := by unfold normSq; positivity
   have hs : (2 : ℝ) ^ (-508 : ℤ) ≤ Real.sqrt (normSq z) ∧ Real.sqrt (normSq z) ≤ (2 : ℝ) ^ (508 : ℤ) :=
     ⟨two_zpow_le_sqrt (by norm_num) hN.1, sqrt_le_two_zpow (by norm_num) hN.2⟩
   have hx : ∀ i : Fin 8, (i : ℕ) < 4 → |z i| ≤ Real.sqrt (normSq z) := by
     intro i hi
     apply Real.abs_le_sqrt
-    fin_cases i <;> simp only [normSq, Fin.zero_eta, Fin.mk_one, Fin.isValue, Fin.reduceFinMk] at hi ⊢ <;>
-      first | omega | nlinarith [sq_nonneg (z 0), sq_nonneg (z 1), sq_nonneg (z 2), sq_nonneg (z 3), sq_nonneg (z 4), sq_nonneg (z 5), sq_nonneg (z 6), sq_nonneg (z 7)]
-  have hbox : InBox spec64.params.lo spec64.params.hi [Real.sqrt (normSq z), r] := .cons_zpow hs.1 hs.2 (.cons_zpow hr.1 hr.2 .nil)
+    fin_cases i <;> simp only [normSq, Fin.zero_eta, Fin.mk_one, Fin.isValue,
+        Fin.reduceFinMk] at hi ⊢ <;>
+      first | omega | nlinarith [sq_nonneg (z 0), sq_nonneg (z 1), sq_nonneg (z 2), sq_nonneg (z 3),
+                                 sq_nonneg (z 4), sq_nonneg (z 5), sq_nonneg (z 6), sq_nonneg (z 7)]
+  have hbox : InBox spec64.params.lo spec64.params.hi [Real.sqrt (normSq z),
+      r] := .cons_zpow hs.1 hs.2 (.cons_zpow hr.1 hr.2 .nil)
   have hin : ∀ k < spec64.inputs.length, WireGood spec64.params [Real.sqrt (normSq z), r]
       ((inputs z).getD k 0) ((inputs z).getD k 0) (spec64.inputs.getD k default) := by
     intro k hk
     have hk' : k < 8 := by simpa [spec64] using hk
+    have hms : Real.sqrt (normSq z) ≤ binary64.maxFinite :=
+      le_trans hs.2 (binary64.two_zpow_le_maxFinite (by decide))
+    have hmr : Real.sqrt (normSq z) * r ≤ binary64.maxFinite := by
+      refine le_trans (mul_le_mul hs.2 hr.2 (le_trans (by positivity) hr.1) (by positivity)) ?_
+      rw [← zpow_add₀ two_ne_zero]; exact binary64.two_zpow_le_maxFinite (by decide)
     interval_cases k
     · exact Spec.wireGood_input (by simpa [inputs, mono] using hx 0 (by decide))
-        (by simp only [mono, zpow_one, zpow_zero, one_mul, mul_one]; exact le_trans hs.2 (binary64.two_zpow_le_maxFinite (by decide))) (hzf 0)
+        (by simp only [mono, zpow_one, zpow_zero, one_mul, mul_one]; exact hms) (hzf 0)
     · exact Spec.wireGood_input (by simpa [inputs, mono] using hx 1 (by decide))
-        (by simp only [mono, zpow_one, zpow_zero, one_mul, mul_one]; exact le_trans hs.2 (binary64.two_zpow_le_maxFinite (by decide))) (hzf 1)
+        (by simp only [mono, zpow_one, zpow_zero, one_mul, mul_one]; exact hms) (hzf 1)
     · exact Spec.wireGood_input (by simpa [inputs, mono] using hx 2 (by decide))
-        (by simp only [mono, zpow_one, zpow_zero, one_mul, mul_one]; exact le_trans hs.2 (binary64.two_zpow_le_maxFinite (by decide))) (hzf 2)
+        (by simp only [mono, zpow_one, zpow_zero, one_mul, mul_one]; exact hms) (hzf 2)
     · exact Spec.wireGood_input (by simpa [inputs, mono] using hx 3 (by decide))
-        (by simp only [mono, zpow_one, zpow_zero, one_mul, mul_one]; exact le_trans hs.2 (binary64.two_zpow_le_maxFinite (by decide))) (hzf 3)
+        (by simp only [mono, zpow_one, zpow_zero, one_mul, mul_one]; exact hms) (hzf 3)
     · exact Spec.wireGood_input (by simpa [inputs, mono, mul_comm] using hq 4 (by decide))
-        (by simp only [mono, zpow_one, zpow_zero, one_mul, mul_one]; exact le_trans (mul_le_mul hs.2 hr.2 (le_trans (by positivity) hr.1) (by positivity)) (by rw [← zpow_add₀ two_ne_zero]; exact binary64.two_zpow_le_maxFinite (by decide))) (hzf 4)
+        (by simp only [mono, zpow_one, zpow_zero, one_mul, mul_one]; exact hmr) (hzf 4)
     · exact Spec.wireGood_input (by simpa [inputs, mono, mul_comm] using hq 5 (by decide))
-        (by simp only [mono, zpow_one, zpow_zero, one_mul, mul_one]; exact le_trans (mul_le_mul hs.2 hr.2 (le_trans (by positivity) hr.1) (by positivity)) (by rw [← zpow_add₀ two_ne_zero]; exact binary64.two_zpow_le_maxFinite (by decide))) (hzf 5)
+        (by simp only [mono, zpow_one, zpow_zero, one_mul, mul_one]; exact hmr) (hzf 5)
     · exact Spec.wireGood_input (by simpa [inputs, mono, mul_comm] using hq 6 (by decide))
-        (by simp only [mono, zpow_one, zpow_zero, one_mul, mul_one]; exact le_trans (mul_le_mul hs.2 hr.2 (le_trans (by positivity) hr.1) (by positivity)) (by rw [← zpow_add₀ two_ne_zero]; exact binary64.two_zpow_le_maxFinite (by decide))) (hzf 6)
+        (by simp only [mono, zpow_one, zpow_zero, one_mul, mul_one]; exact hmr) (hzf 6)
     · exact Spec.wireGood_input (by simpa [inputs, mono, mul_comm] using hq 7 (by decide))
-        (by simp only [mono, zpow_one, zpow_zero, one_mul, mul_one]; exact le_trans (mul_le_mul hs.2 hr.2 (le_trans (by positivity) hr.1) (by positivity)) (by rw [← zpow_add₀ two_ne_zero]; exact binary64.two_zpow_le_maxFinite (by decide))) (hzf 7)
+        (by simp only [mono, zpow_one, zpow_zero, one_mul, mul_one]; exact hmr) (hzf 7)
   have hv : (run Instr.exact (prog.map Prod.fst) (inputs z)).getD 14 0 = normSq z := by
     simp only [run, Instr.exact, prog, inputs, List.map_cons, List.map_nil, List.cons_append,
       List.nil_append, List.getD_cons_succ, List.getD_cons_zero, Rat.cast_ofNat, Rat.cast_one]
@@ -311,7 +347,8 @@ theorem accuracy_binary64 (fused : Bool) (z : Fin 8 → ℝ) (r : ℝ)
   dsimp only at h
   rw [← exact_eq z k]
   have hu : (spec64.params.u : ℝ) = (2 : ℝ) ^ (-53 : ℤ) := binary64_unitRoundoff
-  have hσ : mono [Real.sqrt (normSq z), r] (edeg64 k) = (if (k : ℕ) < 4 then (Real.sqrt (normSq z))⁻¹ else (Real.sqrt (normSq z))⁻¹ * r) := by
+  have hσ : mono [Real.sqrt (normSq z),
+      r] (edeg64 k) = (if (k : ℕ) < 4 then (Real.sqrt (normSq z))⁻¹ else (Real.sqrt (normSq z))⁻¹ * r) := by
     fin_cases k <;> simp [edeg64, mono]
   rw [hu, hσ] at h
   exact le_of_le_of_eq h (by simp [spec64, Spec.instrs])

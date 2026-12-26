@@ -29,6 +29,8 @@ def program (R : Type*) [CommRing R] (x y : Fin 2 → R) : Fin 2 → R :=
   let o1 := a1 + b1
   ![o0, o1]
 
+-- the evaluation of the map's structure constants takes many steps
+set_option maxHeartbeats 2000000 in
 -- one list of simp arguments serves every output, and not every output needs all of them
 set_option linter.unusedSimpArgs false in
 -- `simp` closes each output whose coordinate it evaluates to the program's expression, which may
@@ -43,13 +45,6 @@ elements of `ComplexNumbers R` in the basis `1, i`. Then output `k` of `program 
 polynomial `complexAddition R k` evaluated at the coordinates of `x` followed by those of `y`. -/
 theorem correct (R : Type*) [CommRing R] (x y : Fin 2 → R) (k : Fin 2) :
     program R x y k = eval ![x 0, x 1, y 0, y 1] (complexAddition R k) := by
-  have hX0 : ∀ k, basisPowCoord (ComplexNumbers.basis R) 0 k = ![1, 0] k := fun k =>
-    monicQuotientBasis_repr_mk_of_dvd _ _ _ _ _ _ (Dvd.intro (0) (by simp only [Fin.sum_univ_succ, Fin.sum_univ_zero, Matrix.cons_val_zero, Matrix.cons_val_succ, Fin.val_zero, Fin.val_succ, map_one, map_zero, map_neg, map_ofNat]; ring)) k
-  have hX1 : ∀ k, basisPowCoord (ComplexNumbers.basis R) 1 k = ![0, 1] k := fun k =>
-    monicQuotientBasis_repr_mk_of_dvd _ _ _ _ _ _ (Dvd.intro (0) (by simp only [Fin.sum_univ_succ, Fin.sum_univ_zero, Matrix.cons_val_zero, Matrix.cons_val_succ, Fin.val_zero, Fin.val_succ, map_one, map_zero, map_neg, map_ofNat]; ring)) k
-  have hX2 : ∀ k, basisPowCoord (ComplexNumbers.basis R) 2 k = ![-1, 0] k := fun k =>
-    monicQuotientBasis_repr_mk_of_dvd _ _ _ _ _ _ (Dvd.intro (1) (by simp only [Fin.sum_univ_succ, Fin.sum_univ_zero, Matrix.cons_val_zero, Matrix.cons_val_succ, Fin.val_zero, Fin.val_succ, map_one, map_zero, map_neg, map_ofNat]; ring)) k
-  simp only [ComplexNumbers.basis] at hX0 hX1 hX2
   simp only [program]
   fin_cases k
   all_goals simp only [Fin.zero_eta, Fin.mk_one, Fin.reduceFinMk, Fin.isValue, Matrix.cons_val]
@@ -81,8 +76,7 @@ theorem correct (R : Type*) [CommRing R] (x y : Fin 2 → R) (k : Fin 2) :
     Hypercomplex.diagonalMap_structAlg_apply, map_sub, map_add, map_neg, Finsupp.coe_sub,
     Finsupp.coe_add, Finsupp.coe_neg, Pi.sub_apply, Pi.add_apply, Pi.neg_apply, StructAlg.sub_apply,
     StructAlg.add_apply, StructAlg.neg_apply, repr_mul_eq_structureTensor,
-    Module.Basis.repr_sum_self, structureTensor_monicQuotientBasis, Nat.cast_ofNat, Fin.val_zero,
-    Fin.val_one, Fin.val_two, hX0, hX1, hX2]
+    Module.Basis.repr_sum_self]
   all_goals ring
 
 end Circuits.C000183

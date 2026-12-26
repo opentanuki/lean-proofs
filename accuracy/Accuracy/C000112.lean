@@ -71,7 +71,8 @@ set_option linter.unusedTactic false in
 set_option linter.unreachableTactic false in
 set_option linter.unnecessarySeqFocus false in
 set_option maxRecDepth 100000 in
-/-- The exact value of output `k` of `prog` is output `k` of the circuit's program over the reals. -/
+/-- The exact value of output `k` of `prog` is output `k` of the circuit's program over the reals.
+-/
 theorem exact_eq (x : Fin 8 → ℝ) (k : Fin 8) :
     (run Instr.exact (prog.map Prod.fst) (inputs x)).getD (outputs.getD k 0) 0 =
       Circuits.C000112.program ℝ x k := by
@@ -85,16 +86,19 @@ theorem exact_eq (x : Fin 8 → ℝ) (k : Fin 8) :
 intervals of the scales, and the bounds of the inputs. -/
 def spec32 : Spec :=
   ⟨⟨binary32, [((2 : ℚ) ^ (-53 : ℤ))], [((2 : ℚ) ^ (60 : ℤ))]⟩,
-    [Spec.inputInfo [1], Spec.inputInfo [1], Spec.inputInfo [1], Spec.inputInfo [1], Spec.inputInfo [1], Spec.inputInfo [1], Spec.inputInfo [1], Spec.inputInfo [1]], prog⟩
+    [Spec.inputInfo [1], Spec.inputInfo [1], Spec.inputInfo [1], Spec.inputInfo [1],
+        Spec.inputInfo [1], Spec.inputInfo [1], Spec.inputInfo [1], Spec.inputInfo [1]], prog⟩
 
 /-- The relative error bounds of the outputs in binary32. -/
 def rho32 : Fin 8 → ℚ := ![1, 1, 1, 1, 1, 1, 1, 1]
 
 /-- The absolute error bounds of the outputs in binary32. -/
-def kap32 : Fin 8 → ℚ := ![(35001 / 1000 : ℚ), (1 / 1048576 : ℚ), (1 / 1048576 : ℚ), (1 / 1048576 : ℚ), (1 / 1048576 : ℚ), (1 / 1048576 : ℚ), (1 / 1048576 : ℚ), (1 / 1048576 : ℚ)]
+def kap32 : Fin 8 → ℚ := ![(35001 / 1000 : ℚ), (1 / 1048576 : ℚ), (1 / 1048576 : ℚ),
+    (1 / 1048576 : ℚ), (1 / 1048576 : ℚ), (1 / 1048576 : ℚ), (1 / 1048576 : ℚ), (1 / 1048576 : ℚ)]
 
 /-- The total error bounds of the outputs in binary32. -/
-def bound32 : Fin 8 → ℚ := ![(43001 / 1000 : ℚ), (2001 / 1000 : ℚ), (2001 / 1000 : ℚ), (2001 / 1000 : ℚ), (2001 / 1000 : ℚ), (2001 / 1000 : ℚ), (2001 / 1000 : ℚ), (2001 / 1000 : ℚ)]
+def bound32 : Fin 8 → ℚ := ![(43001 / 1000 : ℚ), (2001 / 1000 : ℚ), (2001 / 1000 : ℚ),
+    (2001 / 1000 : ℚ), (2001 / 1000 : ℚ), (2001 / 1000 : ℚ), (2001 / 1000 : ℚ), (2001 / 1000 : ℚ)]
 
 /-- The exponents of the scales in the error bounds of the outputs in binary32. -/
 def edeg32 : Fin 8 → List ℤ := ![[2], [2], [2], [2], [2], [2], [2], [2]]
@@ -112,11 +116,11 @@ theorem facts32 : spec32.factsAt [] = true := by decide +kernel
 set_option linter.unusedSimpArgs false in
 set_option linter.unusedTactic false in
 set_option linter.unnecessarySeqFocus false in
-/-- Let `s` be a real in `[2 ^ (-53), 2 ^ 60]`, and let `x` be vectors of binary32 numbers with `|x
+/-- Let `s` be a real in `[2 ^ (-53), 2 ^ 60]`, and let `x` be a vector of binary32 numbers with `|x
 i| ≤ s` for every `i`. Then the IEEE 754 binary32 evaluation of `prog` at their coordinates raises
 no exception, with fused or unfused multiply-adds, and output `k` differs from coordinate `k` of the
 value of the catalogue map by at most `u * (rho32 k * |v| + kap32 k * σ)` and by at most `bound32 k
-* u * σ`, where `v` is that value, `u = 2 ^ (-24)` is the unit roundoff, and `σ = s ^ 2`. -/
+* u * σ`, where `v` is that exact value, `u = 2 ^ (-24)` is the unit roundoff, and `σ = s ^ 2`. -/
 theorem accuracy_binary32 (fused : Bool) (x : Fin 8 → ℝ) (s : ℝ)
     (hs : (2 : ℝ) ^ (-53 : ℤ) ≤ s ∧ s ≤ (2 : ℝ) ^ (60 : ℤ))
     (hx : ∀ i, |x i| ≤ s)
@@ -124,7 +128,8 @@ theorem accuracy_binary32 (fused : Bool) (x : Fin 8 → ℝ) (s : ℝ)
     ∃ res : List ℝ, runIEEE binary32 fused (prog.map Prod.fst) (inputs x) = some res ∧
       ∀ k : Fin 8,
         |res.getD (outputs.getD k 0) 0 - eval x (octonionSquaring ℝ k)| ≤
-          (2 : ℝ) ^ (-24 : ℤ) * ((rho32 k : ℝ) * |eval x (octonionSquaring ℝ k)| + (kap32 k : ℝ) * (s ^ 2)) ∧
+          (2 : ℝ) ^ (-24 : ℤ) * ((rho32 k : ℝ) * |eval x (octonionSquaring ℝ k)| + (kap32 k : ℝ) *
+              (s ^ 2)) ∧
         |res.getD (outputs.getD k 0) 0 - eval x (octonionSquaring ℝ k)| ≤
           (bound32 k : ℝ) * (2 : ℝ) ^ (-24 : ℤ) * (s ^ 2) := by
   have hbox : InBox spec32.params.lo spec32.params.hi [s] :=
@@ -133,23 +138,25 @@ theorem accuracy_binary32 (fused : Bool) (x : Fin 8 → ℝ) (s : ℝ)
       ((inputs x).getD k 0) ((inputs x).getD k 0) (spec32.inputs.getD k default) := by
     intro k hk
     have hk' : k < 8 := by simpa [spec32] using hk
+    have hms : s ≤ binary32.maxFinite :=
+      le_trans hs.2 (binary32.two_zpow_le_maxFinite (by decide))
     interval_cases k
     · exact Spec.wireGood_input (by simpa [inputs, mono] using hx 0)
-        (by simp only [mono, zpow_one, zpow_zero, one_mul, mul_one]; exact le_trans hs.2 (binary32.two_zpow_le_maxFinite (by decide))) (hxf 0)
+        (by simp only [mono, zpow_one, zpow_zero, one_mul, mul_one]; exact hms) (hxf 0)
     · exact Spec.wireGood_input (by simpa [inputs, mono] using hx 1)
-        (by simp only [mono, zpow_one, zpow_zero, one_mul, mul_one]; exact le_trans hs.2 (binary32.two_zpow_le_maxFinite (by decide))) (hxf 1)
+        (by simp only [mono, zpow_one, zpow_zero, one_mul, mul_one]; exact hms) (hxf 1)
     · exact Spec.wireGood_input (by simpa [inputs, mono] using hx 2)
-        (by simp only [mono, zpow_one, zpow_zero, one_mul, mul_one]; exact le_trans hs.2 (binary32.two_zpow_le_maxFinite (by decide))) (hxf 2)
+        (by simp only [mono, zpow_one, zpow_zero, one_mul, mul_one]; exact hms) (hxf 2)
     · exact Spec.wireGood_input (by simpa [inputs, mono] using hx 3)
-        (by simp only [mono, zpow_one, zpow_zero, one_mul, mul_one]; exact le_trans hs.2 (binary32.two_zpow_le_maxFinite (by decide))) (hxf 3)
+        (by simp only [mono, zpow_one, zpow_zero, one_mul, mul_one]; exact hms) (hxf 3)
     · exact Spec.wireGood_input (by simpa [inputs, mono] using hx 4)
-        (by simp only [mono, zpow_one, zpow_zero, one_mul, mul_one]; exact le_trans hs.2 (binary32.two_zpow_le_maxFinite (by decide))) (hxf 4)
+        (by simp only [mono, zpow_one, zpow_zero, one_mul, mul_one]; exact hms) (hxf 4)
     · exact Spec.wireGood_input (by simpa [inputs, mono] using hx 5)
-        (by simp only [mono, zpow_one, zpow_zero, one_mul, mul_one]; exact le_trans hs.2 (binary32.two_zpow_le_maxFinite (by decide))) (hxf 5)
+        (by simp only [mono, zpow_one, zpow_zero, one_mul, mul_one]; exact hms) (hxf 5)
     · exact Spec.wireGood_input (by simpa [inputs, mono] using hx 6)
-        (by simp only [mono, zpow_one, zpow_zero, one_mul, mul_one]; exact le_trans hs.2 (binary32.two_zpow_le_maxFinite (by decide))) (hxf 6)
+        (by simp only [mono, zpow_one, zpow_zero, one_mul, mul_one]; exact hms) (hxf 6)
     · exact Spec.wireGood_input (by simpa [inputs, mono] using hx 7)
-        (by simp only [mono, zpow_one, zpow_zero, one_mul, mul_one]; exact le_trans hs.2 (binary32.two_zpow_le_maxFinite (by decide))) (hxf 7)
+        (by simp only [mono, zpow_one, zpow_zero, one_mul, mul_one]; exact hms) (hxf 7)
   obtain ⟨hieee, herr⟩ := Spec.sound spec32 bounds32 [] check32 facts32 hbox (by rfl)
     hin (by simp) fused
   refine ⟨_, hieee, fun k => ?_⟩
@@ -169,16 +176,19 @@ theorem accuracy_binary32 (fused : Bool) (x : Fin 8 → ℝ) (s : ℝ)
 intervals of the scales, and the bounds of the inputs. -/
 def spec64 : Spec :=
   ⟨⟨binary64, [((2 : ℚ) ^ (-501 : ℤ))], [((2 : ℚ) ^ (508 : ℤ))]⟩,
-    [Spec.inputInfo [1], Spec.inputInfo [1], Spec.inputInfo [1], Spec.inputInfo [1], Spec.inputInfo [1], Spec.inputInfo [1], Spec.inputInfo [1], Spec.inputInfo [1]], prog⟩
+    [Spec.inputInfo [1], Spec.inputInfo [1], Spec.inputInfo [1], Spec.inputInfo [1],
+        Spec.inputInfo [1], Spec.inputInfo [1], Spec.inputInfo [1], Spec.inputInfo [1]], prog⟩
 
 /-- The relative error bounds of the outputs in binary64. -/
 def rho64 : Fin 8 → ℚ := ![1, 1, 1, 1, 1, 1, 1, 1]
 
 /-- The absolute error bounds of the outputs in binary64. -/
-def kap64 : Fin 8 → ℚ := ![(35001 / 1000 : ℚ), (1 / 1048576 : ℚ), (1 / 1048576 : ℚ), (1 / 1048576 : ℚ), (1 / 1048576 : ℚ), (1 / 1048576 : ℚ), (1 / 1048576 : ℚ), (1 / 1048576 : ℚ)]
+def kap64 : Fin 8 → ℚ := ![(35001 / 1000 : ℚ), (1 / 1048576 : ℚ), (1 / 1048576 : ℚ),
+    (1 / 1048576 : ℚ), (1 / 1048576 : ℚ), (1 / 1048576 : ℚ), (1 / 1048576 : ℚ), (1 / 1048576 : ℚ)]
 
 /-- The total error bounds of the outputs in binary64. -/
-def bound64 : Fin 8 → ℚ := ![(43001 / 1000 : ℚ), (2001 / 1000 : ℚ), (2001 / 1000 : ℚ), (2001 / 1000 : ℚ), (2001 / 1000 : ℚ), (2001 / 1000 : ℚ), (2001 / 1000 : ℚ), (2001 / 1000 : ℚ)]
+def bound64 : Fin 8 → ℚ := ![(43001 / 1000 : ℚ), (2001 / 1000 : ℚ), (2001 / 1000 : ℚ),
+    (2001 / 1000 : ℚ), (2001 / 1000 : ℚ), (2001 / 1000 : ℚ), (2001 / 1000 : ℚ), (2001 / 1000 : ℚ)]
 
 /-- The exponents of the scales in the error bounds of the outputs in binary64. -/
 def edeg64 : Fin 8 → List ℤ := ![[2], [2], [2], [2], [2], [2], [2], [2]]
@@ -196,11 +206,12 @@ theorem facts64 : spec64.factsAt [] = true := by decide +kernel
 set_option linter.unusedSimpArgs false in
 set_option linter.unusedTactic false in
 set_option linter.unnecessarySeqFocus false in
-/-- Let `s` be a real in `[2 ^ (-501), 2 ^ 508]`, and let `x` be vectors of binary64 numbers with
+/-- Let `s` be a real in `[2 ^ (-501), 2 ^ 508]`, and let `x` be a vector of binary64 numbers with
 `|x i| ≤ s` for every `i`. Then the IEEE 754 binary64 evaluation of `prog` at their coordinates
 raises no exception, with fused or unfused multiply-adds, and output `k` differs from coordinate `k`
 of the value of the catalogue map by at most `u * (rho64 k * |v| + kap64 k * σ)` and by at most
-`bound64 k * u * σ`, where `v` is that value, `u = 2 ^ (-53)` is the unit roundoff, and `σ = s ^ 2`. -/
+`bound64 k * u * σ`, where `v` is that exact value, `u = 2 ^ (-53)` is the unit roundoff, and `σ = s
+^ 2`. -/
 theorem accuracy_binary64 (fused : Bool) (x : Fin 8 → ℝ) (s : ℝ)
     (hs : (2 : ℝ) ^ (-501 : ℤ) ≤ s ∧ s ≤ (2 : ℝ) ^ (508 : ℤ))
     (hx : ∀ i, |x i| ≤ s)
@@ -208,7 +219,8 @@ theorem accuracy_binary64 (fused : Bool) (x : Fin 8 → ℝ) (s : ℝ)
     ∃ res : List ℝ, runIEEE binary64 fused (prog.map Prod.fst) (inputs x) = some res ∧
       ∀ k : Fin 8,
         |res.getD (outputs.getD k 0) 0 - eval x (octonionSquaring ℝ k)| ≤
-          (2 : ℝ) ^ (-53 : ℤ) * ((rho64 k : ℝ) * |eval x (octonionSquaring ℝ k)| + (kap64 k : ℝ) * (s ^ 2)) ∧
+          (2 : ℝ) ^ (-53 : ℤ) * ((rho64 k : ℝ) * |eval x (octonionSquaring ℝ k)| + (kap64 k : ℝ) *
+              (s ^ 2)) ∧
         |res.getD (outputs.getD k 0) 0 - eval x (octonionSquaring ℝ k)| ≤
           (bound64 k : ℝ) * (2 : ℝ) ^ (-53 : ℤ) * (s ^ 2) := by
   have hbox : InBox spec64.params.lo spec64.params.hi [s] :=
@@ -217,23 +229,25 @@ theorem accuracy_binary64 (fused : Bool) (x : Fin 8 → ℝ) (s : ℝ)
       ((inputs x).getD k 0) ((inputs x).getD k 0) (spec64.inputs.getD k default) := by
     intro k hk
     have hk' : k < 8 := by simpa [spec64] using hk
+    have hms : s ≤ binary64.maxFinite :=
+      le_trans hs.2 (binary64.two_zpow_le_maxFinite (by decide))
     interval_cases k
     · exact Spec.wireGood_input (by simpa [inputs, mono] using hx 0)
-        (by simp only [mono, zpow_one, zpow_zero, one_mul, mul_one]; exact le_trans hs.2 (binary64.two_zpow_le_maxFinite (by decide))) (hxf 0)
+        (by simp only [mono, zpow_one, zpow_zero, one_mul, mul_one]; exact hms) (hxf 0)
     · exact Spec.wireGood_input (by simpa [inputs, mono] using hx 1)
-        (by simp only [mono, zpow_one, zpow_zero, one_mul, mul_one]; exact le_trans hs.2 (binary64.two_zpow_le_maxFinite (by decide))) (hxf 1)
+        (by simp only [mono, zpow_one, zpow_zero, one_mul, mul_one]; exact hms) (hxf 1)
     · exact Spec.wireGood_input (by simpa [inputs, mono] using hx 2)
-        (by simp only [mono, zpow_one, zpow_zero, one_mul, mul_one]; exact le_trans hs.2 (binary64.two_zpow_le_maxFinite (by decide))) (hxf 2)
+        (by simp only [mono, zpow_one, zpow_zero, one_mul, mul_one]; exact hms) (hxf 2)
     · exact Spec.wireGood_input (by simpa [inputs, mono] using hx 3)
-        (by simp only [mono, zpow_one, zpow_zero, one_mul, mul_one]; exact le_trans hs.2 (binary64.two_zpow_le_maxFinite (by decide))) (hxf 3)
+        (by simp only [mono, zpow_one, zpow_zero, one_mul, mul_one]; exact hms) (hxf 3)
     · exact Spec.wireGood_input (by simpa [inputs, mono] using hx 4)
-        (by simp only [mono, zpow_one, zpow_zero, one_mul, mul_one]; exact le_trans hs.2 (binary64.two_zpow_le_maxFinite (by decide))) (hxf 4)
+        (by simp only [mono, zpow_one, zpow_zero, one_mul, mul_one]; exact hms) (hxf 4)
     · exact Spec.wireGood_input (by simpa [inputs, mono] using hx 5)
-        (by simp only [mono, zpow_one, zpow_zero, one_mul, mul_one]; exact le_trans hs.2 (binary64.two_zpow_le_maxFinite (by decide))) (hxf 5)
+        (by simp only [mono, zpow_one, zpow_zero, one_mul, mul_one]; exact hms) (hxf 5)
     · exact Spec.wireGood_input (by simpa [inputs, mono] using hx 6)
-        (by simp only [mono, zpow_one, zpow_zero, one_mul, mul_one]; exact le_trans hs.2 (binary64.two_zpow_le_maxFinite (by decide))) (hxf 6)
+        (by simp only [mono, zpow_one, zpow_zero, one_mul, mul_one]; exact hms) (hxf 6)
     · exact Spec.wireGood_input (by simpa [inputs, mono] using hx 7)
-        (by simp only [mono, zpow_one, zpow_zero, one_mul, mul_one]; exact le_trans hs.2 (binary64.two_zpow_le_maxFinite (by decide))) (hxf 7)
+        (by simp only [mono, zpow_one, zpow_zero, one_mul, mul_one]; exact hms) (hxf 7)
   obtain ⟨hieee, herr⟩ := Spec.sound spec64 bounds64 [] check64 facts64 hbox (by rfl)
     hin (by simp) fused
   refine ⟨_, hieee, fun k => ?_⟩

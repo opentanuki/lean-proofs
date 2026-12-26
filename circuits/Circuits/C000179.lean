@@ -56,6 +56,8 @@ def program (R : Type*) [CommRing R] (x : Fin 16 → R) : Fin 1 → R :=
       m_a8_a8 + m_a9_a9 + m_a10_a10 + m_a11_a11 + m_a12_a12 + m_a13_a13 + m_a14_a14 + m_a15_a15
   ![o0]
 
+-- the evaluation of the map's structure constants takes many steps
+set_option maxHeartbeats 20000000 in
 -- one list of simp arguments serves every output, and not every output needs all of them
 set_option linter.unusedSimpArgs false in
 -- `simp` closes each output whose coordinate it evaluates to the program's expression, which may
@@ -100,7 +102,8 @@ theorem correct (R : Type*) [CommRing R] (x : Fin 16 → R) (k : Fin 1) :
     Hypercomplex.diagonalMap_structAlg_apply, map_sub, map_add, map_neg, Finsupp.coe_sub,
     Finsupp.coe_add, Finsupp.coe_neg, Pi.sub_apply, Pi.add_apply, Pi.neg_apply, StructAlg.sub_apply,
     StructAlg.add_apply, StructAlg.neg_apply, basisAddition, structAlg_sum_smul_basis,
-    StructAlg.basis_repr, StructAlg.mul_apply, structAlg_equivFun_symm_apply_apply]
+    StructAlg.basis_repr, StructAlg.mul_apply, structAlg_equivFun_symm_apply_apply,
+    structAlg_constr_apply]
   all_goals ring
 
 end Circuits.C000179

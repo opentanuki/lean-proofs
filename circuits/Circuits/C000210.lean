@@ -35,12 +35,16 @@ def program (R : Type*) [CommRing R] (x y : Fin 4 → R) : Fin 4 → R :=
   let o3 := a3 + b3
   ![o0, o1, o2, o3]
 
+-- the evaluation of the map's structure constants takes many steps
+set_option maxHeartbeats 2000000 in
 -- one list of simp arguments serves every output, and not every output needs all of them
 set_option linter.unusedSimpArgs false in
 -- `simp` closes each output whose coordinate it evaluates to the program's expression, which may
 -- leave `ring` no output to close
 set_option linter.unusedTactic false in
 set_option linter.unreachableTactic false in
+-- the indices of the coordinates serve every entry, and not every output needs them all
+set_option linter.unusedVariables false in
 -- `decide` evaluates the conditions in the structure constants of the map at numerals
 /-- Let `R` be a commutative ring, and let `x` and `y` in `Fin 4 → R` be the coordinates of two
 elements of `MatrixAlgebras 2 R` in the basis `MatrixAlgebras.basis R`. Then output `k` of
@@ -48,6 +52,10 @@ elements of `MatrixAlgebras 2 R` in the basis `MatrixAlgebras.basis R`. Then out
 followed by those of `y`. -/
 theorem correct (R : Type*) [CommRing R] (x y : Fin 4 → R) (k : Fin 4) :
     program R x y k = eval ![x 0, x 1, x 2, x 3, y 0, y 1, y 2, y 3] (matrixAddition 2 R k) := by
+  have hP2_2_0_0 : @DFunLike.coe (Fin 2 × Fin 2 ≃ Fin 4) _ _ _ finProdFinEquiv ((0 : Fin 2), (0 : Fin 2)) = 0 := by decide
+  have hP2_2_0_1 : @DFunLike.coe (Fin 2 × Fin 2 ≃ Fin 4) _ _ _ finProdFinEquiv ((0 : Fin 2), (1 : Fin 2)) = 1 := by decide
+  have hP2_2_1_0 : @DFunLike.coe (Fin 2 × Fin 2 ≃ Fin 4) _ _ _ finProdFinEquiv ((1 : Fin 2), (0 : Fin 2)) = 2 := by decide
+  have hP2_2_1_1 : @DFunLike.coe (Fin 2 × Fin 2 ≃ Fin 4) _ _ _ finProdFinEquiv ((1 : Fin 2), (1 : Fin 2)) = 3 := by decide
   simp only [program]
   fin_cases k
   all_goals simp only [Fin.zero_eta, Fin.mk_one, Fin.reduceFinMk, Fin.isValue, Matrix.cons_val]
@@ -60,7 +68,8 @@ theorem correct (R : Type*) [CommRing R] (x y : Fin 4 → R) (k : Fin 4) :
     Hypercomplex.structAlgLinear_apply, Hypercomplex.diagonalMap_repr,
     Hypercomplex.diagonalMap_structAlg_apply, map_sub, map_add, map_neg, Finsupp.coe_sub,
     Finsupp.coe_add, Finsupp.coe_neg, Pi.sub_apply, Pi.add_apply, Pi.neg_apply, StructAlg.sub_apply,
-    StructAlg.add_apply, StructAlg.neg_apply, matrix_sum_smul_basis, matrix_basis_repr]
+    StructAlg.add_apply, StructAlg.neg_apply, matrix_sum_smul_basis_reindex,
+    matrix_basis_repr_reindex, finProdFinEquiv_pair, hP2_2_0_0, hP2_2_0_1, hP2_2_1_0, hP2_2_1_1]
   all_goals conv_rhs => simp +decide [Fin.divNat, Fin.modNat, Fin.sum_univ_succ, diagonalPolynomial,
     OpenTanuki.bilinearTensor, Fin.castAdd, Fin.natAdd, Even.neg_one_pow, Odd.neg_one_pow, map_sum,
     map_smul, Module.Basis.constr_basis, Finset.sum_apply, Pi.smul_apply, smul_eq_mul,
@@ -77,10 +86,11 @@ theorem correct (R : Type*) [CommRing R] (x y : Fin 4 → R) (k : Fin 4) :
     Hypercomplex.structAlgLinear_apply, Hypercomplex.diagonalMap_repr,
     Hypercomplex.diagonalMap_structAlg_apply, map_sub, map_add, map_neg, Finsupp.coe_sub,
     Finsupp.coe_add, Finsupp.coe_neg, Pi.sub_apply, Pi.add_apply, Pi.neg_apply, StructAlg.sub_apply,
-    StructAlg.add_apply, StructAlg.neg_apply, matrix_sum_smul_basis, matrix_basis_repr,
-    Matrix.mul_apply, Matrix.transpose_apply, Matrix.trace_fin_two, Matrix.trace_fin_three,
-    Matrix.sub_apply, Matrix.add_apply, Matrix.smul_apply, Matrix.neg_apply, Matrix.mulVec,
-    dotProduct]
+    StructAlg.add_apply, StructAlg.neg_apply, matrix_sum_smul_basis_reindex,
+    matrix_basis_repr_reindex, finProdFinEquiv_pair, Matrix.mul_apply, Matrix.transpose_apply,
+    Matrix.trace_fin_two, Matrix.trace_fin_three, Matrix.sub_apply, Matrix.add_apply,
+    Matrix.smul_apply, Matrix.neg_apply, Matrix.mulVec, dotProduct, Matrix.adjugate_fin_two,
+    Matrix.adjugate_fin_three, hP2_2_0_0, hP2_2_0_1, hP2_2_1_0, hP2_2_1_1]
   all_goals ring
 
 end Circuits.C000210

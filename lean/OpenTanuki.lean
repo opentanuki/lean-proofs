@@ -379,5 +379,6 @@ import OpenTanuki.FloatingPoint.Program
 import OpenTanuki.FloatingPoint.Scale
 import OpenTanuki.FloatingPoint.Analysis
 import OpenTanuki.FloatingPoint.Norm
+import OpenTanuki.FloatingPoint.Scaling
 
 /-! The shared framework for proofs of catalogue results. -/

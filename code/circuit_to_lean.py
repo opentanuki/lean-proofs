@@ -13,7 +13,10 @@ this script writes the module circuits/Circuits/<ID>.lean of the Lean library Ci
 * `correct`, the theorem that output k of the program is coordinate k of the catalogue's Lean map
   at the input coordinates, under the equations of the record's input domain if it has one;
 * for a program with divisions, `nonvanishing`, the theorem that the polynomials of the record's
-  nonvanishing hypothesis are nonzero at the generic point.
+  nonvanishing hypothesis are nonzero at the generic point, and `divisors`, `divisors_eq`, and
+  `divisors_ne_zero`, which list the divisor of each division and show at every point of every field
+  that it is a constant times a product of powers of these polynomials, and so nonzero wherever
+  they are.
 
 The statement of `correct` follows the Lean type of the map:
 
@@ -43,6 +46,27 @@ the script computes, are multiples of three kinds of identities:
 Lean checks every certificate, so that a wrong guess makes the build fail rather than prove
 anything false.
 
+The rules above serve the maps of the modules in DEDICATED_MODULES without parameters. Every other
+map goes through the general rule, which states the theorem in the same forms at the parameter
+values that the circuit record fixes, such as `cliffordProduct 0 2 R`. Its proof unfolds every
+definition of the catalogue that the map and its objects use and evaluates the structure constants
+with `simp` and `decide`. The support module Circuits.Support.General supplies the lemmas for the
+Lean type of each object:
+
+* an algebra `StructAlg R T` reads its products through the structure tensor `T`;
+* in any other algebra with a basis, the coordinates of a product are a bilinear form in the
+  coordinates of the factors whose coefficients are the structure constants, and a further lemma
+  evaluates these constants for monoid algebras and for quotients `R[X]/(g)`. For a quotient, the
+  proof first states the coordinates of the classes of `X^n`, which the script computes from the
+  remainders of `X^n` modulo `g` and Lean checks by divisibility;
+* an inverse `inverseRational b` is the vector of rational functions whose product with the generic
+  element is the identity. The script reads the structure constants from a circuit for the
+  object's multiplication, and Lean checks that the program's outputs satisfy this equation.
+
+When an earlier circuit of the same map and parameters has a module of the general rule, the
+proof of a new circuit rewrites the map with that circuit's theorem `correct` and compares the two
+programs, so that the map is evaluated only once.
+
 The map, its objects, and their bases are the declarations named in the `formalization` fields of
 the map and object records, so that the theorem is stated for the catalogue's own definitions. The
 programs are read by tools/circuits.py of the database checkout, the parser that its linter uses.
@@ -63,6 +87,7 @@ Circuits.<ID>.correct.
 import argparse
 import importlib.util
 import itertools
+import math
 import re
 import sys
 from fractions import Fraction
@@ -84,7 +109,8 @@ KEYWORDS = frozenset("""
     return scoped section set_option show sorry structure suffices syntax termination_by then
     theorem this try universe unless unsafe using variable where with Prop Sort Type alias nonrec
     builtin_initialize declare_syntax_cat elab_rules macro_rules module prelude meta extern
-    implemented_by register_simp_attr irreducible_def mut obtain rcases rintro""".split())
+    implemented_by register_simp_attr irreducible_def mut obtain rcases rintro to generalizing says only
+    hiding renaming""".split())
 COUNTS = {1: "an element", 2: "two elements", 3: "three elements", 4: "four elements"}
 # the lemmas that unfold the catalogue's helpers for vectors, matrices, linear maps, and the coordinates of
 # products, applied with `simp only` before the evaluation with `simp`
@@ -157,10 +183,24 @@ class Database:
 
     def find(self, kind, key):
         """A record by identifier, stored as <id>.yml or as <kind>.yml in its own directory."""
-        for path, text in self.load(kind):
-            if re.search(rf"^id: {re.escape(key)}\s*$", text, re.M):
-                return yaml.safe_load(text)
-        raise GeneratorError(f"the database has no {kind} {key}")
+        text = self.record_text(kind, key)
+        if text is None:
+            raise GeneratorError(f"the database has no {kind} {key}")
+        return yaml.load(text, Loader=getattr(yaml, "CSafeLoader", yaml.SafeLoader))
+
+    def record_text(self, kind, key):
+        """The text of a record by identifier, or None, from an index of the records of the kind built once."""
+        indexes = self.__dict__.setdefault("by_id", {})
+        texts = self.load(kind)
+        # the index follows the loaded texts, which a caller may drop to read new records
+        if kind not in indexes or indexes[kind][0] is not texts:
+            index = {}
+            for path, text in texts:
+                found = re.search(r"^id: (\S+)\s*$", text, re.M)
+                if found:
+                    index.setdefault(found[1], text)
+            indexes[kind] = (texts, index)
+        return indexes[kind][1].get(key)
 
     def load(self, kind):
         if kind not in self.texts:
@@ -231,10 +271,13 @@ class Database:
         return found
 
     def circuits(self):
-        """Every circuit record with its directory, in the order of their identifiers."""
-        found = [(yaml.safe_load(path.read_text(encoding="utf-8")), path.parent)
-                 for path in sorted((self.root / "circuits").glob("*/circuit.yml"))]
-        return sorted(found, key=lambda item: item[0]["id"])
+        """Every circuit record with its directory, in the order of their identifiers, read once."""
+        if getattr(self, "circuit_records", None) is None:
+            loader = getattr(yaml, "CSafeLoader", yaml.SafeLoader)
+            found = [(yaml.load(path.read_text(encoding="utf-8"), Loader=loader), path.parent)
+                     for path in sorted((self.root / "circuits").glob("*/circuit.yml"))]
+            self.circuit_records = sorted(found, key=lambda item: item[0]["id"])
+        return self.circuit_records
 
 
 # polynomials in the input coordinates and the inverses ⅟p, as {(coordinates, exponents): integer},
@@ -727,6 +770,10 @@ def primes_of(record, algorithm, mapping, program, checker, polynomials):
     base = mapping["base_ring"]
     assumed = set()
     for fact in [*record.get("assumptions", []), *algorithm.get("assumptions", [])]:
+        if fact.get("parameter") == base and fact.get("predicate") == "characteristic-equal" and \
+                type(fact.get("value")) is int:
+            # the characteristic, which the theorem assumes with `CharP` or `CharZero`
+            continue
         if fact.get("parameter") != base or fact.get("predicate") != "invertible" or type(fact.get("value")) is not int:
             raise GeneratorError(f"{record['id']}: the assumption {fact} has no Lean form in the generator")
         assumed |= checker.prime_factors(abs(fact["value"]))
@@ -744,8 +791,11 @@ def argument_names(mapping, program, reserved):
     used |= {line.name for line in program.lines} | set(program.constants)
     out = []
     pool = [s.get("symbol", "") for s in mapping["inputs"]] + list("xyzuvw")
+    # when the program uses every short name, the inputs take fresh names arg1, arg2, ... that no wire uses
+    pool += [f"arg{k}" for k in range(1, 4 * len(program.inputs) + len(used) + 2)]
     for _ in program.inputs:
-        name = next((c for c in pool if re.fullmatch(r"[a-z][A-Za-z0-9]*", c) and c not in used and c not in out), None)
+        name = next((c for c in pool if re.fullmatch(r"[a-z][A-Za-z0-9]*", c) and c not in used and c not in out
+                     and c not in KEYWORDS), None)
         if name is None:
             raise GeneratorError(f"{mapping['id']}: no free name for an input")
         out.append(name)
@@ -790,6 +840,9 @@ class Circuit:
             self.program = checker.parse(self.file.read_text(encoding="utf-8"))
         except checker.CircuitError as error:
             raise GeneratorError(f"{key}: {record['file']}: {error}") from error
+        except OSError as error:
+            # a record whose circuit file is gone, such as a submission rolled back while the script runs
+            raise GeneratorError(f"{key}: cannot read {record['file']}: {error}") from error
         program = self.program
         self.algorithm = db.find("algorithm", record["algorithm"])
         self.mapping = db.find("map", self.algorithm["map"])
@@ -857,7 +910,20 @@ class Circuit:
 
     def binders(self, cls="CommRing"):
         ring = self.ring
-        return [f"({ring} : Type*)", f"[{cls} {ring}]", *(f"[Invertible ({p} : {ring})]" for p in self.primes)]
+        return [f"({ring} : Type*)", f"[{cls} {ring}]", *(f"[Invertible ({p} : {ring})]" for p in self.primes),
+                *self.characteristic_binders()]
+
+    def characteristic_binders(self):
+        """The binders of the characteristic that the records assume: `[CharP R p]`, or `[CharZero R]` for 0."""
+        base = self.mapping["base_ring"]
+        out = []
+        for fact in [*self.record.get("assumptions", []), *self.algorithm.get("assumptions", [])]:
+            if fact.get("parameter") == base and fact.get("predicate") == "characteristic-equal":
+                value = fact["value"]
+                binder = f"[CharZero {self.ring}]" if value == 0 else f"[CharP {self.ring} {value}]"
+                if binder not in out:
+                    out.append(binder)
+        return out
 
     def input_binders(self):
         out, groups = [], itertools.groupby(zip(self.args, self.program.inputs), key=lambda item: len(item[1]))
@@ -928,8 +994,18 @@ class Circuit:
         outputs, primes = self.outputs(), self.primes
         out = []
         for name, output in zip(self.program.outputs, outputs):
+            if not self.domain and getattr(self, "rational_map", False):
+                # a map over a field whose definition has inverses: its coordinates come out with p⁻¹, which only
+                # the field closing removes, whatever the coefficients of the output
+                out.append(([], RATIONAL))
+                continue
             if not self.domain:
                 target, parts = certificate(output, primes)
+                if target is None and getattr(self, "rational_field", False):
+                    # a map with rational coefficients over a field: the closing writes each ⅟p as p⁻¹ and clears the
+                    # denominators
+                    out.append(([], RATIONAL))
+                    continue
                 if target is None:
                     raise GeneratorError(f"{self.key}: the output {name} has a coefficient that is not an integer once "
                                          f"each inverse ⅟p is 1/p, so it is no coordinate of {self.mapping['id']}")
@@ -955,7 +1031,11 @@ class Circuit:
         return out
 
     def closing(self, cofactor_list, parts):
-        """The tactic that closes one output: ring, or linear_combination with the certificate."""
+        """The tactic that closes one output: ring, or linear_combination with the certificate, or for an output with
+        rational coefficients over a field, `ring` or `field_simp` after writing each ⅟p as p⁻¹."""
+        if parts == RATIONAL:
+            return wrap("  · first | ((try simp only [invOf_eq_inv]); ring1) | ((try simp only [invOf_eq_inv]); "
+                        "field_simp; done) | ((try simp only [invOf_eq_inv]); field_simp; ring1)", 6)
         primes, ring = self.primes, self.ring
         terms = [f"({poly_text(c, self.labels, primes, ring)}) * {h}"
                  for c, h in zip(cofactor_list, self.hyp_names) if c]
@@ -971,16 +1051,17 @@ class Circuit:
             return "  · ring"
         return wrap("  · linear_combination " + " + ".join(terms), 6)
 
-    def closings(self, certificates):
+    def closings(self, certificates, tolerant=False):
         """The tactics that close the outputs after `fin_cases`: `linear_combination` for each output that needs a
-        certificate, addressed by its case, and `ring` for every other output that the evaluation left open."""
+        certificate, addressed by its case, and `ring` for every other output that the evaluation left open. With
+        tolerant, a case that the evaluation closed already is skipped rather than an error."""
         out, rest = [], False
         for k, (cofactor_list, parts) in enumerate(certificates):
             tactic = self.closing(cofactor_list, parts)
             if tactic == "  · ring":
                 rest = True
             else:
-                out.append(wrap(f"  case «{k}» =>" + tactic.removeprefix("  ·"), 6))
+                out.append(wrap(f"  {'try ' if tolerant else ''}case «{k}» =>" + tactic.removeprefix("  ·"), 6))
         if rest:
             out.append("  all_goals ring")
         return out
@@ -1011,11 +1092,17 @@ class Circuit:
                 "set_option linter.unreachableTactic false in"]
 
     def inverse_haves(self, certificates):
+        if any(parts == RATIONAL for _, parts in certificates):
+            # `field_simp` clears the denominators p once it knows that they are nonzero
+            return [f"  have hne{p} : ({p} : {self.ring}) ≠ 0 := Invertible.ne_zero _" for p in self.primes]
         used = [p for n, p in enumerate(self.primes) if any(parts[n][0] for _, parts in certificates)]
         return [f"  have h{p} : ({p} : {self.ring}) * ⅟{p} = 1 := mul_invOf_self {p}" for p in used]
 
     def summary(self, certificates):
         """The closing phrase of the module docstring's description of the proof."""
+        if any(parts == RATIONAL for _, parts in certificates):
+            return ("closes each output with `ring` or `field_simp` after writing each inverse ⅟p as p⁻¹, since the "
+                    "map has rational coefficients.")
         relations = []
         if any(parts[n][0] for _, parts in certificates for n in range(len(self.primes))):
             used = [p for n, p in enumerate(self.primes) if any(parts[n][0] for _, parts in certificates)]
@@ -1078,11 +1165,43 @@ class Circuit:
         return f" that satisfy {listing(texts)}"
 
 
+def load_algebraic():
+    """The proof rule for circuits with algebraic constants, code/circuit_algebraic.py, loaded once from its path."""
+    if "circuit_algebraic" not in sys.modules:
+        spec = importlib.util.spec_from_file_location("circuit_algebraic", Path(__file__).with_name("circuit_algebraic.py"))
+        sys.modules["circuit_algebraic"] = module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+    return sys.modules["circuit_algebraic"]
+
+
+def load_rule(name):
+    """A proof rule in the module code/<name>.py beside this script, loaded once from its path."""
+    if name not in sys.modules:
+        spec = importlib.util.spec_from_file_location(name, Path(__file__).with_name(f"{name}.py"))
+        sys.modules[name] = module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+    return sys.modules[name]
+
+
 def module_text(db, record, directory):
     """The Lean module of one circuit."""
+    groups = load_rule("circuit_group_algebras")
+    if groups.applies(db, record, directory):
+        return groups.module_text(db, record, directory, GeneratorError)
+    algebraic = load_algebraic()
+    if algebraic.applies(db, record, directory):
+        return algebraic.module_text(db, record, directory, GeneratorError)
+    fields = load_rule("circuit_field_constants")
+    if fields.applies(db, record, directory):
+        return fields.module_text(db, record, directory, GeneratorError)
+    coordinate = load_rule("circuit_coordinate_maps")
+    if coordinate.applies(db, record, directory):
+        return coordinate.module_text(db, record, directory, GeneratorError)
     circuit = Circuit(db, record, directory)
     key, mapping = circuit.key, circuit.mapping
-    if circuit.values or mapping["formalization"]["module"] not in DEDICATED_MODULES:
+    # a definition with a hypothesis on its field, such as its characteristic, needs the general rule's statement
+    if circuit.values or mapping["formalization"]["module"] not in DEDICATED_MODULES or \
+            re.search(r"\[CharP ", declaration(mapping, "the statement")["source"].split(":=")[0]):
         return general_module(circuit)
     decl = declaration(mapping, "the statement")
     helpers = None if circuit.divides else structure_constant_product(mapping, circuit.objects)
@@ -1118,7 +1237,7 @@ DEDICATED_MODULES = frozenset({
     "Catalogue.Maps.PureQuaternionMultiplication"})
 # the names of the database's parameters for the Greek letters of Lean binders
 PARAMETER_NAMES = {"δ": "delta", "β": "beta", "ξ": "xi", "ζ": "zeta", "α": "alpha", "θ": "theta", "ω": "omega",
-                   "Φ": "Phi", "λ": "lambda", "ℓ": "l", "γ": "gamma", "ε": "epsilon", "μ": "mu", "ν": "nu"}
+                   "Φ": "Phi", "λ": "lambda", "lam": "lambda", "ℓ": "l", "γ": "gamma", "ε": "epsilon", "μ": "mu", "ν": "nu"}
 # the lemmas that write the elements, products, and coordinates of an algebra `StructAlg R T` explicitly
 STRUCT_ALG_LEMMAS = ["structAlg_sum_smul_basis", "StructAlg.basis_repr", "StructAlg.mul_apply",
                      "structAlg_equivFun_symm_apply_apply"]
@@ -1131,13 +1250,29 @@ STRUCTURE_CONSTANTS = {
 }
 QUOTIENT_LEMMAS = ["structureTensor_monicQuotientBasis", "Nat.cast_ofNat", "Fin.val_zero", "Fin.val_one",
                    "Fin.val_two"]
+QUATERNION_ALGEBRA_LEMMAS = ["quaternionAlgebra_sum_smul_basis", "quaternionAlgebra_repr"]
+# the Lean types of objects whose coordinate vectors the general rule indexes by the basis's own size expression;
+# none at present, since numerals serve every proof rule
+EXPRESSION_INDEXED = frozenset()
 # the lemmas that write the elements and coordinates of matrices explicitly, for the first stage and the evaluation
 MATRIX_LEMMAS = ["matrix_sum_smul_basis_reindex", "matrix_basis_repr_reindex", "finProdFinEquiv_pair"]
 MATRIX_EVALUATE = ["Matrix.mul_apply", "Matrix.of_apply", "Matrix.transpose_apply", "Matrix.trace_fin_two",
                    "Matrix.trace_fin_three", "Matrix.det_fin_two", "Matrix.det_fin_three", "Matrix.sub_apply",
                    "Matrix.add_apply", "Matrix.smul_apply", "Matrix.neg_apply", "finProdFinEquiv_symm_apply",
-                   "finProdFinEquiv_pair", "Fin.divNat", "Fin.modNat", "Matrix.mulVec", "dotProduct"]
+                   "Fin.divNat", "Fin.modNat", "Matrix.mulVec", "dotProduct", "Matrix.adjugate_fin_two",
+                   "Matrix.adjugate_fin_three"]
+# the trace form and the norm polynomial: the lemmas of the first stage and of the evaluation, and the largest
+# dimension whose determinant the evaluation expands
+TRACE_LEMMAS = (["traceForm_apply"], ["traceForm_apply"])
+NORM_LEMMAS = (["normPolynomial", "mulMatrixPolynomial"],
+               ["Matrix.det_succ_row_zero", "Matrix.det_fin_zero", "Matrix.submatrix_apply", "Matrix.of_apply",
+                "Fin.succAbove_zero", "Fin.succ_succAbove_zero", "Fin.succ_succAbove_succ", "Fin.sum_univ_succ"])
+NORM_DIMENSION = 5
+# the certificate of an output with rational coefficients, which the closing proves over a field without one
+RATIONAL = "rational"
 SUPPORT_GENERAL = "Circuits.Support.General"
+# the support module for the maps of algebras given by structure constants that apply linear maps given on the basis
+SUPPORT_EVALUATION = "Circuits.Support.Evaluation"
 # the lemmas that evaluate a sign `(-1) ^ n` once `decide` settles the parity of `n`
 SIGN_LEMMAS = ["Even.neg_one_pow", "Odd.neg_one_pow"]
 # the lemmas that evaluate linear maps given on a basis, bilinear maps given by formulas or tensors, and finite sums
@@ -1149,11 +1284,31 @@ GENERAL_EVALUATE = ["map_sum", "map_smul", "Module.Basis.constr_basis", "Finset.
                     "Finsupp.coe_finsetSum", "cross_apply", "map_mul", "map_pow", "MvPolynomial.eval_X",
                     "MvPolynomial.eval_C", "Matrix.of_apply", "Matrix.det_fin_two", "Matrix.det_fin_three"]
 # the framework's definitions that the general rule unfolds when an object's definition names them
-FRAMEWORK_UNFOLD = {"Tensor.cayleyDickson": ["OpenTanuki.Tensor.cayleyDickson", "OpenTanuki.cdSign"]}
+FRAMEWORK_UNFOLD = {"Tensor.cayleyDickson": ["OpenTanuki.Tensor.cayleyDickson", "OpenTanuki.cdSign"],
+                    "cdSign": ["OpenTanuki.cdSign"],
+                    "slBracket": ["OpenTanuki.Tensor.slBracket", "OpenTanuki.Tensor.slCoord",
+                                  "OpenTanuki.Tensor.slBasis", "OpenTanuki.Tensor.offDiagonalPositions",
+                                  "Matrix.mul_apply", "Matrix.sub_apply"]}
+FRAMEWORK_TENSORS = frozenset({"polyMul", "matMul", "cyclicConvolution", "directSum", "kronPow", "gametic", "zygotic",
+                               "spinFactor", "powerIndex", "heisenberg", "almostAbelian", "nullFiliform",
+                               "nullFiliformZinbiel", "nullFiliformLeibniz", "filiformLeibniz", "leibnizL34",
+                               "zinbielZ44", "zinbielZ45", "simMatMul", "dyadicConvolution", "oneLayerBoundary"})
 # declarations that the general rule never unfolds: the helpers that the dedicated lemmas read
 KEPT_FOLDED = frozenset({"StructAlg", "Tensor", "diagonalPolynomial", "bilinearTensor", "structureTensor",
-                         "tensorBilin", "monicQuotientBasis"})
-KEPT_PREFIXES = ("StructAlg.", "Tensor.")
+                         "tensorBilin", "monicQuotientBasis", "upperCoord", "lowerCoord", "strictCoord", "traceForm"})
+# the indices of the coordinates of structured square matrices among the positions in row-major order: the helper,
+# the relation between the row `i` and the column `j` that its proof argument states, and the positions it counts
+COORDINATE_HELPERS = {"upperCoord": ("{i} ≤ {j}", lambda i, j: i <= j),
+                      "lowerCoord": ("{j} ≤ {i}", lambda i, j: j <= i),
+                      "strictCoord": ("{i} < {j}", lambda i, j: i < j)}
+# the matrices with given coordinates, and the coordinate helpers that their entries read
+MATRICES_OF_COORDINATES = {"upperOfCoords": ["upperCoord"], "lowerOfCoords": ["lowerCoord"],
+                           "symmetricOfCoords": ["upperCoord"], "skewOfCoords": ["strictCoord"],
+                           "diagSkewOfCoords": ["upperCoord"], "denseOfCoords": []}
+MATRIX_PRODUCT_LEMMAS = ["Matrix.mul_apply", "Matrix.mulVec", "dotProduct", "min_def", "max_def", "finProdFinEquiv_pair"]
+KEPT_PREFIXES = ("StructAlg.", "Tensor.", "Hypercomplex.")
+# the helpers under these prefixes that no lemma reads, which the general rule unfolds
+UNFOLDED_HELPERS = frozenset({"Hypercomplex.tensorOfBilin"})
 LEAN_HEADER = re.compile(r"^(?:@\[[^\]]*\]\s*)*(?:(?:noncomputable|private|protected|partial|unsafe|scoped|nonrec)\s+)*"
                          r"(def|abbrev|theorem|lemma|instance|structure|class|inductive|irreducible_def)\s+"
                          r"(?:\([^)]*\)\s*)?([^\s:(\[{]+)?")
@@ -1230,13 +1385,15 @@ class LeanIndex:
                     continue
                 found.append(full)
                 queue.append(full)
+        self.visited = seen
         return found
 
     def unfoldable(self, name):
         """Whether the general rule unfolds a declaration: a definition that is not a type and not one of the helpers
         that the support lemmas read."""
         kind, source, _, _ = self.decls[name]
-        if kind not in ("def", "abbrev") or short(name) in KEPT_FOLDED or short(name).startswith(KEPT_PREFIXES):
+        if kind not in ("def", "abbrev") or short(name) in KEPT_FOLDED or \
+                short(name).startswith(KEPT_PREFIXES) and short(name) not in UNFOLDED_HELPERS:
             return False
         return re.search(r":\s*Type[\s_*u]*:=", source) is None
 
@@ -1331,7 +1488,70 @@ def lean_value(value):
         return "true" if value else "false"
     if isinstance(value, int):
         return str(value)
+    if isinstance(value, str) and re.fullmatch(r"[\w^+*.\-]+", value):
+        # a polynomial in `x`, a matrix of digits, or another compact value of the worklist, written as it is
+        return value
     raise GeneratorError(f"the parameter value {value!r} has no Lean form in the generator")
+
+
+def parenthesized(text):
+    """Whether a Lean expression is one pair of parentheses around the rest."""
+    if not text.startswith("(") or not text.endswith(")"):
+        return False
+    depth = 0
+    for i, ch in enumerate(text):
+        depth += ch == "("
+        depth -= ch == ")"
+        if depth == 0 and i < len(text) - 1:
+            return False
+    return True
+
+
+def element_value(value, kind, ring_binder, values):
+    """The Lean text of a parameter value that is an element of the base ring (an integer) or a polynomial in `X`
+    with integer coefficients over it (a string such as `X^4 + X + 1`), typed by the binder's kind, or None."""
+    ring = values.get(ring_binder, ring_binder) if ring_binder else None
+    if ring and kind in (ring, ring_binder, f"({ring})") and isinstance(value, int) and not isinstance(value, bool):
+        return f"({value} : {ring})"
+    if ring and re.fullmatch(rf"\(?(?:{re.escape(ring)}|{re.escape(ring_binder)})\)?ˣ", kind.strip()) and value in (1, -1):
+        # a unit of the base ring: 1 or -1
+        return f"({value} : {ring}ˣ)"
+    kind = kind.strip()
+    digits = str(value) if isinstance(value, (str, int)) and re.fullmatch(r"\d+(?:\.\d+)*", str(value)) else None
+    pairs = re.fullmatch(r"(?:Fin (\d+) → |Finset \()Fin (\d+) × Fin (\d+)\)?", kind)
+    if pairs and digits and all(len(t) == 2 for t in digits.split(".")):
+        # a list or a set of positions, each written as its row and column counted from 1
+        items = [(int(t[0]) - 1, int(t[1]) - 1) for t in digits.split(".")]
+        if all(i < int(pairs[2]) and j < int(pairs[3]) for i, j in items):
+            body = ", ".join(f"({i}, {j})" for i, j in items)
+            if kind.startswith("Fin ") and len(items) == int(pairs[1]):
+                return f"(![{body}] : {kind})"
+            if kind.startswith("Finset"):
+                return f"({{{body}}} : {kind})"
+    tuple_ = re.fullmatch(r"Fin (\d+) → ℕ", kind)
+    if tuple_ and digits and "." not in digits and len(digits) == int(tuple_[1]):
+        return f"(![{', '.join(digits)}] : {kind})"
+    table = re.fullmatch(r"\(Fin (\d+) → ZMod 2\) → \(?Fin 1 → ZMod 2\)?", kind)
+    if table and digits and "." not in digits and len(digits) == 2 ** int(table[1]):
+        # a Boolean function given by its table, the first input bit the highest
+        n = int(table[1])
+        points = [f"x = ![{', '.join(format(i, f'0{n}b'))}]" for i, b in enumerate(digits) if b == "1"]
+        condition = " ∨ ".join(points) if points else "False"
+        return f"(fun x => ![if {condition} then 1 else 0] : {kind})"
+    matrix = re.fullmatch(r"Matrix \(Fin (\d+|\([^()]*\))\) \(Fin (\d+|\([^()]*\))\) (.+)", kind.strip())
+    if matrix and isinstance(value, (str, int)) and re.fullmatch(r"\d+(?:\.\d+)*", str(value)):
+        # a matrix written as its rows of one-digit entries, separated by dots
+        rows = str(value).split(".")
+        size = [nat_expression(re.sub(r"^\((.*)\)$", r"\1", t)) for t in (matrix[1], matrix[2])]
+        if len(rows) == size[0] and all(len(r) == size[1] for r in rows):
+            entries = "; ".join(", ".join(r) for r in rows)
+            return f"(!![{entries}] : {kind.strip()})"
+    polynomial = re.fullmatch(r"(?:Polynomial\s+(.+)|(.+)\[X\])", kind.strip())
+    if polynomial and isinstance(value, str):
+        coefficients = univariate(value.replace("x", "X"))
+        if coefficients:
+            return f"({polynomial_text(coefficients)} : Polynomial {polynomial[1] or polynomial[2]})"
+    return None
 
 
 def substitute(text, values):
@@ -1447,7 +1667,7 @@ def univariate(text):
             if take() != ")":
                 raise ValueError
             return v
-        if t == "X":
+        if t in ("X", "x"):
             return [0, 1]
         if t == "C":
             return atom()
@@ -1545,6 +1765,9 @@ class Instance:
         ring = circuit.ring
         self.values, self.cls, self.hypotheses, args, self.ring_binder = {}, None, [], [], None
         stated = {PARAMETER_NAMES.get(n, n): v for n, v in circuit.values.items()}
+        # a Lean binder spelled as the database's name without its underscore, such as `Da` for `D_a`
+        stated.update({n.replace("_", ""): v for n, v in circuit.values.items() if "_" in n and
+                       n.replace("_", "") not in stated})
         groups = split_binders(binders)
         # the Lean name of the base ring: the type argument with a ring or field instance, whatever its name
         rings = [m[2] for b, _, k in groups if b == "[" for m in [re.fullmatch(r"(CommRing|Field) (\w+)", k)] if m]
@@ -1570,6 +1793,25 @@ class Instance:
                     value = lean_value(stated[PARAMETER_NAMES.get(name, name)])
                     self.values[name] = value
                     args.append(value)
+                elif PARAMETER_NAMES.get(name, name) in stated and \
+                        element_value(stated[PARAMETER_NAMES.get(name, name)], substitute(kind, self.values),
+                                      self.ring_binder, self.values) is not None:
+                    # an element of the base ring or a polynomial over it that the circuit fixes
+                    value = element_value(stated[PARAMETER_NAMES.get(name, name)], substitute(kind, self.values),
+                                          self.ring_binder, self.values)
+                    self.values[name] = value
+                    args.append(value)
+                elif re.fullmatch(r"IsPrimitiveRoot \(-1 : [^()]+\) 2", substitute(kind, self.values)):
+                    # -1 is a primitive square root of unity where 2 is invertible, which the theorem assumes
+                    args.append("isPrimitiveRoot_neg_one_two")
+                    self.values[name] = "isPrimitiveRoot_neg_one_two"
+                    self.hypotheses.append(f"Invertible (2 : {ring})")
+                elif re.search(r"\b(?:degree|natDegree|coeff|Monic)\b", kind) and \
+                        any(re.search(rf"\b{re.escape(n)}\b", kind) for n in self.values):
+                    # the degree, the leading coefficient, or the monicity of a polynomial that the circuit fixes;
+                    # the types that take the proof as an argument take the same proof
+                    args.append("(by quotient_side)")
+                    self.values[name] = "(by quotient_side)"
                 elif re.search(r"[<≤≠]|\bNat\.Prime\b", kind) and \
                         nat_expression(re.sub(r"[<≤≠]", "+", substitute(kind, self.values))) is not None:
                     # a side condition on the parameters, which `norm_num` proves at their values
@@ -1587,6 +1829,9 @@ class Instance:
                 self.ring_type = re.sub(r"^\((.*)\)$", r"\1", ring_arg)
             else:
                 raise GeneratorError(f"{key}: the generator cannot read the base ring of {self.decl['name']}")
+            while re.fullmatch(r"\((.*)\)", self.ring_type) and self.ring_type.count("(") == 1:
+                self.ring_type = self.ring_type[1:-1]
+            self.ring_type = substitute(self.ring_type, self.values)
             self.cls = "CommRing"
         else:
             self.ring_type = ring
@@ -1600,7 +1845,14 @@ class Instance:
     def unfold(self, first=False):
         """The catalogue's definitions that the map's definition and the definitions of its objects use. For the
         first stage, which writes the elements of the objects in coordinates, the structure tensors stay folded, since
-        the types of the objects contain them."""
+        the types of the objects contain them. The index's `visited` holds the names that the closure saw."""
+        cache = self.__dict__.setdefault("unfold_cache", {})
+        if first not in cache:
+            cache[first] = (self.compute_unfold(first), set(self.index.visited))
+        self.index.visited = set(cache[first][1])
+        return list(cache[first][0])
+
+    def compute_unfold(self, first):
         roots = [self.decl["name"]]
         for obj in self.circuit.objects:
             if obj:
@@ -1610,11 +1862,106 @@ class Instance:
             found = [n for n in found if not self.index.is_tensor(n)]
         out = [short(n) for n in found if n != self.decl["name"]]
         if not first:
-            sources = [self.index.decls[n][1] for n in [*roots, *found] if n in self.index.decls]
+            sources = [self.index.decls[n][1] for n in [*roots, *found, *sorted(self.index.visited)]
+                       if n in self.index.decls]
             for key, names in FRAMEWORK_UNFOLD.items():
                 if any(key in source for source in sources):
                     out += names
+            # the standard tensors of the framework that the definitions name, such as `Tensor.polyMul`
+            for source in sources:
+                for name in re.findall(r"(?<![\w.])(?:OpenTanuki\.)?Tensor\.([a-z]\w*)", source):
+                    if name in FRAMEWORK_TENSORS:
+                        out.append(f"OpenTanuki.Tensor.{name}")
         return unique(out)
+
+    def structured_matrices(self):
+        """For a map of structured square matrices whose `_apply` theorem writes it with matrices of given coordinates,
+        such as `upperOfCoords`: that theorem, the definitions of those matrices, and the facts that give the index of
+        each coordinate at the circuit's matrix sizes, decided from the positions in row-major order, with their names.
+        None for every other map."""
+        name = self.decl["name"] + "_apply"
+        found = self.index.decls.get(name)
+        if found is None or found[0] != "theorem":
+            return None
+        statement = re.split(r":=", found[1], maxsplit=1)[0]
+        matrices = [m for m in MATRICES_OF_COORDINATES if re.search(rf"\b{m}\b", statement)]
+        helpers = {h for m in matrices for h in MATRICES_OF_COORDINATES[m]}
+        helpers |= {h for h in COORDINATE_HELPERS if re.search(rf"\b{h}\b", self.decl["source"])}
+        if not matrices and not helpers:
+            return None
+        sizes = sorted({v for v in self.circuit.values.values() if isinstance(v, int) and 1 <= v <= 6})
+        lines, names = [], []
+        for helper in sorted(helpers):
+            relation, holds = COORDINATE_HELPERS[helper]
+            for n in sizes:
+                positions = [(i, j) for i in range(n) for j in range(n) if holds(i, j)]
+                for index, (i, j) in enumerate(positions):
+                    fact = f"h{helper[0].upper()}{n}_{i}_{j}"
+                    condition = relation.format(i=f"({i} : Fin {n})", j=j) if relation.startswith("{i}") else \
+                        relation.format(j=f"({j} : Fin {n})", i=i)
+                    lines.append(wrap(f"  have {fact} : ∀ h : {condition}, {helper} {n} {i} {j} h = "
+                                      f"⟨{index}, by decide⟩ := by decide", 6))
+                    names.append(fact)
+        return short(name), [*matrices, *MATRIX_PRODUCT_LEMMAS], lines, names
+
+    def matrix_positions(self):
+        """The facts that give the number `c i + j` of each position `(i, j)` of `Fin r × Fin c` under
+        `finProdFinEquiv`, decided, with their names: for objects of square matrices whose basis is numbered row by
+        row, at the matrix size, and for maps that number pairs of indices this way, at every factorization of the
+        sizes of their spaces. The positions carry the numbered index type as a numeral, which the general lemma
+        about `finProdFinEquiv` does not match."""
+        shapes = []
+        for index, obj in enumerate(self.circuit.objects):
+            if obj and self.index.type_head(declaration(obj, "x")["name"]) == "Matrix":
+                n = math.isqrt(self.circuit.sizes[index])
+                if n * n == self.circuit.sizes[index]:
+                    shapes.append((n, n))
+        if not shapes:
+            self.unfold()
+            names = [self.decl["name"], *self.index.visited]
+            if any("finProdFinEquiv" in self.index.decls[n][1] for n in names if n in self.index.decls):
+                shapes = [(r, size // r) for size in sorted(set(self.circuit.sizes)) if size <= 36
+                          for r in range(2, size // 2 + 1) if size % r == 0]
+        # a matrix that the circuit fixes is read at the positions of the coordinates, numbered back to pairs
+        matrices = any("!![" in v for v in self.values.values() if isinstance(v, str))
+        if matrices:
+            shapes += [(r, size // r) for size in sorted(set(self.circuit.sizes)) if size <= 8
+                       for r in (1, size)]
+        lines, names = [], []
+        for r, c in unique(shapes):
+            for i in range(r):
+                for j in range(c):
+                    name = f"hP{r}_{c}_{i}_{j}"
+                    names.append(name)
+                    lines.append(wrap(f"  have {name} : @DFunLike.coe (Fin {r} × Fin {c} ≃ Fin {r * c}) _ _ _ "
+                                      f"finProdFinEquiv (({i} : Fin {r}), ({j} : Fin {c})) = {c * i + j} := by decide",
+                                      6))
+                    if matrices:
+                        name = f"hQ{r}_{c}_{c * i + j}"
+                        names.append(name)
+                        lines.append(wrap(f"  have {name} : @DFunLike.coe (Fin {r * c} ≃ Fin {r} × Fin {c}) _ _ _ "
+                                          f"(@finProdFinEquiv {r} {c}).symm ({c * i + j} : Fin {r * c}) = "
+                                          f"(({i} : Fin {r}), ({j} : Fin {c})) := by decide", 6))
+        return lines, names
+
+    def mentions(self, pattern):
+        """Whether the map's definition, or a definition of the catalogue that it uses, contains the pattern."""
+        self.unfold()
+        names = [self.decl["name"], *self.index.visited]
+        return any(re.search(pattern, re.split(r":=", self.index.decls[n][1], maxsplit=1)[-1])
+                   for n in names if n in self.index.decls)
+
+    def uses_constr(self):
+        """Whether the map's definition, or a definition that it uses, gives a linear map on a basis."""
+        self.unfold()
+        names = [self.decl["name"], *self.index.visited]
+        return any(re.search(r"\.constr\b", self.index.decls[n][1]) for n in names if n in self.index.decls)
+
+    def uses(self, name):
+        """Whether the map's definition names a declaration of the catalogue, directly or through the definitions
+        that it uses."""
+        self.unfold()
+        return name in self.index.visited
 
     def lemmas(self):
         """The lemmas of the support modules that write the elements of the map's objects in coordinates, for the
@@ -1629,9 +1976,17 @@ class Instance:
                 _, unfold, evaluate = ALGEBRAS[short(name)]
                 first += unfold
                 second += unfold + evaluate
+            elif head == "StructAlg" and self.uses_constr():
+                # a linear map given on the basis applies to the element with coordinate vector `x` in the first
+                # stage, before `simp` writes that element as `x` itself, and to any other element in the second
+                first += STRUCT_ALG_LEMMAS + ["structAlg_constr_apply"]
+                second += STRUCT_ALG_LEMMAS + ["structAlg_constr_apply", "structAlg_constr_apply_element"]
             elif head == "StructAlg":
                 first += STRUCT_ALG_LEMMAS
-                second += STRUCT_ALG_LEMMAS
+                second += STRUCT_ALG_LEMMAS + ["structAlg_constr_apply"]
+            elif head in ("ℍ", "QuaternionAlgebra"):
+                first += QUATERNION_ALGEBRA_LEMMAS
+                second += QUATERNION_ALGEBRA_LEMMAS
             elif head == "Matrix":
                 first += MATRIX_LEMMAS
                 second += MATRIX_LEMMAS + MATRIX_EVALUATE
@@ -1645,10 +2000,23 @@ class Instance:
             elif head in STRUCTURE_CONSTANTS:
                 first += BASIS_LEMMAS
                 second += BASIS_LEMMAS + STRUCTURE_CONSTANTS[head]
-            else:
-                raise GeneratorError(f"{self.circuit.key}: the general rule has no lemmas for the structure "
-                                     f"constants of {obj['id']}, whose Lean type is {head}")
+        if "StructAlg.mul_apply" not in second and self.computes_in_struct_alg():
+            # a polynomial map that computes in an algebra given by structure constants over a ring of polynomials
+            constr = ["structAlg_constr_apply"] if self.uses_constr() else []
+            first += STRUCT_ALG_LEMMAS + constr
+            second += STRUCT_ALG_LEMMAS + ["structAlg_constr_apply"] + \
+                (["structAlg_constr_apply_element"] if constr else [])
         return unique(first), unique(second)
+
+    def computes_in_struct_alg(self):
+        """Whether the map's definition, or a definition that it uses, names a type of the catalogue that is an
+        algebra given by structure constants, while none of the map's objects is one."""
+        if any(o and self.index.type_head(declaration(o, "x")["name"]) == "StructAlg" for o in self.circuit.objects):
+            return False
+        self.unfold()
+        return any(self.index.decls[n][0] in ("def", "abbrev") and
+                   re.search(r":\s*Type[\s_*u]*:=", self.index.decls[n][1]) and self.index.type_head(n) == "StructAlg"
+                   for n in self.index.visited if n in self.index.decls)
 
     def quotient_facts(self, obj):
         """For an object `R[X]/(g)` with the basis `1, X, ..., X^(d-1)`: the facts that give the coordinates of the
@@ -1665,7 +2033,7 @@ class Instance:
                                  f"monicQuotientBasis, which {obj['id']} does not use")
         header = re.search(r"\b(?:def|abbrev)\s+[\w.']+", main["source"])
         body = re.split(r":=", main["source"][header.end():] if header else main["source"], maxsplit=1)[-1].strip()
-        found = re.match(r"AdjoinRoot\s*\((.*)\)\s*$", body, re.S)
+        found = re.match(r"AdjoinRoot\s*\((.*)\)\s*$", body, re.S) or re.match(r"AdjoinRoot\s+([\w.']+)\s*$", body)
         if not found:
             raise GeneratorError(f"{self.circuit.key}: cannot read the polynomial of {obj['id']}")
         poly = re.split(r"\s:\s", re.sub(r"\s+", " ", found[1]), maxsplit=1)[0]
@@ -1674,6 +2042,10 @@ class Instance:
         names = [n for b, ns, _ in split_binders(signature_found[0]) if b == "(" for n in ns] \
             if signature_found else []
         poly = substitute(poly, dict(zip(names, args)))
+        # a polynomial that the circuit fixes comes with its type, and so do the integers in it
+        poly = re.sub(r"^\((.*)\s:\s[^:]*\)$", r"\1", poly.strip())
+        for _ in range(3):
+            poly = re.sub(r"↑?\(\(?(-?\d+) : [^()]+\)(?: : [^()]+\))?", r"(\1)", poly)
         g = univariate(poly)
         if not g or g[-1] != 1:
             raise GeneratorError(f"{self.circuit.key}: the polynomial {poly} of {obj['id']} is not a monic "
@@ -1689,7 +2061,7 @@ class Instance:
             lines.append(wrap(f"    monicQuotientBasis_repr_mk_of_dvd _ _ _ _ _ _ (Dvd.intro ({polynomial_text(q)}) "
                               f"(by simp only [Fin.sum_univ_succ, Fin.sum_univ_zero, Matrix.cons_val_zero, "
                               f"Matrix.cons_val_succ, Fin.val_zero, Fin.val_succ, map_one, map_zero, map_neg, "
-                              f"map_ofNat]; ring)) k", 6))
+                              f"map_ofNat{', Units.val_neg, Units.val_one' if 'ˣ' in basis_text else ''}]; ring)) k", 6))
             names_out.append(name)
         self.quotient_cache[obj["id"]] = (lines, names_out, short(basis["name"]))
         return self.quotient_cache[obj["id"]]
@@ -1711,13 +2083,14 @@ class Instance:
                     bound = (space.get("bindings") or {}).get(PARAMETER_NAMES.get(n, n), {})
                     if isinstance(bound, dict) and "parameter" in bound:
                         name = bound["parameter"]
+                        lean_names = [k for k in self.values if PARAMETER_NAMES.get(k, k) == name]
                         args.append(self.ring_type if name == self.circuit.mapping["base_ring"]
-                                    else lean_value(stated[name]))
+                                    else self.values[lean_names[0]] if lean_names else lean_value(stated[name]))
                     else:
                         args.append(lean_value(bound))
         except (GeneratorError, KeyError):
             return short(main["name"])
-        text = " ".join([short(main["name"]), *(f"({a})" if " " in a else a for a in args)])
+        text = " ".join([short(main["name"]), *(f"({a})" if " " in a and not parenthesized(a) else a for a in args)])
         return text
 
     def basis_index(self, obj, space):
@@ -1764,6 +2137,23 @@ class Instance:
             if bracket != "(":
                 continue
             for n in ns:
+                if n not in by_name and re.search(r"[<≤≠]", kind) and \
+                        nat_expression(re.sub(r"[<≤≠]", "+", substitute(kind, by_name))) is not None:
+                    # a side condition on the parameters, which `norm_num` proves at their values
+                    basis_args.append("(by norm_num)")
+                    continue
+                stated = {PARAMETER_NAMES.get(k, k): v for k, v in self.circuit.values.items()}
+                if n not in by_name and (n in self.values or isinstance(stated.get(n), int)):
+                    # a parameter of the map that the type leaves out, such as the degree of a quotient
+                    basis_args.append(self.values[n] if n in self.values else lean_value(stated[n]))
+                    continue
+                if n not in by_name and re.fullmatch(r"IsPrimitiveRoot \(-1 : [^()]+\) 2", substitute(kind, by_name)):
+                    basis_args.append("isPrimitiveRoot_neg_one_two")
+                    continue
+                if n not in by_name and re.search(r"\b(?:degree|natDegree|coeff|Monic)\b", kind):
+                    # the degree and the leading coefficient of a polynomial that the circuit fixes
+                    basis_args.append("(by quotient_side)")
+                    continue
                 if n not in by_name:
                     raise GeneratorError(f"{self.circuit.key}: the basis {basis['name']} takes the argument {n}, "
                                          f"which the type {short(main['name'])} does not")
@@ -1787,16 +2177,17 @@ def reference_circuit(circuit):
     evaluating the map with the general rule, without an input domain or divisions, and whose denominators divide
     those of the circuit: its identifier, program, and module path. Its theorem states the same equation for its own
     program, so that a later circuit needs only compare the two programs. Returns None when there is none."""
-    if circuit.equations or circuit.divides:
+    if circuit.divides:
         return None
     db, found = circuit.db, []
     for record, directory in db.circuits():
         if record["id"] == circuit.key or record.get("input_domain") or record.get("nonvanishing"):
             continue
-        try:
-            algorithm = db.find("algorithm", record["algorithm"])
-        except GeneratorError:
+        text = db.record_text("algorithm", record["algorithm"])
+        # most algorithms compute other maps, which a scan of the text rules out before parsing it
+        if text is None or not re.search(rf"^map: {re.escape(circuit.mapping['id'])}\s*$", text, re.M):
             continue
+        algorithm = db.find("algorithm", record["algorithm"])
         if algorithm.get("map") != circuit.mapping["id"]:
             continue
         values = {**(algorithm.get("parameters") or {}), **(record.get("parameters") or {})}
@@ -1829,14 +2220,26 @@ def reference_certificates(circuit, program):
     new, old = circuit.outputs(), evaluate(program, circuit.primes, limit)
     if old is None:
         raise GeneratorError(f"{circuit.key}: the expansion of the reference program is too large")
-    out = []
+    out, primes = [], circuit.primes
     for name, a, b in zip(circuit.program.outputs, new, old):
         difference = poly_add((1, a), (-1, b))
-        target, parts = certificate(difference, circuit.primes)
+        factors = []
+        if circuit.domain:
+            # on an input domain the two outputs differ by a combination of the domain's equations
+            value = at_inverses(difference, primes)
+            factors = cofactors(value, circuit.domain, circuit.db.checker, circuit.key, name)
+            try:
+                difference = poly_add((1, difference),
+                                      *((-1, poly_mul(with_inverses(c, primes), with_inverses(g, primes)))
+                                        for c, g in zip(factors, circuit.domain)))
+            except ValueError as error:
+                raise GeneratorError(f"{circuit.key}: the output {name}: {error}") from error
+            factors = [with_inverses(c, primes) for c in factors]
+        target, parts = certificate(difference, primes)
         if target is None or target:
             raise GeneratorError(f"{circuit.key}: the output {name} differs from the reference circuit's output")
-        check_certificate(difference, target, parts, circuit.primes)
-        out.append(([], parts))
+        check_certificate(difference, target, parts, primes)
+        out.append((factors, parts))
     return out
 
 
@@ -1882,6 +2285,15 @@ def general_module(circuit):
     if circuit.divides:
         raise GeneratorError(f"{key}: the general rule proves programs with divisions only for rational maps given "
                              f"by explicit formulas over a field, of Lean type Fin d → RatFun n F")
+    body = re.split(r":=", inst.decl["source"][re.search(r"\b(?:def|abbrev)\s+[\w.']+",
+                                                           inst.decl["source"]).end():], maxsplit=1)[-1]
+    if re.match(r"\s*normPolynomial\b", body) and max(circuit.sizes) > NORM_DIMENSION:
+        raise GeneratorError(f"{key}: the general rule expands the determinant of the matrix of multiplication only up "
+                             f"to dimension {NORM_DIMENSION}")
+    # the trace of the matrix of multiplication adds the diagonal coordinates of the products with the basis, and
+    # its determinant expands along the first row
+    inst.extra_lemmas = (TRACE_LEMMAS if re.match(r"\s*traceForm\b", body) else
+                         NORM_LEMMAS if re.match(r"\s*normPolynomial\b", body) else ([], []))
     if polynomial:
         spaces = None
     else:
@@ -1894,10 +2306,11 @@ def general_module(circuit):
     circuit.basis_names = []
     circuit.space_types = [inst.object_type(space, obj) if obj else None
                            for space, obj in zip(circuit.spaces, circuit.objects)]
-    certificates = circuit.certificates()
+    circuit.rational_field = inst.cls == "Field"
+    circuit.rational_map = circuit.rational_field and (
+        any(re.search(r"\b(?:Invertible|CharZero)\b", h) for h in inst.hypotheses) or inst.mentions(r"⁻¹|⅟"))
     reference = reference_circuit(circuit)
-    if reference:
-        certificates = reference_certificates(circuit, reference[1])
+    certificates = reference_certificates(circuit, reference[1]) if reference else circuit.certificates()
     labels = []
     if spaces is not None:
         for index, (space, obj, size) in enumerate(zip(spaces, circuit.objects, circuit.sizes)):
@@ -1914,8 +2327,10 @@ def general_module(circuit):
     field = cls == "Field"
     scope = "field" if field else "commutative ring"
     fixed = ring_type != ring
+    struct_alg = any(o and lean_index().type_head(declaration(o, "x")["name"]) == "StructAlg" for o in circuit.objects)
     imports = sorted({mapping["formalization"]["module"]} |
-                     {o["formalization"]["module"] for o in circuit.objects if o}) + [SUPPORT_GENERAL]
+                     {o["formalization"]["module"] for o in circuit.objects if o}) + \
+        [SUPPORT_EVALUATION if (struct_alg or inst.computes_in_struct_alg()) and inst.uses_constr() else SUPPORT_GENERAL]
     domain = ""
     if circuit.equations:
         domain = (f", at the inputs that satisfy {listing(circuit.equations)}, the equation"
@@ -1950,16 +2365,22 @@ def general_module(circuit):
     out.append("")
     lets_text = circuit.lets_text().replace(f"→ {ring}`", f"→ {ring_type}`") if fixed else circuit.lets_text()
     out += circuit.options()
-    if not reference and not circuit.heartbeats():
+    if not circuit.heartbeats() and (not reference or max(circuit.sizes) >= 16):
+        # the evaluation of an algebra of dimension 16 or more takes ten times the usual limit, and so does the
+        # comparison of two of its programs
+        limit = HEARTBEATS * (10 if max(circuit.sizes) >= 16 else 1)
         out.insert(len(out) - len(circuit.options()),
                    "-- the evaluation of the map's structure constants takes many steps")
-        out.insert(len(out) - len(circuit.options()), f"set_option maxHeartbeats {HEARTBEATS} in")
+        out.insert(len(out) - len(circuit.options()), f"set_option maxHeartbeats {limit} in")
     if reference:
         pass
     elif any(circuit.objects[i] and lean_index().type_head(declaration(circuit.objects[i], "x")["name"]) == "AdjoinRoot"
              for i in range(len(circuit.objects))):
         out.append("-- the coordinates of the classes of the powers of `X` serve every product, and not every map "
                    "needs them")
+        out.append("set_option linter.unusedVariables false in")
+    elif inst.structured_matrices() or inst.matrix_positions()[0]:
+        out.append("-- the indices of the coordinates serve every entry, and not every output needs them all")
         out.append("set_option linter.unusedVariables false in")
     if not reference:
         out.append(EVALUATION_MARK)
@@ -1989,6 +2410,9 @@ def general_module(circuit):
     else:
         hyp_words = f" with {listing(hypotheses)}" if hypotheses else ""
         intro = f"Let `{ring}` be a {scope}{primes_phrase(circuit.primes)}{hyp_words}, and let {lets_text}"
+    if any(parts == RATIONAL for _, parts in certificates):
+        out.append("-- the facts that the primes are nonzero serve `field_simp`, which not every output needs")
+        out.append("set_option linter.unusedVariables false in")
     out.append(wrap_doc(f"/-- {intro}. Then {conclusion}. -/"))
     # the coordinate vectors of objects whose basis size is an expression, such as `2 * 2` for matrices, have that
     # index type, so that the lemmas about the basis apply to the sums over it
@@ -1997,14 +2421,18 @@ def general_module(circuit):
         for index, (space, obj) in enumerate(zip(spaces, circuit.objects)):
             if obj is not None:
                 text = inst.basis_index(obj, space)
-                if text is not None and nat_expression(text) == circuit.sizes[index]:
+                if text is not None and nat_expression(text) == circuit.sizes[index] and \
+                        lean_index().type_head(declaration(obj, "x")["name"]) in EXPRESSION_INDEXED:
                     sizes[index] = f"({text})"
     inputs_binders = [f"({' '.join(a for a, _ in items)} : Fin {size} → {ring_type if fixed else ring})"
                       for size, items in itertools.groupby(zip(args, sizes[:-1]), key=lambda item: item[1])]
     if fixed:
         binders = inputs_binders
     else:
-        binders = [*circuit.binders(cls), *(f"[{h}]" for h in hypotheses), *inputs_binders]
+        # a prime that the map's own hypotheses make invertible takes its instance from them, not a second one
+        stated = {f"[{h}]" for h in hypotheses}
+        binders = [*(b for b in circuit.binders(cls) if b not in stated), *(f"[{h}]" for h in hypotheses),
+                   *inputs_binders]
     binders += [*circuit.domain_binders(), f"(k : Fin {sizes[-1]})"]
     out.append(header("theorem correct", binders, ":"))
     out += target
@@ -2015,25 +2443,50 @@ def general_module(circuit):
         out.append(f"  simp only [program, Circuits.{reference[0]}.program]")
         out.append("  fin_cases k")
         out.append("  all_goals simp only [Fin.zero_eta, Fin.mk_one, Fin.reduceFinMk, Fin.isValue, Matrix.cons_val]")
-        out += circuit.closings(certificates)
+        out += circuit.closings(certificates, tolerant=True)
         out += ["", f"end Circuits.{key}", ""]
         return "\n".join(out)
     first, second = inst.lemmas()
+    extra = getattr(inst, "extra_lemmas", ([], []))
+    first, second = [*first, *extra[0]], [*second, *extra[1]]
+    if inst.mentions(r"\bPi\.single\b"):
+        second.append("Pi.single_apply")
     facts = [inst.quotient_cache[o][0:3] for o in inst.quotient_cache]
     for lines, names, basis_name in facts:
         out += lines
-        out.append(f"  simp only [{basis_name}] at {' '.join(names)}")
+        # a unit of the ring in the polynomial comes out as its value, as `simp` writes it in the goal
+        units = ", Units.val_neg, Units.val_one" if any("ˣ" in line for line in lines) else ""
+        out.append(f"  simp only [{basis_name}{units}] at {' '.join(names)}")
+    structured = inst.structured_matrices()
+    if structured:
+        # the map reads its matrices through its `_apply` theorem, and the index of each coordinate is decided
+        apply_name, helpers, lines, names = structured
+        out += lines
+        first = [*helpers, *first, *names]
+        second = [*second, *helpers, *names]
+    lines, names = inst.matrix_positions()
+    out += lines
+    first, second = [*first, *names], [*second, *names, *(["finProdFinEquiv_pair"] if names else [])]
     out.append("  simp only [program]")
     out.append("  fin_cases k")
     out.append("  all_goals simp only [Fin.zero_eta, Fin.mk_one, Fin.reduceFinMk, Fin.isValue, Matrix.cons_val]")
     unfold = inst.unfold()
     out.append(wrap_list("  all_goals conv_rhs => simp only [",
+                         unique([apply_name, *UNFOLD, *first]) if structured else
                          unique([inst.name, *inst.unfold(first=True), *UNFOLD, *first]), "]", 4))
+    if inst.uses("Catalogue.tensorBilin") and any(circuit.objects):
+        # a bilinear map given by a tensor on the coordinate vectors, read on an algebra, carries the algebra's
+        # module structure, which `simp` does not identify with that of the coordinate vectors
+        out.append("  all_goals try erw [tensorBilin_apply]")
     out.append(wrap_list("  all_goals conv_rhs => simp +decide [",
                          unique([*EVALUATE, *SIGN_LEMMAS, *GENERAL_EVALUATE, *unfold, *UNFOLD, *second]), "]", 4))
-    out += circuit.closings(certificates)
+    out += circuit.closings(certificates, tolerant=True)
     out += ["", f"end Circuits.{key}", ""]
-    return "\n".join(out)
+    text = "\n".join(out)
+    if "(by quotient_side)" in text or "isPrimitiveRoot_neg_one_two" in text:
+        # the tactic for the side conditions of quotient rings and the lemma on -1 are in the evaluation support module
+        text = text.replace(f"import {SUPPORT_GENERAL}\n", f"import {SUPPORT_EVALUATION}\n")
+    return text
 
 
 _LEAN_INDEX = []
@@ -2156,6 +2609,7 @@ def support_imports(circuit):
 
 
 def rational_module(circuit, d, n, application=None, imports_extra=(), inverse=None):
+    tolerant = application is not None
     """The module of a circuit for a rational map over a field, `Fin d → RatFun n F`, whose program divides. The
     general rule passes the application of the map at the circuit's parameter values."""
     check_dimensions(circuit, d, n)
@@ -2232,7 +2686,7 @@ def rational_module(circuit, d, n, application=None, imports_extra=(), inverse=N
     facts = [f"h{j}'" for j in range(1, len(texts) + 1)] if plural else ["h'"]
     out.append(f"  exact {'⟨' + ', '.join(facts) + '⟩' if plural else facts[0]}")
     out.append("")
-    out += divisor_theorems(circuit, d, texts)
+    out += divisor_theorems(circuit, d, texts, tolerant)
     out += circuit.options()
     out.append(wrap_doc(
         f"/-- Let `{ring}` be a field{primes_phrase(circuit.assumed)}. Then output `k` of `program` at the generic "
@@ -2261,16 +2715,16 @@ def rational_module(circuit, d, n, application=None, imports_extra=(), inverse=N
         out.append("    fin_cases o")
         out.append("    all_goals simp only [Fin.zero_eta, Fin.mk_one, Fin.reduceFinMk, Fin.isValue, Matrix.cons_val]")
         out.append(wrap_list("    all_goals simp +decide [", ["Fin.sum_univ_succ", *inverse["evaluate"]], "]", 6))
-        out += ["  " + line for line in closings]
+        out += ["  " + re.sub(r"^  case «", "  try case «", line) for line in closings]
         out.append("  exact (congrFun key k).symm")
         out += ["", f"end Circuits.{key}", ""]
         return "\n".join(out)
     out.append("  simp only [program]")
-    out.append("  fin_cases k")
+    out.append("  all_goals try fin_cases k" if tolerant else "  fin_cases k")
     out.append("  all_goals simp only [Fin.zero_eta, Fin.mk_one, Fin.reduceFinMk, Fin.isValue, Matrix.cons_val]")
     out.append(wrap_list("  all_goals conv_rhs => simp [", [map_decl, *map_helpers(circuit), "Fin.sum_univ_succ"],
                          "]", 4))
-    out += closings
+    out += [re.sub(r"^  case «", "  try case «", c) for c in closings] if tolerant else closings
     out += ["", f"end Circuits.{key}", ""]
     return "\n".join(out)
 
@@ -2418,7 +2872,7 @@ def nonzero_product(c, exponents, assumed, polys, prime_fact, poly_fact):
     return product, proof
 
 
-def divisor_theorems(circuit, d, texts):
+def divisor_theorems(circuit, d, texts, tolerant=False):
     """The definition `divisors`, which repeats the lines of `program` up to its last division and lists the divisor
     of each division, and the theorems that each divisor is an invertible constant times a product of powers of the
     nonvanishing polynomials at every point of every field, and so nonzero wherever they are."""
@@ -2477,9 +2931,17 @@ def divisor_theorems(circuit, d, texts):
     out.append(wrap(f"    divisors {ring} {args} = ![" + ", ".join(entries) + "] := by", 6))
     out.append("  funext j")
     out.append("  simp only [divisors]")
-    out.append("  fin_cases j")
-    out.append("  all_goals simp only [Fin.zero_eta, Fin.mk_one, Fin.reduceFinMk, Fin.isValue, Matrix.cons_val]")
-    out.append("  all_goals ring")
+    if tolerant:
+        # simp may close every case at once when a divisor is one of the polynomials itself
+        at = len(out) - out[::-1].index("set_option linter.unusedSimpArgs false in")
+        out[at:at] = ["set_option linter.unusedTactic false in", "set_option linter.unreachableTactic false in"]
+        out.append("  all_goals try fin_cases j")
+        out.append("  all_goals try simp only [Fin.zero_eta, Fin.mk_one, Fin.reduceFinMk, Fin.isValue, Matrix.cons_val]")
+        out.append("  all_goals try ring")
+    else:
+        out.append("  fin_cases j")
+        out.append("  all_goals simp only [Fin.zero_eta, Fin.mk_one, Fin.reduceFinMk, Fin.isValue, Matrix.cons_val]")
+        out.append("  all_goals ring")
     out.append("")
     facts = [f"(h{i + 1} : {p} ≠ 0)" for i, p in enumerate(polys)]
     out.append("-- one list of simp arguments serves every divisor, and not every divisor needs all of them")

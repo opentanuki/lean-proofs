@@ -70,6 +70,8 @@ def program (R : Type*) [CommRing R] (q : Fin 4 → R) (x : Fin 3 → R) : Fin 3
       2 * m_a1_a3_b0 - m_a2_a2_b2 - m_a3_a3_b2
   ![o0, o1, o2]
 
+-- the evaluation of the map's structure constants takes many steps
+set_option maxHeartbeats 2000000 in
 -- one list of simp arguments serves every output, and not every output needs all of them
 set_option linter.unusedSimpArgs false in
 -- `simp` closes each output whose coordinate it evaluates to the program's expression, which may
@@ -96,29 +98,28 @@ theorem correct (R : Type*) [CommRing R] (q : Fin 4 → R) (x : Fin 3 → R) (k 
     Hypercomplex.structAlgLinear_apply, Hypercomplex.diagonalMap_repr,
     Hypercomplex.diagonalMap_structAlg_apply, map_sub, map_add, map_neg, Finsupp.coe_sub,
     Finsupp.coe_add, Finsupp.coe_neg, Pi.sub_apply, Pi.add_apply, Pi.neg_apply, StructAlg.sub_apply,
-    StructAlg.add_apply, StructAlg.neg_apply, basisAddition, repr_mul_eq_structureTensor,
-    Module.Basis.repr_sum_self, structAlg_sum_smul_basis, StructAlg.basis_repr, StructAlg.mul_apply,
-    structAlg_equivFun_symm_apply_apply]
+    StructAlg.add_apply, StructAlg.neg_apply, basisAddition, structAlg_sum_smul_basis,
+    StructAlg.basis_repr, StructAlg.mul_apply, structAlg_equivFun_symm_apply_apply]
   all_goals conv_rhs => simp +decide [Fin.divNat, Fin.modNat, Fin.sum_univ_succ, diagonalPolynomial,
     OpenTanuki.bilinearTensor, Fin.castAdd, Fin.natAdd, Even.neg_one_pow, Odd.neg_one_pow, map_sum,
     map_smul, Module.Basis.constr_basis, Finset.sum_apply, Pi.smul_apply, smul_eq_mul,
     StructAlg.basis_apply, StructAlg.smul_apply, LinearMap.mk₂_apply, tensorBilin_apply,
-    OpenTanuki.Tensor.eval, Fin.prod_univ_succ, Module.Basis.constr_apply, Module.Basis.repr_self,
-    Finsupp.single_apply, Finsupp.smul_apply, Finsupp.coe_finsetSum, cross_apply, map_mul, map_pow,
-    MvPolynomial.eval_X, MvPolynomial.eval_C, Matrix.of_apply, Matrix.det_fin_two,
-    Matrix.det_fin_three, SpecialUnitaryGroupSu2, SpecialUnitaryGroupSu2.point, Su2LieAlgebra.basis,
-    Su2LieAlgebra.pauliMatrix, So3LieAlgebra.tensor, OpenTanuki.vecOfMatrix,
-    finProdFinEquiv_symm_apply, eval_diagonalPolynomial_sum, LinearMap.mul_apply',
-    LinearMap.sub_apply, LinearMap.add_apply, LinearMap.neg_apply, LinearMap.flip_apply,
-    LinearMap.compl₁₂_apply, LinearMap.compr₂_apply, LinearMap.restrictScalars_apply,
-    LinearMap.coe_comp, Function.comp_apply, LinearMap.coe_mk, AddHom.coe_mk,
-    Hypercomplex.associatorMap_apply, Hypercomplex.quaternionMap,
+    OpenTanuki.Tensor.eval, Fin.prod_univ_succ, Module.Basis.constr_apply_fintype,
+    Module.Basis.equivFun_apply, Module.Basis.repr_self, Finsupp.single_apply, Finsupp.smul_apply,
+    Finsupp.coe_finsetSum, cross_apply, map_mul, map_pow, MvPolynomial.eval_X, MvPolynomial.eval_C,
+    Matrix.of_apply, Matrix.det_fin_two, Matrix.det_fin_three, SpecialUnitaryGroupSu2,
+    SpecialUnitaryGroupSu2.point, Su2LieAlgebra.basis, Su2LieAlgebra.pauliMatrix,
+    So3LieAlgebra.tensor, OpenTanuki.vecOfMatrix, finProdFinEquiv_symm_apply,
+    eval_diagonalPolynomial_sum, LinearMap.mul_apply', LinearMap.sub_apply, LinearMap.add_apply,
+    LinearMap.neg_apply, LinearMap.flip_apply, LinearMap.compl₁₂_apply, LinearMap.compr₂_apply,
+    LinearMap.restrictScalars_apply, LinearMap.coe_comp, Function.comp_apply, LinearMap.coe_mk,
+    AddHom.coe_mk, Hypercomplex.associatorMap_apply, Hypercomplex.quaternionMap,
     Hypercomplex.structAlgLinear_apply, Hypercomplex.diagonalMap_repr,
     Hypercomplex.diagonalMap_structAlg_apply, map_sub, map_add, map_neg, Finsupp.coe_sub,
     Finsupp.coe_add, Finsupp.coe_neg, Pi.sub_apply, Pi.add_apply, Pi.neg_apply, StructAlg.sub_apply,
-    StructAlg.add_apply, StructAlg.neg_apply, basisAddition, repr_mul_eq_structureTensor,
-    Module.Basis.repr_sum_self, structAlg_sum_smul_basis, StructAlg.basis_repr, StructAlg.mul_apply,
-    structAlg_equivFun_symm_apply_apply]
+    StructAlg.add_apply, StructAlg.neg_apply, basisAddition, structAlg_sum_smul_basis,
+    StructAlg.basis_repr, StructAlg.mul_apply, structAlg_equivFun_symm_apply_apply,
+    structAlg_constr_apply]
   all_goals ring
 
 end Circuits.C000172

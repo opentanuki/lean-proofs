@@ -50,6 +50,8 @@ def program (R : Type*) [CommRing R] (u : Fin 3 → R) (x : Fin 6 → R) : Fin 6
   let o5 := m_a0_b4 - m_a1_b3
   ![o0, o1, o2, o3, o4, o5]
 
+-- the evaluation of the map's structure constants takes many steps
+set_option maxHeartbeats 2000000 in
 -- one list of simp arguments serves every output, and not every output needs all of them
 set_option linter.unusedSimpArgs false in
 -- `simp` closes each output whose coordinate it evaluates to the program's expression, which may

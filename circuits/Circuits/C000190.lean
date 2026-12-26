@@ -47,6 +47,8 @@ def program (R : Type*) [CommRing R] (x y : Fin 8 → R) : Fin 8 → R :=
   let o7 := a7 + b7
   ![o0, o1, o2, o3, o4, o5, o6, o7]
 
+-- the evaluation of the map's structure constants takes many steps
+set_option maxHeartbeats 2000000 in
 -- one list of simp arguments serves every output, and not every output needs all of them
 set_option linter.unusedSimpArgs false in
 -- `simp` closes each output whose coordinate it evaluates to the program's expression, which may
@@ -81,7 +83,9 @@ theorem correct (R : Type*) [Field R] (x y : Fin 8 → R) (k : Fin 8) :
     Module.Basis.equivFun_apply, Module.Basis.repr_self, Finsupp.single_apply, Finsupp.smul_apply,
     Finsupp.coe_finsetSum, cross_apply, map_mul, map_pow, MvPolynomial.eval_X, MvPolynomial.eval_C,
     Matrix.of_apply, Matrix.det_fin_two, Matrix.det_fin_three, Sl3LieAlgebra.basis, basisAddition,
-    SpecialLinearLieAlgebras.basis, OpenTanuki.vecOfMatrix, finProdFinEquiv_symm_apply,
+    SpecialLinearLieAlgebras.basis, OpenTanuki.Tensor.slBracket, OpenTanuki.Tensor.slCoord,
+    OpenTanuki.Tensor.slBasis, OpenTanuki.Tensor.offDiagonalPositions, Matrix.mul_apply,
+    Matrix.sub_apply, OpenTanuki.vecOfMatrix, finProdFinEquiv_symm_apply,
     eval_diagonalPolynomial_sum, LinearMap.mul_apply', LinearMap.sub_apply, LinearMap.add_apply,
     LinearMap.neg_apply, LinearMap.flip_apply, LinearMap.compl₁₂_apply, LinearMap.compr₂_apply,
     LinearMap.restrictScalars_apply, LinearMap.coe_comp, Function.comp_apply, LinearMap.coe_mk,
@@ -90,7 +94,7 @@ theorem correct (R : Type*) [Field R] (x y : Fin 8 → R) (k : Fin 8) :
     Hypercomplex.diagonalMap_structAlg_apply, map_sub, map_add, map_neg, Finsupp.coe_sub,
     Finsupp.coe_add, Finsupp.coe_neg, Pi.sub_apply, Pi.add_apply, Pi.neg_apply, StructAlg.sub_apply,
     StructAlg.add_apply, StructAlg.neg_apply, structAlg_sum_smul_basis, StructAlg.basis_repr,
-    StructAlg.mul_apply, structAlg_equivFun_symm_apply_apply]
+    StructAlg.mul_apply, structAlg_equivFun_symm_apply_apply, structAlg_constr_apply]
   all_goals ring
 
 end Circuits.C000190

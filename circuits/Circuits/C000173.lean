@@ -47,6 +47,8 @@ def program (R : Type*) [CommRing R] (x y : Fin 8 → R) : Fin 8 → R :=
   let o7 := a7 + b7
   ![o0, o1, o2, o3, o4, o5, o6, o7]
 
+-- the evaluation of the map's structure constants takes many steps
+set_option maxHeartbeats 2000000 in
 -- one list of simp arguments serves every output, and not every output needs all of them
 set_option linter.unusedSimpArgs false in
 -- `simp` closes each output whose coordinate it evaluates to the program's expression, which may
@@ -61,40 +63,6 @@ basis `AesField.basis R`. Then output `k` of `program (ZMod 2) x y` is the polyn
 `aesFieldAddition k` evaluated at the coordinates of `x` followed by those of `y`. -/
 theorem correct (x y : Fin 8 → ZMod 2) (k : Fin 8) :
     program (ZMod 2) x y k = eval ![x 0, x 1, x 2, x 3, x 4, x 5, x 6, x 7, y 0, y 1, y 2, y 3, y 4, y 5, y 6, y 7] (aesFieldAddition k) := by
-  have hX0 : ∀ k, basisPowCoord (AesField.basis) 0 k = ![1, 0, 0, 0, 0, 0, 0, 0] k := fun k =>
-    monicQuotientBasis_repr_mk_of_dvd _ _ _ _ _ _ (Dvd.intro (0) (by simp only [Fin.sum_univ_succ, Fin.sum_univ_zero, Matrix.cons_val_zero, Matrix.cons_val_succ, Fin.val_zero, Fin.val_succ, map_one, map_zero, map_neg, map_ofNat]; ring)) k
-  have hX1 : ∀ k, basisPowCoord (AesField.basis) 1 k = ![0, 1, 0, 0, 0, 0, 0, 0] k := fun k =>
-    monicQuotientBasis_repr_mk_of_dvd _ _ _ _ _ _ (Dvd.intro (0) (by simp only [Fin.sum_univ_succ, Fin.sum_univ_zero, Matrix.cons_val_zero, Matrix.cons_val_succ, Fin.val_zero, Fin.val_succ, map_one, map_zero, map_neg, map_ofNat]; ring)) k
-  have hX2 : ∀ k, basisPowCoord (AesField.basis) 2 k = ![0, 0, 1, 0, 0, 0, 0, 0] k := fun k =>
-    monicQuotientBasis_repr_mk_of_dvd _ _ _ _ _ _ (Dvd.intro (0) (by simp only [Fin.sum_univ_succ, Fin.sum_univ_zero, Matrix.cons_val_zero, Matrix.cons_val_succ, Fin.val_zero, Fin.val_succ, map_one, map_zero, map_neg, map_ofNat]; ring)) k
-  have hX3 : ∀ k, basisPowCoord (AesField.basis) 3 k = ![0, 0, 0, 1, 0, 0, 0, 0] k := fun k =>
-    monicQuotientBasis_repr_mk_of_dvd _ _ _ _ _ _ (Dvd.intro (0) (by simp only [Fin.sum_univ_succ, Fin.sum_univ_zero, Matrix.cons_val_zero, Matrix.cons_val_succ, Fin.val_zero, Fin.val_succ, map_one, map_zero, map_neg, map_ofNat]; ring)) k
-  have hX4 : ∀ k, basisPowCoord (AesField.basis) 4 k = ![0, 0, 0, 0, 1, 0, 0, 0] k := fun k =>
-    monicQuotientBasis_repr_mk_of_dvd _ _ _ _ _ _ (Dvd.intro (0) (by simp only [Fin.sum_univ_succ, Fin.sum_univ_zero, Matrix.cons_val_zero, Matrix.cons_val_succ, Fin.val_zero, Fin.val_succ, map_one, map_zero, map_neg, map_ofNat]; ring)) k
-  have hX5 : ∀ k, basisPowCoord (AesField.basis) 5 k = ![0, 0, 0, 0, 0, 1, 0, 0] k := fun k =>
-    monicQuotientBasis_repr_mk_of_dvd _ _ _ _ _ _ (Dvd.intro (0) (by simp only [Fin.sum_univ_succ, Fin.sum_univ_zero, Matrix.cons_val_zero, Matrix.cons_val_succ, Fin.val_zero, Fin.val_succ, map_one, map_zero, map_neg, map_ofNat]; ring)) k
-  have hX6 : ∀ k, basisPowCoord (AesField.basis) 6 k = ![0, 0, 0, 0, 0, 0, 1, 0] k := fun k =>
-    monicQuotientBasis_repr_mk_of_dvd _ _ _ _ _ _ (Dvd.intro (0) (by simp only [Fin.sum_univ_succ, Fin.sum_univ_zero, Matrix.cons_val_zero, Matrix.cons_val_succ, Fin.val_zero, Fin.val_succ, map_one, map_zero, map_neg, map_ofNat]; ring)) k
-  have hX7 : ∀ k, basisPowCoord (AesField.basis) 7 k = ![0, 0, 0, 0, 0, 0, 0, 1] k := fun k =>
-    monicQuotientBasis_repr_mk_of_dvd _ _ _ _ _ _ (Dvd.intro (0) (by simp only [Fin.sum_univ_succ, Fin.sum_univ_zero, Matrix.cons_val_zero, Matrix.cons_val_succ, Fin.val_zero, Fin.val_succ, map_one, map_zero, map_neg, map_ofNat]; ring)) k
-  have hX8 : ∀ k, basisPowCoord (AesField.basis) 8 k = ![-1, -1, 0, -1, -1, 0, 0, 0] k := fun k =>
-    monicQuotientBasis_repr_mk_of_dvd _ _ _ _ _ _ (Dvd.intro (1) (by simp only [Fin.sum_univ_succ, Fin.sum_univ_zero, Matrix.cons_val_zero, Matrix.cons_val_succ, Fin.val_zero, Fin.val_succ, map_one, map_zero, map_neg, map_ofNat]; ring)) k
-  have hX9 : ∀ k, basisPowCoord (AesField.basis) 9 k = ![0, -1, -1, 0, -1, -1, 0, 0] k := fun k =>
-    monicQuotientBasis_repr_mk_of_dvd _ _ _ _ _ _ (Dvd.intro (Polynomial.X) (by simp only [Fin.sum_univ_succ, Fin.sum_univ_zero, Matrix.cons_val_zero, Matrix.cons_val_succ, Fin.val_zero, Fin.val_succ, map_one, map_zero, map_neg, map_ofNat]; ring)) k
-  have hX10 : ∀ k, basisPowCoord (AesField.basis) 10 k = ![0, 0, -1, -1, 0, -1, -1, 0] k := fun k =>
-    monicQuotientBasis_repr_mk_of_dvd _ _ _ _ _ _ (Dvd.intro (Polynomial.X ^ 2) (by simp only [Fin.sum_univ_succ, Fin.sum_univ_zero, Matrix.cons_val_zero, Matrix.cons_val_succ, Fin.val_zero, Fin.val_succ, map_one, map_zero, map_neg, map_ofNat]; ring)) k
-  have hX11 : ∀ k, basisPowCoord (AesField.basis) 11 k = ![0, 0, 0, -1, -1, 0, -1, -1] k := fun k =>
-    monicQuotientBasis_repr_mk_of_dvd _ _ _ _ _ _ (Dvd.intro (Polynomial.X ^ 3) (by simp only [Fin.sum_univ_succ, Fin.sum_univ_zero, Matrix.cons_val_zero, Matrix.cons_val_succ, Fin.val_zero, Fin.val_succ, map_one, map_zero, map_neg, map_ofNat]; ring)) k
-  have hX12 : ∀ k, basisPowCoord (AesField.basis) 12 k = ![1, 1, 0, 1, 0, -1, 0, -1] k := fun k =>
-    monicQuotientBasis_repr_mk_of_dvd _ _ _ _ _ _ (Dvd.intro (-1 +
-      Polynomial.X ^ 4) (by simp only [Fin.sum_univ_succ, Fin.sum_univ_zero, Matrix.cons_val_zero, Matrix.cons_val_succ, Fin.val_zero, Fin.val_succ, map_one, map_zero, map_neg, map_ofNat]; ring)) k
-  have hX13 : ∀ k, basisPowCoord (AesField.basis) 13 k = ![1, 2, 1, 1, 2, 0, -1, 0] k := fun k =>
-    monicQuotientBasis_repr_mk_of_dvd _ _ _ _ _ _ (Dvd.intro (-1 - Polynomial.X +
-      Polynomial.X ^ 5) (by simp only [Fin.sum_univ_succ, Fin.sum_univ_zero, Matrix.cons_val_zero, Matrix.cons_val_succ, Fin.val_zero, Fin.val_succ, map_one, map_zero, map_neg, map_ofNat]; ring)) k
-  have hX14 : ∀ k, basisPowCoord (AesField.basis) 14 k = ![0, 1, 2, 1, 1, 2, 0, -1] k := fun k =>
-    monicQuotientBasis_repr_mk_of_dvd _ _ _ _ _ _ (Dvd.intro (-Polynomial.X - Polynomial.X ^ 2 +
-      Polynomial.X ^ 6) (by simp only [Fin.sum_univ_succ, Fin.sum_univ_zero, Matrix.cons_val_zero, Matrix.cons_val_succ, Fin.val_zero, Fin.val_succ, map_one, map_zero, map_neg, map_ofNat]; ring)) k
-  simp only [AesField.basis] at hX0 hX1 hX2 hX3 hX4 hX5 hX6 hX7 hX8 hX9 hX10 hX11 hX12 hX13 hX14
   simp only [program]
   fin_cases k
   all_goals simp only [Fin.zero_eta, Fin.mk_one, Fin.reduceFinMk, Fin.isValue, Matrix.cons_val]
@@ -126,9 +94,7 @@ theorem correct (x y : Fin 8 → ZMod 2) (k : Fin 8) :
     Hypercomplex.diagonalMap_structAlg_apply, map_sub, map_add, map_neg, Finsupp.coe_sub,
     Finsupp.coe_add, Finsupp.coe_neg, Pi.sub_apply, Pi.add_apply, Pi.neg_apply, StructAlg.sub_apply,
     StructAlg.add_apply, StructAlg.neg_apply, repr_mul_eq_structureTensor,
-    Module.Basis.repr_sum_self, structureTensor_monicQuotientBasis, Nat.cast_ofNat, Fin.val_zero,
-    Fin.val_one, Fin.val_two, hX0, hX1, hX2, hX3, hX4, hX5, hX6, hX7, hX8, hX9, hX10, hX11, hX12,
-    hX13, hX14]
+    Module.Basis.repr_sum_self]
   all_goals ring
 
 end Circuits.C000173

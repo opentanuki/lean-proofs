@@ -33,6 +33,8 @@ def program (R : Type*) [CommRing R] (z w : Fin 2 → R) : Fin 2 → R :=
   let o1 := m_a0_b1 + m_a1_b0
   ![o0, o1]
 
+-- the evaluation of the map's structure constants takes many steps
+set_option maxHeartbeats 2000000 in
 -- one list of simp arguments serves every output, and not every output needs all of them
 set_option linter.unusedSimpArgs false in
 -- `simp` closes each output whose coordinate it evaluates to the program's expression, which may

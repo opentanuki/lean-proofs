@@ -33,6 +33,14 @@ subnormal number per rounding, and the analysis checks that no operation overflo
 not homogeneous, such as a map on the unit sphere with a constant term, is bounded on the unit box
 of its inputs instead.
 
+The theorems compare with the value of the catalogue map when the theorem `correct` of the circuit
+module states it for a ring `R`, and with the output of the circuit's program over the reals
+otherwise. A body with algebraic constants OT_CONSTANT(f, d), such as a cosine transform, reads each
+constant as an input after the coordinates, whose exact value is the real value that the circuit
+module gives the constant and whose computed value is its rounding, as for a rational constant. The
+constant is a polynomial in cosines, sines, and (√2)⁻¹, each of magnitude at most 1, so the sum of
+the magnitudes of its coefficients bounds it, and the module proves that bound.
+
 The script reads the kernels repository beside the database checkout, and the circuit modules of
 this repository for the statements of their theorems. With --check it writes nothing and fails when
 a module differs from what the script would write. With --report it prints the proved constants
@@ -313,23 +321,47 @@ def load_kernels(path):
 
 @dataclass
 class Program:
+    """A body as a program. The input wires are the coordinates of the arguments followed by the
+    algebraic constants of the body, each listed in `alg` as its pair of literals (f, d), and
+    `alg_vb` holds the bounds on the magnitudes of the constants that the analysis uses."""
     dims: list
     instrs: list = field(default_factory=list)
     outputs: list = field(default_factory=list)
     consts: dict = field(default_factory=dict)
     names: dict = field(default_factory=dict)
+    alg: list = field(default_factory=list)
+    alg_vb: list = field(default_factory=list)
+
+    @property
+    def n_args(self):
+        return sum(self.dims)
 
     @property
     def n_inputs(self):
-        return sum(self.dims)
+        return sum(self.dims) + len(self.alg)
 
 
 def body_program(body, dims):
-    """The program of a parsed body: inputs first, argument after argument, then one instruction for
-    each operation, constants shared by value."""
+    """The program of a parsed body: inputs first, argument after argument, then the algebraic
+    constants OT_CONSTANT(f, d) of the body, one wire for each pair of literals, then one instruction
+    for each operation, constants shared by value."""
     prog = Program(list(dims))
     offsets = [sum(dims[:k]) for k in range(len(dims))]
     env = {}
+
+    def collect(node):
+        if node[0] == "constant":
+            key = (Fraction(node[1]), Fraction(node[2]))
+            if key not in prog.alg:
+                prog.alg.append(key)
+        for child in node[1:]:
+            if isinstance(child, tuple):
+                collect(child)
+
+    for _, node in body.statements:
+        collect(node)
+    for j in range(len(body.outputs)):
+        collect(body.outputs[j])
 
     def emit(ins):
         prog.instrs.append(ins)
@@ -351,6 +383,8 @@ def body_program(body, dims):
             return const(node[1])
         if kind == "ratio":
             return const(Fraction(node[1]) / Fraction(node[2]))
+        if kind == "constant":
+            return prog.n_args + prog.alg.index((Fraction(node[1]), Fraction(node[2])))
         if kind == "neg":
             return emit(("neg", wire(node[1])))
         if kind in ("add", "sub", "mul", "div"):
@@ -379,7 +413,8 @@ def degrees(prog, scale_of_input, nscales):
     deg = [None] * (prog.n_inputs + len(prog.instrs))
     for i in range(prog.n_inputs):
         d = [0] * nscales
-        if nscales:
+        # the algebraic constants after the coordinates have degree zero
+        if nscales and i < prog.n_args:
             d[scale_of_input[i]] = 1
         deg[i] = d
     for k, ins in enumerate(prog.instrs):
@@ -408,8 +443,8 @@ def degrees(prog, scale_of_input, nscales):
 # ---------------------------------------------------------------------------------------------------
 # Lean text
 
-def wrap_doc(text, indent="", first="/-- ", width=WIDTH):
-    words = text.split()
+def wrap_doc(text, indent="", first="/-- ", width=WIDTH, close=False):
+    words = text.split() + (["-/"] if close else [])
     lines, line = [], indent + first
     for word in words:
         if len(line) + 1 + len(word) > width and line.strip() not in (first.strip(), ""):
@@ -525,6 +560,18 @@ class CircuitModule:
     rhs: str
     domain: bool
     rational: bool
+    generic: bool = True
+
+    @property
+    def against_map(self):
+        """Whether the accuracy theorems compare with the value of the catalogue map, which needs the
+        right-hand side of `correct` and a map without an input domain. Otherwise they compare with
+        the output of the circuit's program over the reals."""
+        return bool(self.rhs) and not self.domain
+
+    def program(self, cid, arg_names):
+        """The application of the circuit's program over the reals to the arguments and `k`."""
+        return f"Circuits.{cid}.program {'ℝ ' if self.generic else ''}{arg_names} k"
 
 
 def circuit_module(cid):
@@ -541,7 +588,9 @@ def circuit_module(cid):
         head = re.search(r"program (\(RatFun \d+ R\)) (\(vars \d+ R\)) k = (.*)$", statement)
     args = head.group(2).split() if head else []
     rhs = head.group(3) if head else ""
-    return CircuitModule(imports, opens, statement, args, instances, rhs, domain, rational)
+    # a program over the reals alone, such as one with algebraic constants, takes no ring
+    generic = re.search(r"def program \(R : Type", text) is not None
+    return CircuitModule(imports, opens, statement, args, instances, rhs, domain, rational, generic)
 
 
 def program_args(cid):
@@ -549,7 +598,180 @@ def program_args(cid):
     text = (CIRCUITS / f"{cid}.lean").read_text(encoding="utf-8")
     header = re.search(r"def program (.*?):=", text, re.S).group(1)
     return [(names.split(), int(dim)) for names, dim in
-            re.findall(r"\(([a-z][a-z ]*) : Fin (\d+) → R\)", header)]
+            re.findall(r"\(([a-z][a-z ]*) : Fin (\d+) → [Rℝ]\)", header)]
+
+
+# ---------------------------------------------------------------------------------------------------
+# Algebraic constants
+
+# the real values that the circuit modules give the algebraic constants with no earlier constant,
+# each with the proof that its magnitude is at most 1
+ATOMS = [(re.compile(r"Real\.cos \([^()]*\)"), "Real.abs_cos_le_one _"),
+         (re.compile(r"Real\.sin \([^()]*\)"), "Real.abs_sin_le_one _"),
+         (re.compile(r"\(Real\.sqrt 2\)⁻¹"),
+          "by rw [Circuits.Algebraic.inv_sqrt_two_eq_cos]; exact Real.abs_cos_le_one _")]
+
+
+def load_database_circuits(database):
+    """The circuit parser of the database, loaded once from its path."""
+    import importlib.util
+    name = "database_circuits_accuracy"
+    if name not in sys.modules:
+        spec = importlib.util.spec_from_file_location(name, Path(database) / "tools" / "circuits.py")
+        module = importlib.util.module_from_spec(spec)
+        sys.modules[name] = module
+        spec.loader.exec_module(module)
+    return sys.modules[name]
+
+
+def constant_texts(cid):
+    """The Lean texts of the constants that the program of the circuit module declares, by name in
+    the order of their declarations."""
+    text = (CIRCUITS / f"{cid}.lean").read_text(encoding="utf-8")
+    statements = []
+    for line in text.split("def program", 1)[1].splitlines()[1:]:
+        if line.startswith("  !["):
+            break
+        if line.startswith("  let "):
+            statements.append(line[6:])
+        elif line.startswith("    ") and statements:
+            statements[-1] += " " + line.strip()
+    out = {}
+    for statement in statements:
+        match = re.fullmatch(r"(\S+) : ℝ := (.*)", statement)
+        if match:
+            out[match.group(1)] = match.group(2)
+    return out
+
+
+def poly_mul(p, q, order):
+    out = {}
+    for m, a in p.items():
+        for n, b in q.items():
+            key = tuple(sorted(m + n, key=order.get))
+            out[key] = out.get(key, Fraction(0)) + a * b
+    return {k: v for k, v in out.items() if v}
+
+
+def expand_constants(texts):
+    """Each constant as a polynomial in the atoms, the constants whose texts ATOMS lists: a map from
+    tuples of atom names, in the order of their declarations, to rational coefficients. A constant
+    defined by earlier constants has the text that circuit_algebraic.py writes, terms joined by + and
+    -, each an optional coefficient and names joined by *."""
+    order = {name: k for k, name in enumerate(texts)}
+    polys = {}
+    for name, text in texts.items():
+        if any(pattern.fullmatch(text) for pattern, _ in ATOMS):
+            polys[name] = {(name,): Fraction(1)}
+            continue
+        total = {}
+        for term in text.replace(" - ", " + -").split(" + "):
+            sign = -1 if term.startswith("-") else 1
+            poly = {(): Fraction(sign)}
+            for factor in term.lstrip("-").split(" * "):
+                number = re.fullmatch(r"(\d+)|\((\d+) / (\d+)\)", factor)
+                if number:
+                    value = (Fraction(int(number.group(1))) if number.group(1) else
+                             Fraction(int(number.group(2)), int(number.group(3))))
+                    poly = {m: c * value for m, c in poly.items()}
+                elif factor in polys:
+                    poly = poly_mul(poly, polys[factor], order)
+                else:
+                    poly = None
+                    break
+            if poly is None:
+                total = None
+                break
+            for m, c in poly.items():
+                total[m] = total.get(m, Fraction(0)) + c
+        if total is not None:
+            polys[name] = {m: c for m, c in total.items() if c}
+    return polys, order
+
+
+def coefficient_text(c):
+    return str(c.numerator) if c.denominator == 1 else f"({c.numerator} / {c.denominator})"
+
+
+def constant_poly_text(poly, texts, order):
+    """The Lean text of a polynomial in the atoms. A term with several atoms writes their product in
+    parentheses after its coefficient, so that it is the expression whose bound `const_mul_le_one`
+    gives."""
+    out = ""
+    for m, c in sorted(poly.items(), key=lambda t: (len(t[0]), [order[a] for a in t[0]])):
+        product = " * ".join(texts[a] for a in m)
+        size = abs(c)
+        if not m:
+            body = coefficient_text(size)
+        elif size == 1:
+            body = product if len(m) == 1 or not out else f"({product})"
+        else:
+            body = f"{coefficient_text(size)} * " + (product if len(m) == 1 else f"({product})")
+        if not out:
+            out = (f"-{body}" if len(m) < 2 or size != 1 else f"-({product})") if c < 0 else body
+        else:
+            out += f" - {body}" if c < 0 else f" + {body}"
+    return out
+
+
+@dataclass
+class Constant:
+    """An algebraic constant of a body: the Lean text of its exact value, the bound on its magnitude,
+    and the facts about the atoms and their products that prove the bound."""
+    text: str
+    vb: Fraction
+    facts: list
+
+
+def resolve_constants(src, cid, prog):
+    """The exact value of each constant wire of the body, found by its literals among the algebraic
+    constants of the circuit file, whose roundings the kernels tool writes as OT_CONSTANT(f, d), and
+    its bound: the sum of the magnitudes of the coefficients of its polynomial in the atoms, each of
+    magnitude at most 1. Raises AnalysisError for a constant that the circuit module does not give in
+    such a form."""
+    import importlib
+    circuit_body = importlib.import_module("tools.circuit_body")
+    checker = load_database_circuits(src.database)
+    crec, cdir = src.circuits[cid]
+    program = checker.parse((cdir / crec["file"]).read_text(encoding="utf-8"))
+    texts = constant_texts(cid)
+    polys, order = expand_constants(texts)
+    literals = {}
+    for name, constant in program.algebraic.items():
+        key = f"«{name}»" if f"«{name}»" in texts else name
+        for sign in (1, -1):
+            text = circuit_body.algebraic_literal(constant, sign)
+            match = re.fullmatch(r"OT_CONSTANT\((\S+)f, (\S+)\)", text)
+            literal = (Fraction(match.group(1)), Fraction(match.group(2)))
+            literals.setdefault(literal, set()).add((key, sign))
+    out = []
+    for literal in prog.alg:
+        found = literals.get(literal, set())
+        if len(found) != 1:
+            raise AnalysisError(f"{cid}: the constant {float(literal[1])!r} of the body matches "
+                                f"{len(found)} constants of the circuit file")
+        (name, sign), = found
+        if polys.get(name) is None:
+            raise AnalysisError(f"{cid}: no bound on the constant {name}")
+        poly = {m: sign * c for m, c in polys[name].items()}
+        atoms = sorted({a for m in poly for a in m}, key=order.get)
+        facts = []
+        hyp = {}
+        for k, atom in enumerate(atoms):
+            proof = next(p for pattern, p in ATOMS if pattern.fullmatch(texts[atom]))
+            hyp[(atom,)] = f"a{k}"
+            facts.append((f"a{k}", f"|{texts[atom]}| ≤ 1", proof))
+        for m in sorted((m for m in poly if len(m) > 1), key=lambda m: [order[a] for a in m]):
+            for size in range(2, len(m) + 1):
+                if m[:size] not in hyp:
+                    hyp[m[:size]] = f"m{len(hyp) - len(atoms)}"
+                    product = " * ".join(texts[a] for a in m[:size])
+                    facts.append((hyp[m[:size]], f"|{product}| ≤ 1",
+                                  f"const_mul_le_one {hyp[m[:size - 1]]} {hyp[(m[size - 1],)]}"))
+        vb = sum((abs(c) for c in poly.values()), Fraction(0))
+        out.append(Constant(constant_poly_text(poly, texts, order), vb, facts))
+    prog.alg_vb = [c.vb for c in out]
+    return out
 
 
 # ---------------------------------------------------------------------------------------------------
@@ -586,9 +808,15 @@ def analyze(prog, fmt, nscales, scale_of_input, deg, lo_exp, hi_exp, anns=None):
     hi = [Fraction(2) ** hi_exp] * nscales
     A = Analysis(fmt, lo, hi)
     inputs = []
-    for i in range(prog.n_inputs):
+    for i in range(prog.n_args):
         d = list(deg[i])
         inputs.append(Info(d, Fraction(1), d, Fraction(0), Fraction(0), ANY))
+    if len(prog.alg_vb) != len(prog.alg):
+        raise AnalysisError("the algebraic constants of the body have no bounds")
+    for i, vb in enumerate(prog.alg_vb):
+        # rounded once, with an error of at most u |c| + u * minNormal
+        d = list(deg[prog.n_args + i])
+        inputs.append(Info(d, vb, d, Fraction(1), fmt.min_normal, ANY))
     anns = anns or [Ann(list(deg[prog.n_inputs + k]), list(deg[prog.n_inputs + k]))
                     for k in range(len(prog.instrs))]
     infos = A.run(inputs, list(zip(prog.instrs, anns)))
@@ -627,7 +855,12 @@ def plan_division_free(prog, dims, fmt):
 # ---------------------------------------------------------------------------------------------------
 # Modules
 
-SCALE_NAMES = ["s", "t", "r"]
+SCALE_NAMES = ["s", "t", "r", "w", "m", "n"]
+
+
+def scale_names_for(arg_names, count):
+    """The first `count` scale names that differ from the names of the program's arguments."""
+    return [n for n in SCALE_NAMES if n not in arg_names][:count]
 
 
 def mono_text(names, d):
@@ -676,10 +909,10 @@ class Shape:
         return [f"{name} {j}" for name, dim in self.args for j in range(dim)]
 
     def scale_names(self):
-        return SCALE_NAMES[:self.nscales]
+        return scale_names_for([name for name, _ in self.args], self.nscales)
 
 
-def accuracy_block(cid, plan, shape, cm, out_dim, prog):
+def accuracy_block(cid, plan, shape, cm, out_dim, prog, constants=()):
     """The specification, the check, and the accuracy theorem in one format."""
     f = plan.fmt
     tag = "32" if f.bits == 32 else "64"
@@ -693,6 +926,12 @@ def accuracy_block(cid, plan, shape, cm, out_dim, prog):
         if plan.nscales:
             d[k] = 1
         infos += [f"Spec.inputInfo {lean_list(d)}"] * dim
+    zeros = lean_list([0] * plan.nscales)
+    for c in constants:
+        # an algebraic constant rounded once
+        infos.append(f"⟨{zeros}, {lean_rat(c.vb)}, {zeros}, 1, {f.lean}.minNormal, .any, none, none⟩")
+    exact_inputs = f"inputs {shape.arg_names}" + (" ++ consts" if constants else "")
+    float_inputs = f"inputs {shape.arg_names}" + (f" ++ consts.map {f.lean}.round" if constants else "")
     edegs = [list(c[4]) for c in plan.claims]
     uniform = len({tuple(e) for e in edegs}) == 1
     lines = []
@@ -700,7 +939,7 @@ def accuracy_block(cid, plan, shape, cm, out_dim, prog):
     if plan.nscales:
         scales_doc = (f" for scales in `[2 ^ ({plan.lo_exp}), 2 ^ {plan.hi_exp}]`")
     lines.append(wrap_doc(f"The error analysis of `prog` in {f.lean}{scales_doc}: the format, "
-                          "the intervals of the scales, and the bounds of the inputs.") + " -/")
+                          "the intervals of the scales, and the bounds of the inputs.", close=True))
     lines.append(f"def spec{tag} : Spec :=")
     lines.append(f"  ⟨⟨{f.lean}, {lean_list([lo] * plan.nscales)}, {lean_list([hi] * plan.nscales)}⟩,")
     lines.append(f"    {lean_list(infos)}, prog⟩")
@@ -733,8 +972,8 @@ def accuracy_block(cid, plan, shape, cm, out_dim, prog):
     else:
         sigma = "![" + ", ".join(mono_text(names, e) for e in edegs) + "] k"
     u = f"(2 : ℝ) ^ (-{f.prec} : ℤ)"
-    value = subst_real(cm.rhs) if not cm.domain else f"Circuits.{cid}.program ℝ {shape.arg_names} k"
-    value_doc = ("coordinate `k` of the value of the catalogue map" if not cm.domain else
+    value = subst_real(cm.rhs) if cm.against_map else cm.program(cid, shape.arg_names)
+    value_doc = ("coordinate `k` of the value of the catalogue map" if cm.against_map else
                  "output `k` of the circuit's program over the reals")
     hyps = []
     for name in names:
@@ -746,7 +985,9 @@ def accuracy_block(cid, plan, shape, cm, out_dim, prog):
     for name, dim in shape.args:
         hyps.append(f"(h{name}f : ∀ i, {f.lean}.IsFloat ({name} i))")
     if plan.nscales:
-        scale_text = ("Let " + " and ".join(f"`{n}`" for n in names) +
+        scale_list = (" and ".join(f"`{n}`" for n in names) if len(names) < 3 else
+                      ", ".join(f"`{n}`" for n in names[:-1]) + f", and `{names[-1]}`")
+        scale_text = ("Let " + scale_list +
                       (" be reals" if len(names) > 1 else " be a real") +
                       f" in `[2 ^ ({plan.lo_exp}), 2 ^ {plan.hi_exp}]`, and let ")
         bounds_text = ", ".join(f"`|{name} i| ≤ {names[shape.scale_of_arg[i]]}`"
@@ -755,24 +996,33 @@ def accuracy_block(cid, plan, shape, cm, out_dim, prog):
         scale_text = "Let "
         bounds_text = ", ".join(f"`|{name} i| ≤ 1`" for name, _ in shape.args)
     arg_text = " and ".join(f"`{name}`" for name, _ in shape.args)
-    doc = (f"{scale_text}{arg_text} be vectors of {f.lean} numbers with {bounds_text} for every "
-           f"`i`. Then the IEEE 754 {f.lean} evaluation of `prog` at their coordinates raises no "
+    vectors = "vectors" if len(shape.args) > 1 else "a vector"
+    if len(shape.args) > 2:
+        arg_text = ", ".join(f"`{name}`" for name, _ in shape.args[:-1]) + \
+            f", and `{shape.args[-1][0]}`"
+        bounds_text = ", ".join(bounds_text.split(", ")[:-1]) + ", and " + \
+            bounds_text.split(", ")[-1]
+    elif len(shape.args) == 2:
+        bounds_text = " and ".join(bounds_text.split(", "))
+    doc = (f"{scale_text}{arg_text} be {vectors} of {f.lean} numbers with {bounds_text} for every "
+           f"`i`. Then the IEEE 754 {f.lean} evaluation of `prog` at their coordinates"
+           f"{' and the roundings of the constants `consts`' if constants else ''} raises no "
            f"exception, with fused or unfused multiply-adds, and output `k` differs from "
            f"{value_doc} by at most `u * (rho{tag} k * |v| + kap{tag} k * σ)` and by at most "
-           f"`bound{tag} k * u * σ`, where `v` is that value, `u = 2 ^ (-{f.prec})` is the unit "
+           f"`bound{tag} k * u * σ`, where `v` is that exact value, `u = 2 ^ (-{f.prec})` is the unit "
            f"roundoff, and `σ = {sigma}`.")
     lines.append("-- one list of simp lemmas serves every input, and not every input needs all of them")
     lines.append("set_option linter.unusedSimpArgs false in")
     lines.append("set_option linter.unusedTactic false in")
     lines.append("set_option linter.unnecessarySeqFocus false in")
-    lines.append(wrap_doc(doc) + " -/")
+    lines.append(wrap_doc(doc, close=True))
     lines.append(f"theorem accuracy_{f.lean} (fused : Bool) {shape.binders}"
                  + (f" ({' '.join(names)} : ℝ)" if names else ""))
     for h in hyps:
         lines.append(f"    {h}")
     lines[-1] += " :"
-    lines.append(f"    ∃ res : List ℝ, runIEEE {f.lean} fused (prog.map Prod.fst) (inputs "
-                 f"{shape.arg_names}) = some res ∧")
+    lines.append(f"    ∃ res : List ℝ, runIEEE {f.lean} fused (prog.map Prod.fst) ({float_inputs}) "
+                 f"= some res ∧")
     lines.append(f"      ∀ k : Fin {out_dim},")
     lines.append(f"        |res.getD (outputs.getD k 0) 0 - {value}| ≤")
     lines.append(f"          {u} * ((rho{tag} k : ℝ) * |{value}| + (kap{tag} k : ℝ) * ({sigma})) ∧")
@@ -791,36 +1041,52 @@ def accuracy_block(cid, plan, shape, cm, out_dim, prog):
     n = prog.n_inputs
     lines.append(f"  have hin : ∀ k < spec{tag}.inputs.length, WireGood spec{tag}.params "
                  f"{lean_list(names)}")
-    lines.append(f"      ((inputs {shape.arg_names}).getD k 0) ((inputs {shape.arg_names}).getD k 0)"
+    lines.append(f"      (({exact_inputs}).getD k 0) (({float_inputs}).getD k 0)"
                  f" (spec{tag}.inputs.getD k default) := by")
     lines.append("    intro k hk")
     lines.append(f"    have hk' : k < {n} := by simpa [spec{tag}] using hk")
+    if plan.nscales:
+        for name in names:
+            lines.append(f"    have hm{name} : {name} ≤ {f.lean}.maxFinite :=")
+            lines.append(f"      le_trans h{name}.2 ({f.lean}.two_zpow_le_maxFinite (by decide))")
+    else:
+        lines.append(f"    have hm1 : (1 : ℝ) ≤ {f.lean}.maxFinite :=")
+        lines.append(f"      le_trans (by norm_num) ({f.lean}.two_zpow_le_maxFinite (e := 0) (by decide))")
     lines.append("    interval_cases k")
     for i, (name, dim) in enumerate(shape.args):
         scale = names[shape.scale_of_arg[i]] if plan.nscales else None
         for j in range(dim):
             if scale:
-                hd = (f"(by simp only [mono, zpow_one, zpow_zero, one_mul, mul_one]; exact "
-                      f"le_trans h{scale}.2 ({f.lean}.two_zpow_le_maxFinite (by decide)))")
+                hd = f"(by simp only [mono, zpow_one, zpow_zero, one_mul, mul_one]; exact hm{scale})"
             else:
-                hd = (f"(by simp only [mono]; exact le_trans (by norm_num) "
-                      f"({f.lean}.two_zpow_le_maxFinite (e := 0) (by decide)))")
+                hd = "(by simp only [mono]; exact hm1)"
             lines.append(f"    · exact Spec.wireGood_input (by simpa [inputs, mono] using h{name} {j})")
             lines.append(f"        {hd} (h{name}f {j})")
-    lines.append(f"  obtain ⟨hieee, herr⟩ := Spec.sound spec{tag} bounds{tag} [] check{tag} facts{tag} "
-                 f"hbox (by rfl)")
-    lines.append("    hin (by simp) fused")
+    for j, c in enumerate(constants):
+        e = max(0, math.ceil(math.log2(c.vb))) if c.vb > 0 else 0
+        lines.append(f"    · exact const_wireGood (by simp [mono]) const_le_{j}")
+        lines.append(f"        (le_trans (by norm_num) ({f.lean}.two_zpow_le_maxFinite (e := {e}) (by decide)))")
+    if constants:
+        lines.append(f"  obtain ⟨hieee, herr⟩ := const_sound spec{tag} bounds{tag} check{tag} facts{tag} hbox")
+        lines.append(f"    (ex := {exact_inputs}) (fl := {float_inputs})")
+        lines.append(f"    (by simp [inputs, consts, spec{tag}]) (by simp [inputs, consts, spec{tag}]) hin fused")
+    else:
+        lines.append(f"  obtain ⟨hieee, herr⟩ := Spec.sound spec{tag} bounds{tag} [] check{tag} facts{tag} "
+                     f"hbox (by rfl)")
+        lines.append("    hin (by simp) fused")
     lines.append("  refine ⟨_, hieee, fun k => ?_⟩")
     lines.append(f"  have h := herr (outputs.getD k 0, rho{tag} k, kap{tag} k, bound{tag} k, "
                  f"edeg{tag} k)")
     lines.append("    (List.mem_map.2 ⟨k, List.mem_finRange k, rfl⟩)")
     lines.append("  dsimp only at h")
-    if not cm.domain:
+    if cm.against_map:
         lines.append(f"  rw [← Circuits.{cid}.correct ℝ {shape.arg_names} k]")
     lines.append(f"  rw [← exact_eq {shape.arg_names} k]")
     lines.append(f"  have hu : (spec{tag}.params.u : ℝ) = {u} := {f.lean}_unitRoundoff")
     lines.append(f"  have hσ : mono {lean_list(names)} (edeg{tag} k) = {sigma} := by")
-    lines.append(f"    fin_cases k <;> simp [edeg{tag}, mono]")
+    # with three scales, the product that mono builds associates to the right
+    assoc = ", mul_assoc" if plan.nscales >= 3 else ""
+    lines.append(f"    fin_cases k <;> simp [edeg{tag}, mono{assoc}]")
     lines.append("  rw [hu, hσ] at h")
     lines.append("  exact ⟨le_of_le_of_eq h.1 (by simp [spec" + tag + ", Spec.instrs]),")
     lines.append("    le_of_le_of_eq h.2 (by ring)⟩")
@@ -838,6 +1104,7 @@ def module_text(src, rec, directory, only_formats=None):
     args = [(name, dim) for names, dim in pargs for name in names]
     if [d for _, d in args] != list(dims):
         raise ValueError(f"{cid}: the program's arguments do not match the kernel's inputs")
+    constants = resolve_constants(src, cid, prog) if prog.alg else []
     nscales, scale_of_input, deg = choose_scales(prog, dims)
     offsets = [sum(dims[:k]) for k in range(len(dims))]
     shape = Shape(args, [scale_of_input[o] for o in offsets], nscales)
@@ -853,26 +1120,43 @@ def module_text(src, rec, directory, only_formats=None):
     head = []
     head.append("import OpenTanuki.FloatingPoint.Analysis")
     head.append(f"import Circuits.{cid}")
+    if constants:
+        # a circuit module over the reals alone does not bring the tactic
+        head.append("import Mathlib.Tactic.IntervalCases")
     head.append("")
-    names = SCALE_NAMES[:nscales]
+    names = shape.scale_names()
     if nscales:
         how = ("scale " if nscales == 1 else "scales ") + " and ".join(f"`{n}`" for n in names)
         bound_text = (f"inputs whose coordinates are bounded by the {how}")
     else:
         bound_text = "inputs whose coordinates are bounded by `1`"
-    value_text = (f"the value of the catalogue map {rec['map']} ({map_rec.get('name', rec['map'])})"
-                  if not cm.domain else
-                  "the output of the circuit's program over the reals, which equals the value of "
-                  f"the catalogue map {rec['map']} ({map_rec.get('name', rec['map'])}) on the "
-                  "map's input domain")
+    map_name = f"the catalogue map {rec['map']} ({map_rec.get('name', rec['map'])})"
+    constants_text = literals_text = ""
+    if constants:
+        constants_text = (" The body also multiplies by algebraic constants, whose exact values "
+                          "`consts` lists, and `prog` reads them as inputs after the coordinates. "
+                          "The kernel uses each constant rounded once to its precision, so the "
+                          "computed value of such an input is the rounding of its exact value.")
+        literals_text = (" Each literal `OT_CONSTANT(f, d)` of the body is the rounding of its "
+                         "constant to float32 as `f` and to float64 as `d`, which the script checks "
+                         "against the constants of the circuit file.")
+    if cm.against_map:
+        value_text = f"the value of {map_name}"
+    elif cm.domain:
+        value_text = ("the output of the circuit's program over the reals, which equals the value of "
+                      f"{map_name} on the map's input domain")
+    else:
+        value_text = ("the output of the circuit's program over the reals, which the theorem "
+                      f"`Circuits.{cid}.correct` identifies with the value of {map_name}")
     doc = (f"/-! # Accuracy of the kernel of circuit {cid}\n\n"
            f"The kernel {rec['id']} ({rec['name']}) evaluates the circuit {cid} "
            f"({crec['name']}) in IEEE 754 arithmetic. The definition `prog` transcribes its "
            f"evaluation body, `{rel}` of the kernels repository, with one instruction for each "
            f"operation, and the theorem `exact_eq` shows that its exact outputs are those of "
-           f"`Circuits.{cid}.program` over the reals. For each precision of the kernel, the "
-           f"theorem `accuracy_binary32` or `accuracy_binary64` bounds the error of each output of "
-           f"the IEEE 754 evaluation of `prog` at {bound_text} against {value_text}. Each bound "
+           f"`Circuits.{cid}.program` over the reals.{constants_text} For each precision of the "
+           f"kernel, the theorem `accuracy_binary32` or `accuracy_binary64` bounds the error of each "
+           f"output of the IEEE 754 evaluation of `prog` at {bound_text} against {value_text}. Each "
+           f"bound "
            f"is a multiple of the unit roundoff times a monomial in the scales, and it holds for "
            f"fused and unfused multiply-adds alike, with every underflow counted. The error "
            f"analysis of `OpenTanuki.FloatingPoint.Analysis` produces the bounds, and "
@@ -881,7 +1165,7 @@ def module_text(src, rec, directory, only_formats=None):
            f"rounds once. That the compiled kernel performs exactly these operations is an "
            f"assumption: it rests on the correctness of the compiler and on the build flag "
            f"`-ffp-contract=off`, which forbids contracting a product and a sum into one fused "
-           f"operation outside the gates `OT_FMA` and `OT_MULADD`.\n\n"
+           f"operation outside the gates `OT_FMA` and `OT_MULADD`.{literals_text}\n\n"
            f"{SIGNATURE} from the kernel body and the circuit module: change them and rerun the "
            f"script rather than editing this file. -/")
     paragraphs = doc.split("\n\n")
@@ -907,11 +1191,16 @@ def module_text(src, rec, directory, only_formats=None):
         ranges.append((name, start, start + dim))
     wires_doc = ", ".join(f"wires `{a}` to `{b - 1}` are the coordinates of `{name}`"
                           for name, a, b in ranges)
+    if len(constants) == 1:
+        wires_doc += f", wire `{prog.n_args}` holds the constant of `consts`"
+    elif constants:
+        wires_doc += (f", wires `{prog.n_args}` to `{prog.n_inputs - 1}` hold the constants of "
+                      "`consts`")
     nscale_doc = (" of the scales " + " and ".join(f"`{n}`" for n in names)) if nscales else ""
     head.append(wrap_doc(f"The evaluation body of the kernel as a program: {wires_doc}, and "
                          f"instruction `i` defines wire `{prog.n_inputs} + i`. The annotation of "
                          f"each instruction lists the exponents{nscale_doc} in the bounds of the "
-                         f"value and of the error of its wire.") + " -/")
+                         f"value and of the error of its wire.", close=True))
     head.append("def prog : List (Instr × Ann) :=")
     anns = [Ann(list(deg[prog.n_inputs + k]), list(deg[prog.n_inputs + k]))
             for k in range(len(prog.instrs))]
@@ -928,6 +1217,9 @@ def module_text(src, rec, directory, only_formats=None):
     head.append(f"def inputs {shape.binders} : List ℝ :=")
     head.append(f"  {lean_list(shape.input_terms())}")
     head.append("")
+    if constants:
+        head += constant_lines(constants)
+    exact_inputs = f"inputs {shape.arg_names}" + (" ++ consts" if constants else "")
     head.append("-- one list of simp lemmas serves every output, and not every output needs all of them")
     head.append("set_option linter.unusedSimpArgs false in")
     head.append("-- `simp` closes each output whose two sides it evaluates to the same expression, which may")
@@ -936,13 +1228,22 @@ def module_text(src, rec, directory, only_formats=None):
     head.append("set_option linter.unreachableTactic false in")
     head.append("set_option linter.unnecessarySeqFocus false in")
     head.append("set_option maxRecDepth 100000 in")
+    large = len(prog.instrs) > LARGE_BODY
+    if large:
+        head += exact_eq_limits(len(prog.instrs))
     head.append(wrap_doc(f"The exact value of output `k` of `prog` is output `k` of the circuit's "
-                         f"program over the reals.") + " -/")
+                         f"program over the reals.", close=True))
     head.append(f"theorem exact_eq {shape.binders} (k : Fin {out_dim}) :")
-    head.append(f"    (run Instr.exact (prog.map Prod.fst) (inputs {shape.arg_names})).getD "
+    head.append(f"    (run Instr.exact (prog.map Prod.fst) ({exact_inputs})).getD "
                 f"(outputs.getD k 0) 0 =")
-    head.append(f"      Circuits.{cid}.program ℝ {shape.arg_names} k := by")
-    head.append("  fin_cases k <;> simp only [run, Instr.exact, prog, inputs, outputs, List.map_cons,")
+    head.append(f"      {cm.program(cid, shape.arg_names)} := by")
+    if large:
+        head += exact_eq_large(cid, len(prog.instrs), constants)
+        blocks = [accuracy_block(cid, plan, shape, cm, out_dim, prog, constants) for plan in plans]
+        text = "\n".join(head) + "\n\n" + "\n\n".join(blocks) + f"\n\nend Accuracy.{cid}\n"
+        return text, plans, prog
+    head.append("  fin_cases k <;> simp only [run, Instr.exact, prog, inputs, "
+                + ("consts, " if constants else "") + "outputs, List.map_cons,")
     head.append("    List.map_nil, List.cons_append, List.nil_append, List.getD_cons_succ, "
                 "List.getD_cons_zero,")
     head.append(f"    Circuits.{cid}.program, Fin.isValue, Matrix.cons_val, Fin.zero_eta, "
@@ -950,9 +1251,161 @@ def module_text(src, rec, directory, only_formats=None):
     head.append("    Fin.reduceFinMk, Rat.cast_ofNat, Rat.cast_one, Rat.cast_neg, Rat.cast_div, "
                 "Rat.cast_natCast,")
     head.append("    Rat.cast_intCast, invOf_eq_inv] <;> ring")
-    blocks = [accuracy_block(cid, plan, shape, cm, out_dim, prog) for plan in plans]
+    blocks = [accuracy_block(cid, plan, shape, cm, out_dim, prog, constants) for plan in plans]
     text = "\n".join(head) + "\n\n" + "\n\n".join(blocks) + f"\n\nend Accuracy.{cid}\n"
     return text, plans, prog
+
+
+# a body with more instructions evaluates its program once for all outputs in `exact_eq`, with
+# limits on the heartbeats and the simp steps that grow with its size
+LARGE_BODY = 70
+
+
+def exact_eq_limits(n):
+    """The options before `exact_eq` for a body of n instructions."""
+    return ["-- the evaluation of a long program takes more than the default heartbeats",
+            f"set_option maxHeartbeats {200000 * -(-n // 25)} in"]
+
+
+def exact_eq_large(cid, n, constants):
+    """The proof of `exact_eq` for a body of n instructions: one simp evaluates the program for every
+    output at once, and each output then reads its wire."""
+    return [f"  simp (config := {{ maxSteps := {max(200000, 10 * n * n)} }}) only [run, Instr.exact, prog,",
+            "    inputs, " + ("consts, " if constants else "") + "List.map_cons, List.map_nil, "
+            "List.cons_append, List.nil_append, List.getD_cons_succ,",
+            "    List.getD_cons_zero, Rat.cast_ofNat, Rat.cast_one, Rat.cast_neg, Rat.cast_div, "
+            "Rat.cast_natCast,",
+            "    Rat.cast_intCast, invOf_eq_inv]",
+            "  fin_cases k <;> simp only [outputs, List.getD_cons_succ, List.getD_cons_zero, "
+            f"Circuits.{cid}.program,",
+            "    Fin.isValue, Matrix.cons_val, Fin.zero_eta, Fin.mk_one, Fin.reduceFinMk, "
+            "invOf_eq_inv] <;> ring"]
+
+
+def constant_lines(constants):
+    """The exact values of the algebraic constants of a body, the bounds on their magnitudes, and
+    the lemmas that read a constant as an input rounded once."""
+    lines = ["/-- The exact values of the algebraic constants of the body, in the order of their "
+             "wires. -/",
+             "noncomputable def consts : List ℝ :=",
+             "  [" + ", ".join(c.text for c in constants) + "]", ""]
+    if any(proof.startswith("const_mul_le_one") for c in constants for _, _, proof in c.facts):
+        lines += ["/-- The product of two reals of magnitude at most `1` has magnitude at most `1`. -/",
+                  "theorem const_mul_le_one {a b : ℝ} (ha : |a| ≤ 1) (hb : |b| ≤ 1) : |a * b| ≤ 1 := by",
+                  "  rw [abs_mul]",
+                  "  nlinarith [abs_nonneg a, abs_nonneg b]", ""]
+    for j, c in enumerate(constants):
+        vb = (f"(({c.vb.numerator}" + (f" / {c.vb.denominator}" if c.vb.denominator != 1 else "")
+              + " : ℚ) : ℝ)")
+        bound = str(c.vb.numerator) + (f" / {c.vb.denominator}" if c.vb.denominator != 1 else "")
+        lines.append(f"/-- Constant `{j}` of `consts` has magnitude at most `{bound}`. -/")
+        lines.append(f"theorem const_le_{j} : |{c.text}| ≤ {vb} := by")
+        for name, statement, proof in c.facts:
+            line = f"  have {name} : {statement} := {proof}"
+            if len(line) > WIDTH:
+                line = f"  have {name} : {statement} :=\n    {proof}"
+            lines.append(line)
+        facts = ", ".join(f"(abs_le.1 {name}).{side}" for name, _, _ in c.facts for side in (1, 2))
+        lines += ["  rw [abs_le]", "  push_cast", f"  constructor <;> linarith [{facts}]", ""]
+    lines += [
+        "/-- A constant `a` with `|a| ≤ vb` whose computed value is its rounding `round a` satisfies "
+        "the bounds of an input that rounds once, with the relative error bound `1` and the absolute "
+        "error bound `minNormal`. -/",
+        "theorem const_wireGood {P : Params} {s : List ℝ} {d : List ℤ} (hd : mono s d = 1) {a : ℝ}",
+        "    {vb : ℚ} (ha : |a| ≤ vb) (hvb : (vb : ℝ) ≤ P.fmt.maxFinite) :",
+        "    WireGood P s a (P.fmt.round a) ⟨d, vb, d, 1, P.fmt.minNormal, .any, none, none⟩ where",
+        "  bd :=",
+        "    { value := by",
+        "        show |a| ≤ (vb : ℝ) * mono s d",
+        "        rw [hd, mul_one]",
+        "        exact ha",
+        "      error := by",
+        "        show |P.fmt.round a - a| ≤ (P.u : ℝ) * (((1 : ℚ) : ℝ) * |a| +",
+        "          (P.fmt.minNormal : ℝ) * mono s d)",
+        "        have h := P.fmt.abs_round_sub_le a",
+        "        rw [P.fmt.underflowUnit_eq] at h",
+        "        rw [hd]",
+        "        simp only [Params.u, Rat.cast_one, one_mul, mul_one]",
+        "        linarith",
+        "      vb_nonneg := by",
+        "        show (0 : ℚ) ≤ vb",
+        "        exact_mod_cast (abs_nonneg a).trans ha",
+        "      rho_nonneg := by norm_num",
+        "      kap_nonneg := by",
+        "        show (0 : ℚ) ≤ P.fmt.minNormal",
+        "        unfold Format.minNormal",
+        "        positivity }",
+        "  isFloat := P.fmt.isFloat_round a",
+        "  finite := P.fmt.abs_round_le_maxFinite (ha.trans hvb)",
+        "  sign := trivial",
+        "  cst := by intro c hc; cases hc",
+        "  lower := by intro L lam h; cases h",
+        "",
+        "/-- `Spec.sound` for a program without annotated facts whose inputs have exact values `ex` and "
+        "computed values `fl`, such as constants whose computed values are their roundings. -/",
+        "theorem const_sound (S : Spec) (outs : List (ℕ × ℚ × ℚ × ℚ × List ℤ))",
+        "    (hcheck : S.check outs = true) (hfacts : S.factsAt [] = true) {s : List ℝ}",
+        "    (hbox : InBox S.params.lo S.params.hi s) {ex fl : List ℝ}",
+        "    (hlex : ex.length = S.inputs.length) (hlfl : fl.length = S.inputs.length)",
+        "    (hin : ∀ k < S.inputs.length, WireGood S.params s (ex.getD k 0) (fl.getD k 0)",
+        "      (S.inputs.getD k default))",
+        "    (fused : Bool) :",
+        "    runIEEE S.params.fmt fused S.instrs fl =",
+        "        some (run (Instr.float S.params.fmt fused) S.instrs fl) ∧",
+        "      ∀ o ∈ outs, |(run (Instr.float S.params.fmt fused) S.instrs fl).getD o.1 0 -",
+        "          (run Instr.exact S.instrs ex).getD o.1 0| ≤",
+        "        S.params.u * (o.2.1 * |(run Instr.exact S.instrs ex).getD o.1 0| +",
+        "          o.2.2.1 * mono s o.2.2.2.2) ∧",
+        "        |(run (Instr.float S.params.fmt fused) S.instrs fl).getD o.1 0 -",
+        "          (run Instr.exact S.instrs ex).getD o.1 0| ≤",
+        "          S.params.u * (o.2.2.2.1 * mono s o.2.2.2.2) := by",
+        "  unfold Spec.check at hcheck",
+        "  cases hJ : S.params.analyze S.prog S.inputs with",
+        "  | none => simp [hJ] at hcheck",
+        "  | some J =>",
+        "    rw [hJ] at hcheck",
+        "    have hann : ∀ k (hk : k < S.prog.length), AnnHolds s (S.prog[k]).2",
+        "        ((run Instr.exact (S.prog.map Prod.fst) ex).getD (ex.length + k) 0) := by",
+        "      intro k hk",
+        "      have hkL : k ∉ ([] : List ℕ) := by simp",
+        "      unfold Spec.factsAt at hfacts",
+        "      have := List.all_eq_true.1 hfacts k (List.mem_range.2 hk)",
+        "      simp only [hkL, decide_false, Bool.false_or, Bool.and_eq_true, Option.isNone_iff_eq_none]",
+        "        at this",
+        "      rw [List.getD_eq_getElem?_getD, List.getElem?_eq_getElem hk, Option.getD_some] at this",
+        "      exact ⟨fun ν h => by simp [this.1] at h, fun L lam h => by simp [this.2] at h⟩",
+        "    obtain ⟨⟨_, _, hgood⟩, hsafe⟩ := Params.analyze_sound hbox fused S.prog ex fl S.inputs J",
+        "      ⟨hlex, hlfl, hin⟩ hJ hann",
+        "    refine ⟨runIEEE_eq_some hsafe, ?_⟩",
+        "    intro o ho",
+        "    have hc := List.all_eq_true.1 hcheck o ho",
+        "    simp only [Bool.and_eq_true, decide_eq_true_eq] at hc",
+        "    obtain ⟨⟨⟨⟨hlt, hrho⟩, hkap⟩, hedeg⟩, hbox'⟩ := hc",
+        "    have hbd := (hgood o.1 hlt).bd",
+        "    have hw := hbd.error",
+        "    have hval := hbd.value",
+        "    have hu := Params.u_pos (P := S.params)",
+        "    have hσ := mono_pos hbox.pos o.2.2.2.2",
+        "    rw [hedeg] at hw",
+        "    have h1 : ((J.getD o.1 default).rho : ℝ) ≤ o.2.1 := by exact_mod_cast hrho",
+        "    have h2 : ((J.getD o.1 default).kap : ℝ) ≤ o.2.2.1 := by exact_mod_cast hkap",
+        "    have h3 : (((J.getD o.1 default).rho * (J.getD o.1 default).vb *",
+        "        S.params.T (J.getD o.1 default).vdeg o.2.2.2.2 + (J.getD o.1 default).kap : ℚ) : ℝ) ≤",
+        "        o.2.2.2.1 := by exact_mod_cast hbox'",
+        "    have hT := Params.le_T (P := S.params) hbox (J.getD o.1 default).vdeg o.2.2.2.2",
+        "    have hr0 : (0 : ℝ) ≤ (J.getD o.1 default).rho := by exact_mod_cast hbd.rho_nonneg",
+        "    have hvb0 : (0 : ℝ) ≤ (J.getD o.1 default).vb := by exact_mod_cast hbd.vb_nonneg",
+        "    simp only [Spec.instrs] at *",
+        "    refine ⟨le_trans hw (by gcongr), le_trans hw ?_⟩",
+        "    push_cast at h3",
+        "    apply mul_le_mul_of_nonneg_left _ hu.le",
+        "    have hv' : |(run Instr.exact (List.map Prod.fst S.prog) ex).getD o.1 0| ≤",
+        "        (J.getD o.1 default).vb * (S.params.T (J.getD o.1 default).vdeg o.2.2.2.2 *",
+        "          mono s o.2.2.2.2) := le_trans hval (mul_le_mul_of_nonneg_left hT hvb0)",
+        "    have := mul_le_mul_of_nonneg_left hv' hr0",
+        "    nlinarith",
+        ""]
+    return lines
 
 
 def apriori(src, rec, body, fmt):
@@ -1149,7 +1602,7 @@ def inverse_block(cid, plan, arg, dim, norm_text, out_dim, prog):
     hi = ", ".join(lean_two_pow(e) for e in plan.hi_exp)
     infos = ", ".join(f"Spec.inputInfo {lean_list(d)}" for d in plan.input_degrees)
     lines.append(wrap_doc(f"The error analysis of `prog` in {f.lean}: the format, the intervals of "
-                          f"the scales, and the bounds of the inputs.") + " -/")
+                          f"the scales, and the bounds of the inputs.", close=True))
     lines.append(f"def spec{tag} : Spec :=")
     lines.append(f"  ⟨⟨{f.lean}, [{lo}], [{hi}]⟩,")
     lines.append(f"    [{infos}], prog⟩")
@@ -1194,7 +1647,7 @@ def inverse_block(cid, plan, arg, dim, norm_text, out_dim, prog):
     lines.append("set_option linter.unusedSimpArgs false in")
     lines.append("set_option linter.unusedTactic false in")
     lines.append("set_option linter.unnecessarySeqFocus false in")
-    lines.append(wrap_doc(doc) + " -/")
+    lines.append(wrap_doc(doc, close=True))
     lines.append(f"theorem accuracy_{f.lean} (fused : Bool) ({arg} : Fin {dim} → ℝ)"
                  + (" (r : ℝ)" if dual else ""))
     lines.append(f"    (hN : (2 : ℝ) ^ ({e_lo} : ℤ) ≤ normSq {arg} ∧ normSq {arg} ≤ (2 : ℝ) ^ "
@@ -1221,7 +1674,7 @@ def inverse_block(cid, plan, arg, dim, norm_text, out_dim, prog):
     lines.append("    apply Real.abs_le_sqrt")
     lines.append(f"    fin_cases i <;> simp only [normSq, Fin.zero_eta, Fin.mk_one, Fin.isValue, "
                  f"Fin.reduceFinMk] at hi ⊢ <;>")
-    lines.append(f"      first | omega | nlinarith [{squares}]")
+    lines.append(hint_lines("      first | omega | nlinarith [", squares.split(", "), "]"))
     if dual:
         box = f".cons_zpow hs.1 hs.2 (.cons_zpow hr.1 hr.2 .nil)"
         scales = f"[{sq}, r]"
@@ -1233,17 +1686,21 @@ def inverse_block(cid, plan, arg, dim, norm_text, out_dim, prog):
     lines.append(f"      ((inputs {arg}).getD k 0) ((inputs {arg}).getD k 0) (spec{tag}.inputs.getD k default) := by")
     lines.append("    intro k hk")
     lines.append(f"    have hk' : k < {dim} := by simpa [spec{tag}] using hk")
+    lines.append(f"    have hms : {sq} ≤ {f.lean}.maxFinite :=")
+    lines.append(f"      le_trans hs.2 ({f.lean}.two_zpow_le_maxFinite (by decide))")
+    if dual:
+        lines.append(f"    have hmr : {sq} * r ≤ {f.lean}.maxFinite := by")
+        lines.append(f"      refine le_trans (mul_le_mul hs.2 hr.2 (le_trans (by positivity) hr.1) "
+                     f"(by positivity)) ?_")
+        lines.append(f"      rw [← zpow_add₀ two_ne_zero]; exact {f.lean}.two_zpow_le_maxFinite (by decide)")
     lines.append("    interval_cases k")
     for j in range(dim):
         if dual and j >= 4:
             hx = f"(by simpa [inputs, mono, mul_comm] using hq {j} (by decide))"
-            hd = (f"(by simp only [mono, zpow_one, zpow_zero, one_mul, mul_one]; exact le_trans "
-                  f"(mul_le_mul hs.2 hr.2 (le_trans (by positivity) hr.1) (by positivity)) (by rw [← zpow_add₀ "
-                  f"two_ne_zero]; exact {f.lean}.two_zpow_le_maxFinite (by decide)))")
+            hd = "(by simp only [mono, zpow_one, zpow_zero, one_mul, mul_one]; exact hmr)"
         else:
             hx = f"(by simpa [inputs, mono] using hx {j} (by decide))"
-            hd = (f"(by simp only [mono, zpow_one, zpow_zero, one_mul, mul_one]; exact le_trans "
-                  f"hs.2 ({f.lean}.two_zpow_le_maxFinite (by decide)))")
+            hd = "(by simp only [mono, zpow_one, zpow_zero, one_mul, mul_one]; exact hms)"
         lines.append(f"    · exact Spec.wireGood_input {hx}")
         lines.append(f"        {hd} (h{arg}f {j})")
     W = prog.n_inputs + plan.fact_index
@@ -1339,7 +1796,7 @@ def inverse_module_text(src, rec, directory):
                          f"defines wire `{dim} + i`. The annotation of each instruction lists the "
                          f"exponents of the scales in the bounds of the value and of the error of "
                          f"its wire, and the annotation of the squared norm states that it is at "
-                         f"least the square of the first scale.") + " -/")
+                         f"least the square of the first scale.", close=True))
     head.append("def prog : List (Instr × Ann) :=")
     anns = plans[0].anns
     for p in plans[1:]:
@@ -1368,7 +1825,7 @@ def inverse_module_text(src, rec, directory):
     head.append("set_option linter.unnecessarySeqFocus false in")
     head.append("set_option maxRecDepth 100000 in")
     head.append(wrap_doc("The exact value of output `k` of `prog` is output `k` of the circuit's "
-                         "program over the reals.") + " -/")
+                         "program over the reals.", close=True))
     head.append(f"theorem exact_eq ({arg} : Fin {dim} → ℝ) (k : Fin {out_dim}) :")
     head.append(f"    (run Instr.exact (prog.map Prod.fst) (inputs {arg})).getD (outputs.getD k 0) 0 =")
     head.append(f"      Circuits.{cid}.program ℝ {arg} k := by")
@@ -1385,6 +1842,56 @@ def inverse_module_text(src, rec, directory):
 
 
 # ---------------------------------------------------------------------------------------------------
+# Layout
+
+def wrap_code(text, width=WIDTH):
+    """Break the code lines of a module that exceed the width at a comma or a space, outside comments
+    and outside tactic blocks `(by ...)`, with the continuation indented four more columns."""
+    out, in_comment, in_proof, opens = [], False, False, False
+    for line in text.split("\n"):
+        stripped = line.strip()
+        if opens:
+            in_proof = True
+        if line and not line[0].isspace():
+            in_proof = False
+        opens = line.rstrip().endswith(":= by")
+        if (stripped.startswith("/-- ") and stripped.endswith(" -/") and len(line) > width
+                and not in_comment):
+            indent = line[:len(line) - len(line.lstrip())]
+            out.append(wrap_doc(stripped[4:-3], indent=indent, first="/-- ", close=True))
+            continue
+        starts = line.lstrip().startswith(("/-", "--"))
+        if in_comment or starts or len(line) <= width or "(by " in line:
+            out.append(line)
+            if starts and "/-" in line and "-/" not in line:
+                in_comment = True
+            elif in_comment and "-/" in line:
+                in_comment = False
+            continue
+        indent = len(line) - len(line.lstrip())
+        cont = " " * (indent + 4)
+        rest, first = line, True
+        while len(rest) > width:
+            lead = len(rest) - len(rest.lstrip())
+            comma = rest.rfind(", ", lead + 1, width - 1)
+            if in_proof:
+                # inside a tactic proof, break only between the items of a list
+                cut = comma + 1 if comma > 0 else -1
+            else:
+                paren = rest.rfind(" (", lead + 1, width)
+                cut = max(paren, comma + 1 if comma > 0 else -1)
+                if cut <= lead:
+                    cut = rest.rfind(" ", lead + 1, width)
+            if cut <= lead:
+                break
+            out.append(rest[:cut].rstrip())
+            rest = cont + rest[cut:].lstrip()
+            first = False
+        out.append(rest)
+    return "\n".join(out)
+
+
+# ---------------------------------------------------------------------------------------------------
 # Driver
 
 def root_text(modules):
@@ -1392,7 +1899,7 @@ def root_text(modules):
     return imports + "\n\n" + wrap_doc(
         "The root of the accuracy library. It imports one module `Accuracy.<ID>` for each kernel "
         "whose evaluation body has a proved error bound, named by the identifier of the kernel's "
-        "circuit. " + SIGNATURE + ", which writes the modules as well.", first="/-! ") + " -/\n"
+        "circuit. " + SIGNATURE + ", which writes the modules as well.", first="/-! ", close=True) + "\n"
 
 
 def generate(src, only=None):
@@ -1419,7 +1926,7 @@ def generate(src, only=None):
         except (AnalysisError, ValueError, KeyError, AttributeError) as error:
             skipped.append((cid, directory, str(error)))
             continue
-        files[LIBRARY / "Accuracy" / f"{cid}.lean"] = text
+        files[LIBRARY / "Accuracy" / f"{cid}.lean"] = wrap_code(text)
         plans[cid] = (rec, directory, ps, prog)
     if only is None:
         modules = sorted(p.stem for p in files)
@@ -1497,16 +2004,24 @@ def main():
         return 0
     changed = [path for path, text in files.items()
                if not path.is_file() or path.read_text(encoding="utf-8") != text]
+    stale = [] if args.only else sorted(
+        path for path in (LIBRARY / "Accuracy").glob("*.lean")
+        if path not in files and SIGNATURE in path.read_text(encoding="utf-8"))
+    for path in stale:
+        print(f"circuit_error_to_lean: {path.relative_to(ROOT)} belongs to no kernel", file=sys.stderr)
     if args.check:
         for path in changed:
             print(f"circuit_error_to_lean: {path.relative_to(ROOT)} is out of date", file=sys.stderr)
-        if not changed:
+        if not (changed or stale):
             print(f"All {len(files)} accuracy files are up to date.")
-        return int(bool(changed))
+        return int(bool(changed or stale))
     for path in changed:
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(files[path], encoding="utf-8")
-    print(f"Wrote {len(changed)} of {len(files)} files; {len(skipped)} kernels have no proof rule.")
+    for path in stale:
+        path.unlink()
+    print(f"Wrote {len(changed)} of {len(files)} files and removed {len(stale)} stale modules; "
+          f"{len(skipped)} kernels have no proof rule.")
     return 0
 
 
@@ -1524,6 +2039,22 @@ KAPPA_FAMILY = {"C000103", "C000076", "C000077", "C000078", "C000104", "C000105"
 IDEMPOTENT_FAMILY = {"C000104", "C000105", "C000106", "C000107"}
 KAPPA_RANGE = {32: (-28, 30, 12), 64: (-252, 252, 25)}
 KAPPA_RANGE_RECIPROCAL = {32: (-25, 30, 12), 64: (-240, 252, 25)}
+
+
+def hint_lines(start, items, end):
+    """A tactic call with a list of terms, such as `nlinarith [...]`, broken within the width with
+    each continuation aligned after the opening bracket. A term that is an application must start
+    to the right of the tactic, so the generic layout of wrap_code would not parse."""
+    lines, current = [], start
+    col = " " * len(start)
+    for k, item in enumerate(items):
+        piece = item + (", " if k < len(items) - 1 else end)
+        if len(current) + len(piece.rstrip()) > WIDTH and current.strip() != start.strip():
+            lines.append(current.rstrip())
+            current = col
+        current += piece
+    lines.append(current)
+    return "\n".join(lines)
 
 
 def wire_expr(prog, w, arg):
@@ -1583,7 +2114,7 @@ def lagrange_hints(arg, dim):
             for i in range(4) for j in range(i + 1, 4)]
 
 
-def kappa_block(cid, plan, arg, dim, out_dim, prog):
+def kappa_block(cid, plan, arg, dim, out_dim, prog, factor_hints=()):
     f = plan.fmt
     tag = "32" if f.bits == 32 else "64"
     u = f"(2 : ℝ) ^ (-{f.prec} : ℤ)"
@@ -1592,7 +2123,7 @@ def kappa_block(cid, plan, arg, dim, out_dim, prog):
     lines = []
     lines.append(wrap_doc(f"The error analysis of `prog` in {f.lean}: the format, the intervals of "
                           f"the norm and of the condition number, and the bounds of the "
-                          f"inputs.") + " -/")
+                          f"inputs.", close=True))
     lines.append(f"def spec{tag} : Spec :=")
     lines.append(f"  ⟨⟨{f.lean}, [{lean_two_pow(s_lo)}, {lean_two_pow(0)}], "
                  f"[{lean_two_pow(s_hi)}, {lean_two_pow(K)}]⟩,")
@@ -1635,7 +2166,10 @@ def kappa_block(cid, plan, arg, dim, out_dim, prog):
     lines.append("set_option linter.unusedSimpArgs false in")
     lines.append("set_option linter.unusedTactic false in")
     lines.append("set_option linter.unnecessarySeqFocus false in")
-    lines.append(wrap_doc(doc) + " -/")
+    if cid in IDEMPOTENT_FAMILY or dim > 4:
+        lines.append("-- the bounds of the divisors and their facts take more than the default heartbeats")
+        lines.append("set_option maxHeartbeats 1000000 in")
+    lines.append(wrap_doc(doc, close=True))
     lines.append(f"theorem accuracy_{f.lean} (fused : Bool) ({arg} : Fin {dim} → ℝ)")
     lines.append(f"    (hS : (2 : ℝ) ^ ({2 * s_lo} : ℤ) ≤ normSq {arg} ∧ normSq {arg} ≤ (2 : ℝ) ^ "
                  f"({2 * s_hi} : ℤ))")
@@ -1679,11 +2213,13 @@ def kappa_block(cid, plan, arg, dim, out_dim, prog):
                  f"(spec{tag}.inputs.getD k default) := by")
     lines.append("    intro k hk")
     lines.append(f"    have hk' : k < {dim} := by simpa [spec{tag}] using hk")
+    lines.append(f"    have hms : Real.sqrt ({S}) ≤ {f.lean}.maxFinite :=")
+    lines.append(f"      le_trans hs.2 ({f.lean}.two_zpow_le_maxFinite (by decide))")
     lines.append("    interval_cases k")
     for j in range(dim):
         lines.append(f"    · exact Spec.wireGood_input (by simpa [inputs, mono] using hx {j})")
-        lines.append(f"        (by simp only [mono, zpow_one, zpow_zero, one_mul, mul_one]; exact "
-                     f"le_trans hs.2 ({f.lean}.two_zpow_le_maxFinite (by decide))) (h{arg}f {j})")
+        lines.append(f"        (by simp only [mono, zpow_one, zpow_zero, one_mul, mul_one]; exact hms) "
+                     f"(h{arg}f {j})")
     w = prog.names
     simp_run = ("simp only [run, Instr.exact, prog, inputs, List.map_cons, List.map_nil, "
                 "List.cons_append, List.nil_append, List.getD_cons_succ, List.getD_cons_zero, "
@@ -1740,7 +2276,9 @@ def kappa_block(cid, plan, arg, dim, out_dim, prog):
             lines.append(f"      change _ ≤ mono {scales} [2, -1]")
             lines.append("      rw [hm1]")
             lines.append("      apply Real.abs_le_sqrt")
-            lines.append(f"      rw [hQ]; nlinarith [sq_nonneg {other}]")
+            # U ^ 2 ≤ U ^ 2 + V ^ 2 or V ^ 2 ≤ U ^ 2 + V ^ 2, without expanding the squares
+            side = "right" if nm == "u" else "left"
+            lines.append(f"      rw [hQ]; exact le_add_of_nonneg_{side} (sq_nonneg _)")
         elif nm == "delta":
             lines.append("      refine AnnHolds.of_both rfl rfl ?_ ?_")
             lines.append(f"      · rw [show ((1 : ℚ) : ℝ) = 1 by norm_num, one_mul]")
@@ -1751,20 +2289,25 @@ def kappa_block(cid, plan, arg, dim, out_dim, prog):
         elif nm in ("A", "B"):
             X = exprs[nm]
             Y = exprs["B" if nm == "A" else "A"]
-            lines.append(f"      have hX : 0 ≤ {X} := by positivity")
-            lines.append(f"      have hY : 0 ≤ {Y} := by positivity")
+            lines.append(f"      have hX : 0 ≤ {X} := by")
+            lines.append(hint_lines("        nlinarith [", list(factor_hints), "]"))
+            lines.append(f"      have hY : 0 ≤ {Y} := by")
+            lines.append(hint_lines("        nlinarith [", list(factor_hints), "]"))
             lines.append("      refine AnnHolds.of_both rfl rfl ?_ ?_")
             lines.append(f"      · change _ ≤ ((4 : ℚ) : ℝ) * mono {scales} [2, 0]")
             lines.append(f"        rw [show ((4 : ℚ) : ℝ) = 4 by norm_num, hm4, abs_of_nonneg hX]")
             lines.append(f"        linarith [hSAB]")
             lines.append(f"      · rw [show ((1 : ℚ) : ℝ) = 1 by norm_num, one_mul, hm3]")
             lines.append(f"        rw [abs_of_nonneg hX, div_le_iff₀ hS0]")
-            lines.append(f"        nlinarith [sq_nonneg ({X})]")
+            # X S - Q = X ^ 2 / 4, since 4 S = X + Y and 4 Q = X Y
+            lines.append(f"        have hXS : {X} * {S} - {Q} = {X} ^ 2 / 4 := by")
+            lines.append(f"          linear_combination ({X} / 4) * hSAB - (1 / 4) * hAB")
+            lines.append(f"        linarith [sq_nonneg ({X}), hXS]")
         else:
             lines.append("      refine AnnHolds.of_lower rfl rfl ?_")
             lines.append(f"      rw [show ((4 : ℚ) : ℝ) = 4 by norm_num, hm2]")
-            lines.append(f"      rw [show {exprs['AB']} = 4 * {Q} by rw [hAB]; ring]")
-            lines.append(f"      rw [abs_of_nonneg (by positivity)]")
+            lines.append(f"      rw [show {exprs['AB']} = 4 * {Q} by linear_combination -1 * hAB]")
+            lines.append(f"      rw [abs_of_nonneg (mul_nonneg (by norm_num : (0 : ℝ) ≤ 4) hQ')]")
     lines.append(f"  obtain ⟨hieee, herr⟩ := Spec.sound spec{tag} bounds{tag} {lean_list(facts)} "
                  f"check{tag} facts{tag} hbox")
     lines.append("    (by rfl) hin hann fused")
@@ -1791,7 +2334,12 @@ def kappa_module_text(src, rec, directory):
     (names_, dim), = program_args(cid)
     arg = names_[0]
     out_dim = rec["output_dimension"]
-    normN = lean_poly(crec["nonvanishing"]["polynomials"][0], arg)
+    polys = [lean_poly(text, arg) for text in crec["nonvanishing"]["polynomials"]]
+    # the squared modulus of the complex norm, or the product of the squared moduli of the two
+    # complex components of the idempotent split, which the record lists separately
+    normN = polys[0] if len(polys) == 1 else " * ".join(f"({q})" for q in polys)
+    # the sums of squares of the record's polynomials, whose squares bound the divisors from below
+    factor_hints = [f"sq_nonneg ({b})" for q in polys for b in re.findall(r"\(([^()]*)\) \^ 2", q)]
     precisions = [p for p in ("float32", "float64") if p in rec.get("symbols", {})]
     plans = [plan_kappa(prog, cid, FORMATS[p]) for p in precisions]
     map_rec = src.maps.get(rec["map"], {})
@@ -1834,7 +2382,7 @@ def kappa_module_text(src, rec, directory):
                          f"defines wire `{dim} + i`. The annotation of each instruction lists the "
                          f"exponents of the Euclidean norm and of the condition number in the bounds "
                          f"of the value and of the error of its wire, and the annotations of `u`, "
-                         f"`v`, and `δ` state their sizes.") + " -/")
+                         f"`v`, and `δ` state their sizes.", close=True))
     head.append("def prog : List (Instr × Ann) :=")
     anns = plans[0].anns
     for p in plans[1:]:
@@ -1869,7 +2417,7 @@ def kappa_module_text(src, rec, directory):
     head.append("set_option linter.unnecessarySeqFocus false in")
     head.append("set_option maxRecDepth 100000 in")
     head.append(wrap_doc("The exact value of output `k` of `prog` is output `k` of the circuit's "
-                         "program over the reals.") + " -/")
+                         "program over the reals.", close=True))
     head.append(f"theorem exact_eq ({arg} : Fin {dim} → ℝ) (k : Fin {out_dim}) :")
     head.append(f"    (run Instr.exact (prog.map Prod.fst) (inputs {arg})).getD (outputs.getD k 0) 0 =")
     head.append(f"      Circuits.{cid}.program ℝ {arg} k := by")
@@ -1880,7 +2428,7 @@ def kappa_module_text(src, rec, directory):
     head.append("    Fin.reduceFinMk, Rat.cast_ofNat, Rat.cast_one, Rat.cast_neg, Rat.cast_div, "
                 "Rat.cast_natCast,")
     head.append("    Rat.cast_intCast] <;> ring")
-    blocks = [kappa_block(cid, plan, arg, dim, out_dim, prog) for plan in plans]
+    blocks = [kappa_block(cid, plan, arg, dim, out_dim, prog, factor_hints) for plan in plans]
     text = "\n".join(head) + "\n\n" + "\n\n".join(blocks) + f"\n\nend Accuracy.{cid}\n"
     return text, plans, prog
 

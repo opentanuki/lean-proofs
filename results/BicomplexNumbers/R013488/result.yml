@@ -1,0 +1,8 @@
+# The catalogue record of the result.
+result: R013488
+# The catalogue record of the object.
+object: O000307
+# The theorems that state the result, by full name.
+theorems:
+  - BicomplexNumbers.R013488.main
+  - BicomplexNumbers.R013488.coords_E10

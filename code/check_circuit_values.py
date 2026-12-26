@@ -14,7 +14,8 @@ A point is redrawn when a divisor of the program, or a denominator of an output,
 so that every quotient and reciprocal is defined at the points that the script keeps. Each prime
 that the modules assume invertible receives the instance `invertibleOfNonzero` over the rational
 numbers. The script fails when a module is missing, when Lean prints no value for some point, or
-when a printed value differs from the database's value.
+when a printed value differs from the database's value. A module whose program is defined over the
+real numbers, for a circuit with algebraic constants, has no exact rational values and is skipped.
 
     python3 code/check_circuit_values.py                          # three points for each circuit
     python3 code/check_circuit_values.py --points 5 --seed 7
@@ -74,7 +75,10 @@ def draw(rng, size):
 
 def points_for(checker, program, count, rng):
     """Random points at which every divisor and every output of the program is defined and nonzero where it divides,
-    with the database's values of the outputs there."""
+    with the database's values of the outputs there. A program with algebraic constants has real values, which the
+    check does not evaluate, and receives no points."""
+    if getattr(program, "algebraic", None):
+        return []
     wires = checker.rational_values(program)
     divisors = [line.args[-1] for line in program.lines if line.divides]
     size = len(program.input_names())
@@ -126,14 +130,19 @@ def main():
     rng = random.Random(args.seed)
     records = [(yaml.safe_load(path.read_text(encoding="utf-8")), path.parent)
                for path in sorted((database / "circuits").glob("*/circuit.yml"))]
-    failures, expected, primes, batches = [], {}, set(), []
+    failures, expected, primes, batches, skipped = [], {}, set(), [], 0
     for record, directory in sorted(records, key=lambda item: item[0]["id"]):
         key = record["id"]
         module = MODULES / f"{key}.lean"
         if not module.is_file():
             failures.append(f"{key}: has no module")
             continue
-        primes |= {int(p) for p in re.findall(r"\[Invertible \((\d+) : \w+\)\]", module.read_text(encoding="utf-8"))}
+        source = module.read_text(encoding="utf-8")
+        if re.search(r"^noncomputable def program", source, re.M):
+            # a program over the real numbers with algebraic constants has no exact rational values
+            skipped += 1
+            continue
+        primes |= {int(p) for p in re.findall(r"\[Invertible \((\d+) : \w+\)\]", source)}
         program = checker.parse((directory / record["file"]).read_text(encoding="utf-8"))
         try:
             found = points_for(checker, program, args.points, rng)
@@ -174,7 +183,8 @@ def main():
     for message in failures:
         print(f"check_circuit_values: {message}", file=sys.stderr)
     circuits = len({key for key, _ in expected})
-    print(f"{agree} of {len(expected)} points agree, over {circuits} circuits.")
+    note = f" Skipped {skipped} circuits over the real numbers with algebraic constants." if skipped else ""
+    print(f"{agree} of {len(expected)} points agree, over {circuits} circuits.{note}")
     return int(bool(failures))
 
 

@@ -26,6 +26,8 @@ def program (R : Type*) [CommRing R] (z : Fin 2 → R) : Fin 2 → R :=
   let o1 := -a1
   ![a0, o1]
 
+-- the evaluation of the map's structure constants takes many steps
+set_option maxHeartbeats 2000000 in
 -- one list of simp arguments serves every output, and not every output needs all of them
 set_option linter.unusedSimpArgs false in
 -- `simp` closes each output whose coordinate it evaluates to the program's expression, which may
@@ -54,9 +56,9 @@ theorem correct (R : Type*) [CommRing R] (z : Fin 2 → R) (k : Fin 2) :
   fin_cases k
   all_goals simp only [Fin.zero_eta, Fin.mk_one, Fin.reduceFinMk, Fin.isValue, Matrix.cons_val]
   all_goals conv_rhs => simp only [splitComplexConjugation, SplitComplexNumbers.basis,
-    Hypercomplex.diagonalMap, OpenTanuki.vecOfMatrix, finProdFinEquiv_symm_apply,
-    eval_diagonalPolynomial_sum, LinearMap.mul_apply', LinearMap.sub_apply, LinearMap.add_apply,
-    LinearMap.neg_apply, LinearMap.flip_apply, LinearMap.compl₁₂_apply, LinearMap.compr₂_apply,
+    OpenTanuki.vecOfMatrix, finProdFinEquiv_symm_apply, eval_diagonalPolynomial_sum,
+    LinearMap.mul_apply', LinearMap.sub_apply, LinearMap.add_apply, LinearMap.neg_apply,
+    LinearMap.flip_apply, LinearMap.compl₁₂_apply, LinearMap.compr₂_apply,
     LinearMap.restrictScalars_apply, LinearMap.coe_comp, Function.comp_apply, LinearMap.coe_mk,
     AddHom.coe_mk, Hypercomplex.associatorMap_apply, Hypercomplex.quaternionMap,
     Hypercomplex.structAlgLinear_apply, Hypercomplex.diagonalMap_repr,
@@ -72,9 +74,9 @@ theorem correct (R : Type*) [CommRing R] (z : Fin 2 → R) (k : Fin 2) :
     Module.Basis.equivFun_apply, Module.Basis.repr_self, Finsupp.single_apply, Finsupp.smul_apply,
     Finsupp.coe_finsetSum, cross_apply, map_mul, map_pow, MvPolynomial.eval_X, MvPolynomial.eval_C,
     Matrix.of_apply, Matrix.det_fin_two, Matrix.det_fin_three, SplitComplexNumbers.basis,
-    Hypercomplex.diagonalMap, OpenTanuki.vecOfMatrix, finProdFinEquiv_symm_apply,
-    eval_diagonalPolynomial_sum, LinearMap.mul_apply', LinearMap.sub_apply, LinearMap.add_apply,
-    LinearMap.neg_apply, LinearMap.flip_apply, LinearMap.compl₁₂_apply, LinearMap.compr₂_apply,
+    OpenTanuki.vecOfMatrix, finProdFinEquiv_symm_apply, eval_diagonalPolynomial_sum,
+    LinearMap.mul_apply', LinearMap.sub_apply, LinearMap.add_apply, LinearMap.neg_apply,
+    LinearMap.flip_apply, LinearMap.compl₁₂_apply, LinearMap.compr₂_apply,
     LinearMap.restrictScalars_apply, LinearMap.coe_comp, Function.comp_apply, LinearMap.coe_mk,
     AddHom.coe_mk, Hypercomplex.associatorMap_apply, Hypercomplex.quaternionMap,
     Hypercomplex.structAlgLinear_apply, Hypercomplex.diagonalMap_repr,

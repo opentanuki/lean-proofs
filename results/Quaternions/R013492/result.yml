@@ -1,0 +1,9 @@
+# The catalogue record of the result.
+result: R013492
+# The catalogue record of the object.
+object: O000004
+# The theorems that state the result, by full name.
+theorems:
+  - Quaternions.R013492.main
+  - Quaternions.R013492.coords_D08
+  - Quaternions.R013492.coords_E15

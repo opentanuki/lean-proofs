@@ -1,0 +1,12 @@
+# The catalogue record of the result.
+result: R010479
+# The catalogue record of the object.
+object: O000322
+# The theorems that state the result, by full name.
+theorems:
+  - Su2LieAlgebra.R010479.main
+  - Su2LieAlgebra.R010479.so3_coords
+  - Su2LieAlgebra.R010479.su2_coords_so3
+  - Su2LieAlgebra.R010479.su2_coords
+  - Su2LieAlgebra.R010479.so3_tensor
+  - Su2LieAlgebra.R010479.so3_bilinearRank

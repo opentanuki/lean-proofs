@@ -1,0 +1,9 @@
+# The catalogue record of the result.
+result: R013471
+# The catalogue record of the object.
+object: O000306
+# The theorems that state the result, by full name.
+theorems:
+  - SplitComplexNumbers.R013471.main
+  - SplitComplexNumbers.R013471.coords_D05
+  - SplitComplexNumbers.R013471.coords_E01

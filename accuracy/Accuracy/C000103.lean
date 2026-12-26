@@ -82,7 +82,8 @@ def inputs (x : Fin 4 → ℝ) : List ℝ :=
 def normSq (x : Fin 4 → ℝ) : ℝ := x 0 ^ 2 + x 1 ^ 2 + x 2 ^ 2 + x 3 ^ 2
 
 /-- The squared modulus of the complex norm of the input, by which the program divides. -/
-def normN (x : Fin 4 → ℝ) : ℝ := (x 0 ^ 2 - x 1 ^ 2 + x 2 ^ 2 - x 3 ^ 2) ^ 2 + 4 * (x 0 * x 1 + x 2 * x 3) ^ 2
+def normN (x : Fin 4 → ℝ) : ℝ := (x 0 ^ 2 - x 1 ^ 2 + x 2 ^ 2 - x 3 ^ 2) ^ 2 + 4 *
+    (x 0 * x 1 + x 2 * x 3) ^ 2
 
 /-- The condition number `‖x‖² / |N(x)|` of the input. -/
 noncomputable def cond (x : Fin 4 → ℝ) : ℝ := normSq x / Real.sqrt (normN x)
@@ -95,7 +96,8 @@ set_option linter.unusedTactic false in
 set_option linter.unreachableTactic false in
 set_option linter.unnecessarySeqFocus false in
 set_option maxRecDepth 100000 in
-/-- The exact value of output `k` of `prog` is output `k` of the circuit's program over the reals. -/
+/-- The exact value of output `k` of `prog` is output `k` of the circuit's program over the reals.
+-/
 theorem exact_eq (x : Fin 4 → ℝ) (k : Fin 4) :
     (run Instr.exact (prog.map Prod.fst) (inputs x)).getD (outputs.getD k 0) 0 =
       Circuits.C000103.program ℝ x k := by
@@ -108,19 +110,25 @@ theorem exact_eq (x : Fin 4 → ℝ) (k : Fin 4) :
 /-- The error analysis of `prog` in binary32: the format, the intervals of the norm and of the
 condition number, and the bounds of the inputs. -/
 def spec32 : Spec :=
-  ⟨⟨binary32, [((2 : ℚ) ^ (-28 : ℤ)), ((2 : ℚ) ^ (0 : ℤ))], [((2 : ℚ) ^ (30 : ℤ)), ((2 : ℚ) ^ (12 : ℤ))]⟩,
-    [Spec.inputInfo [1, 0], Spec.inputInfo [1, 0], Spec.inputInfo [1, 0], Spec.inputInfo [1, 0]], prog⟩
+  ⟨⟨binary32, [((2 : ℚ) ^ (-28 : ℤ)), ((2 : ℚ) ^ (0 : ℤ))], [((2 : ℚ) ^ (30 : ℤ)), ((2 : ℚ) ^
+      (12 : ℤ))]⟩,
+    [Spec.inputInfo [1, 0], Spec.inputInfo [1, 0], Spec.inputInfo [1, 0], Spec.inputInfo [1, 0]],
+        prog⟩
 
 /-- The relative error bounds of the outputs in binary32. -/
-def rho32 : Fin 4 → ℚ := ![(6031 / 1000 : ℚ), (6031 / 1000 : ℚ), (6031 / 1000 : ℚ), (6031 / 1000 : ℚ)]
+def rho32 : Fin 4 → ℚ := ![(6031 / 1000 : ℚ), (6031 / 1000 : ℚ), (6031 / 1000 : ℚ),
+    (6031 / 1000 : ℚ)]
 
 /-- The absolute error bounds of the outputs in binary32. -/
-def kap32 : Fin 4 → ℚ := ![(65431 / 1000 : ℚ), (65431 / 1000 : ℚ), (65431 / 1000 : ℚ), (65431 / 1000 : ℚ)]
+def kap32 : Fin 4 → ℚ := ![(65431 / 1000 : ℚ), (65431 / 1000 : ℚ), (65431 / 1000 : ℚ),
+    (65431 / 1000 : ℚ)]
 
 /-- The total error bounds of the outputs in binary32. -/
-def bound32 : Fin 4 → ℚ := ![(19373 / 250 : ℚ), (19373 / 250 : ℚ), (19373 / 250 : ℚ), (19373 / 250 : ℚ)]
+def bound32 : Fin 4 → ℚ := ![(19373 / 250 : ℚ), (19373 / 250 : ℚ), (19373 / 250 : ℚ),
+    (19373 / 250 : ℚ)]
 
-/-- The exponents of the norm and of the condition number in the error bounds of the outputs in binary32. -/
+/-- The exponents of the norm and of the condition number in the error bounds of the outputs in
+binary32. -/
 def edeg32 : Fin 4 → List ℤ := ![[-1, 2], [-1, 2], [-1, 2], [-1, 2]]
 
 /-- The bounds of the outputs in binary32. -/
@@ -174,36 +182,43 @@ theorem accuracy_binary32 (fused : Bool) (x : Fin 4 → ℝ)
       ((inputs x).getD k 0) ((inputs x).getD k 0) (spec32.inputs.getD k default) := by
     intro k hk
     have hk' : k < 4 := by simpa [spec32] using hk
+    have hms : Real.sqrt (normSq x) ≤ binary32.maxFinite :=
+      le_trans hs.2 (binary32.two_zpow_le_maxFinite (by decide))
     interval_cases k
     · exact Spec.wireGood_input (by simpa [inputs, mono] using hx 0)
-        (by simp only [mono, zpow_one, zpow_zero, one_mul, mul_one]; exact le_trans hs.2 (binary32.two_zpow_le_maxFinite (by decide))) (hxf 0)
+        (by simp only [mono, zpow_one, zpow_zero, one_mul, mul_one]; exact hms) (hxf 0)
     · exact Spec.wireGood_input (by simpa [inputs, mono] using hx 1)
-        (by simp only [mono, zpow_one, zpow_zero, one_mul, mul_one]; exact le_trans hs.2 (binary32.two_zpow_le_maxFinite (by decide))) (hxf 1)
+        (by simp only [mono, zpow_one, zpow_zero, one_mul, mul_one]; exact hms) (hxf 1)
     · exact Spec.wireGood_input (by simpa [inputs, mono] using hx 2)
-        (by simp only [mono, zpow_one, zpow_zero, one_mul, mul_one]; exact le_trans hs.2 (binary32.two_zpow_le_maxFinite (by decide))) (hxf 2)
+        (by simp only [mono, zpow_one, zpow_zero, one_mul, mul_one]; exact hms) (hxf 2)
     · exact Spec.wireGood_input (by simpa [inputs, mono] using hx 3)
-        (by simp only [mono, zpow_one, zpow_zero, one_mul, mul_one]; exact le_trans hs.2 (binary32.two_zpow_le_maxFinite (by decide))) (hxf 3)
+        (by simp only [mono, zpow_one, zpow_zero, one_mul, mul_one]; exact hms) (hxf 3)
   have h_u : (run Instr.exact (prog.map Prod.fst) (inputs x)).getD 12 0 =
       (((x 0 * x 0) - (x 1 * x 1)) + ((x 2 * x 2) - (x 3 * x 3))) := by
-    simp only [run, Instr.exact, prog, inputs, List.map_cons, List.map_nil, List.cons_append, List.nil_append, List.getD_cons_succ, List.getD_cons_zero, Rat.cast_ofNat, Rat.cast_one]
+    simp only [run, Instr.exact, prog, inputs, List.map_cons, List.map_nil, List.cons_append,
+        List.nil_append, List.getD_cons_succ, List.getD_cons_zero, Rat.cast_ofNat, Rat.cast_one]
   have h_v : (run Instr.exact (prog.map Prod.fst) (inputs x)).getD 15 0 =
       (2 * ((x 0 * x 1) + (x 2 * x 3))) := by
-    simp only [run, Instr.exact, prog, inputs, List.map_cons, List.map_nil, List.cons_append, List.nil_append, List.getD_cons_succ, List.getD_cons_zero, Rat.cast_ofNat, Rat.cast_one]
+    simp only [run, Instr.exact, prog, inputs, List.map_cons, List.map_nil, List.cons_append,
+        List.nil_append, List.getD_cons_succ, List.getD_cons_zero, Rat.cast_ofNat, Rat.cast_one]
   have h_delta : (run Instr.exact (prog.map Prod.fst) (inputs x)).getD 18 0 =
       (((((x 0 * x 0) - (x 1 * x 1)) + ((x 2 * x 2) - (x 3 * x 3))) * (((x 0 * x 0) - (x 1 * x 1)) + ((x 2 * x 2) - (x 3 * x 3)))) + ((2 * ((x 0 * x 1) + (x 2 * x 3))) * (2 * ((x 0 * x 1) + (x 2 * x 3))))) := by
-    simp only [run, Instr.exact, prog, inputs, List.map_cons, List.map_nil, List.cons_append, List.nil_append, List.getD_cons_succ, List.getD_cons_zero, Rat.cast_ofNat, Rat.cast_one]
+    simp only [run, Instr.exact, prog, inputs, List.map_cons, List.map_nil, List.cons_append,
+        List.nil_append, List.getD_cons_succ, List.getD_cons_zero, Rat.cast_ofNat, Rat.cast_one]
   have hsk : Real.sqrt (normSq x) ^ 2 * (cond x)⁻¹ = Real.sqrt (normN x) := by
     rw [Real.sq_sqrt hS0.le, cond]; field_simp
   have hm1 : mono [Real.sqrt (normSq x), cond x] [2, -1] = Real.sqrt (normN x) := by
     rw [← hsk]; simp [mono]
   have hQ' : 0 ≤ normN x := (Real.sqrt_pos.1 hQ0).le
   have hm2 : mono [Real.sqrt (normSq x), cond x] [4, -2] = normN x := by
-    have : mono [Real.sqrt (normSq x), cond x] [4, -2] = (mono [Real.sqrt (normSq x), cond x] [2, -1]) ^ 2 := by
+    have : mono [Real.sqrt (normSq x), cond x] [4, -2] = (mono [Real.sqrt (normSq x), cond x] [2,
+        -1]) ^ 2 := by
       simp [mono]; ring
     rw [this, hm1, Real.sq_sqrt hQ']
   have hQ : normN x = (((x 0 * x 0) - (x 1 * x 1)) + ((x 2 * x 2) - (x 3 * x 3))) ^ 2 + (2 * ((x 0 * x 1) + (x 2 * x 3))) ^ 2 := by unfold normN; ring
   have hD : (((((x 0 * x 0) - (x 1 * x 1)) + ((x 2 * x 2) - (x 3 * x 3))) * (((x 0 * x 0) - (x 1 * x 1)) + ((x 2 * x 2) - (x 3 * x 3)))) + ((2 * ((x 0 * x 1) + (x 2 * x 3))) * (2 * ((x 0 * x 1) + (x 2 * x 3))))) = normN x := by rw [hQ]; ring
-  have hann : ∀ k ∈ [8, 11, 14], ∀ hk : k < spec32.prog.length, AnnHolds [Real.sqrt (normSq x), cond x]
+  have hann : ∀ k ∈ [8, 11, 14], ∀ hk : k < spec32.prog.length, AnnHolds [Real.sqrt (normSq x),
+      cond x]
       (spec32.prog[k]).2 ((run Instr.exact spec32.instrs (inputs x)).getD
         ((inputs x).length + k) 0) := by
     intro k hk hk'
@@ -216,7 +231,7 @@ theorem accuracy_binary32 (fused : Bool) (x : Fin 4 → ℝ)
       change _ ≤ mono [Real.sqrt (normSq x), cond x] [2, -1]
       rw [hm1]
       apply Real.abs_le_sqrt
-      rw [hQ]; nlinarith [sq_nonneg (2 * ((x 0 * x 1) + (x 2 * x 3)))]
+      rw [hQ]; exact le_add_of_nonneg_right (sq_nonneg _)
     · have e : (run Instr.exact spec32.instrs (inputs x)).getD ((inputs x).length + 11) 0 = _ := h_v
       rw [e]
       refine AnnHolds.of_value rfl rfl ?_
@@ -224,7 +239,7 @@ theorem accuracy_binary32 (fused : Bool) (x : Fin 4 → ℝ)
       change _ ≤ mono [Real.sqrt (normSq x), cond x] [2, -1]
       rw [hm1]
       apply Real.abs_le_sqrt
-      rw [hQ]; nlinarith [sq_nonneg (((x 0 * x 0) - (x 1 * x 1)) + ((x 2 * x 2) - (x 3 * x 3)))]
+      rw [hQ]; exact le_add_of_nonneg_left (sq_nonneg _)
     · have e : (run Instr.exact spec32.instrs (inputs x)).getD ((inputs x).length + 14) 0 = _ := h_delta
       rw [e]
       refine AnnHolds.of_both rfl rfl ?_ ?_
@@ -240,7 +255,8 @@ theorem accuracy_binary32 (fused : Bool) (x : Fin 4 → ℝ)
   dsimp only at h
   rw [← exact_eq x k]
   have hu : (spec32.params.u : ℝ) = (2 : ℝ) ^ (-24 : ℤ) := binary32_unitRoundoff
-  have hσ : mono [Real.sqrt (normSq x), cond x] (edeg32 k) = Real.sqrt (normSq x) ^ (-1 : ℤ) * cond x ^ (2 : ℤ) := by
+  have hσ : mono [Real.sqrt (normSq x),
+      cond x] (edeg32 k) = Real.sqrt (normSq x) ^ (-1 : ℤ) * cond x ^ (2 : ℤ) := by
     fin_cases k <;> simp [edeg32, mono]
   rw [hu, hσ] at h
   exact le_of_le_of_eq h (by simp [spec32, Spec.instrs])
@@ -248,19 +264,25 @@ theorem accuracy_binary32 (fused : Bool) (x : Fin 4 → ℝ)
 /-- The error analysis of `prog` in binary64: the format, the intervals of the norm and of the
 condition number, and the bounds of the inputs. -/
 def spec64 : Spec :=
-  ⟨⟨binary64, [((2 : ℚ) ^ (-252 : ℤ)), ((2 : ℚ) ^ (0 : ℤ))], [((2 : ℚ) ^ (252 : ℤ)), ((2 : ℚ) ^ (25 : ℤ))]⟩,
-    [Spec.inputInfo [1, 0], Spec.inputInfo [1, 0], Spec.inputInfo [1, 0], Spec.inputInfo [1, 0]], prog⟩
+  ⟨⟨binary64, [((2 : ℚ) ^ (-252 : ℤ)), ((2 : ℚ) ^ (0 : ℤ))], [((2 : ℚ) ^ (252 : ℤ)), ((2 : ℚ) ^
+      (25 : ℤ))]⟩,
+    [Spec.inputInfo [1, 0], Spec.inputInfo [1, 0], Spec.inputInfo [1, 0], Spec.inputInfo [1, 0]],
+        prog⟩
 
 /-- The relative error bounds of the outputs in binary64. -/
-def rho64 : Fin 4 → ℚ := ![(6001 / 1000 : ℚ), (6001 / 1000 : ℚ), (6001 / 1000 : ℚ), (6001 / 1000 : ℚ)]
+def rho64 : Fin 4 → ℚ := ![(6001 / 1000 : ℚ), (6001 / 1000 : ℚ), (6001 / 1000 : ℚ),
+    (6001 / 1000 : ℚ)]
 
 /-- The absolute error bounds of the outputs in binary64. -/
-def kap64 : Fin 4 → ℚ := ![(8256127 / 1000 : ℚ), (8256127 / 1000 : ℚ), (8256127 / 1000 : ℚ), (8256127 / 1000 : ℚ)]
+def kap64 : Fin 4 → ℚ := ![(8256127 / 1000 : ℚ), (8256127 / 1000 : ℚ), (8256127 / 1000 : ℚ),
+    (8256127 / 1000 : ℚ)]
 
 /-- The total error bounds of the outputs in binary64. -/
-def bound64 : Fin 4 → ℚ := ![(8268127 / 1000 : ℚ), (8268127 / 1000 : ℚ), (8268127 / 1000 : ℚ), (8268127 / 1000 : ℚ)]
+def bound64 : Fin 4 → ℚ := ![(8268127 / 1000 : ℚ), (8268127 / 1000 : ℚ), (8268127 / 1000 : ℚ),
+    (8268127 / 1000 : ℚ)]
 
-/-- The exponents of the norm and of the condition number in the error bounds of the outputs in binary64. -/
+/-- The exponents of the norm and of the condition number in the error bounds of the outputs in
+binary64. -/
 def edeg64 : Fin 4 → List ℤ := ![[-1, 2], [-1, 2], [-1, 2], [-1, 2]]
 
 /-- The bounds of the outputs in binary64. -/
@@ -314,36 +336,43 @@ theorem accuracy_binary64 (fused : Bool) (x : Fin 4 → ℝ)
       ((inputs x).getD k 0) ((inputs x).getD k 0) (spec64.inputs.getD k default) := by
     intro k hk
     have hk' : k < 4 := by simpa [spec64] using hk
+    have hms : Real.sqrt (normSq x) ≤ binary64.maxFinite :=
+      le_trans hs.2 (binary64.two_zpow_le_maxFinite (by decide))
     interval_cases k
     · exact Spec.wireGood_input (by simpa [inputs, mono] using hx 0)
-        (by simp only [mono, zpow_one, zpow_zero, one_mul, mul_one]; exact le_trans hs.2 (binary64.two_zpow_le_maxFinite (by decide))) (hxf 0)
+        (by simp only [mono, zpow_one, zpow_zero, one_mul, mul_one]; exact hms) (hxf 0)
     · exact Spec.wireGood_input (by simpa [inputs, mono] using hx 1)
-        (by simp only [mono, zpow_one, zpow_zero, one_mul, mul_one]; exact le_trans hs.2 (binary64.two_zpow_le_maxFinite (by decide))) (hxf 1)
+        (by simp only [mono, zpow_one, zpow_zero, one_mul, mul_one]; exact hms) (hxf 1)
     · exact Spec.wireGood_input (by simpa [inputs, mono] using hx 2)
-        (by simp only [mono, zpow_one, zpow_zero, one_mul, mul_one]; exact le_trans hs.2 (binary64.two_zpow_le_maxFinite (by decide))) (hxf 2)
+        (by simp only [mono, zpow_one, zpow_zero, one_mul, mul_one]; exact hms) (hxf 2)
     · exact Spec.wireGood_input (by simpa [inputs, mono] using hx 3)
-        (by simp only [mono, zpow_one, zpow_zero, one_mul, mul_one]; exact le_trans hs.2 (binary64.two_zpow_le_maxFinite (by decide))) (hxf 3)
+        (by simp only [mono, zpow_one, zpow_zero, one_mul, mul_one]; exact hms) (hxf 3)
   have h_u : (run Instr.exact (prog.map Prod.fst) (inputs x)).getD 12 0 =
       (((x 0 * x 0) - (x 1 * x 1)) + ((x 2 * x 2) - (x 3 * x 3))) := by
-    simp only [run, Instr.exact, prog, inputs, List.map_cons, List.map_nil, List.cons_append, List.nil_append, List.getD_cons_succ, List.getD_cons_zero, Rat.cast_ofNat, Rat.cast_one]
+    simp only [run, Instr.exact, prog, inputs, List.map_cons, List.map_nil, List.cons_append,
+        List.nil_append, List.getD_cons_succ, List.getD_cons_zero, Rat.cast_ofNat, Rat.cast_one]
   have h_v : (run Instr.exact (prog.map Prod.fst) (inputs x)).getD 15 0 =
       (2 * ((x 0 * x 1) + (x 2 * x 3))) := by
-    simp only [run, Instr.exact, prog, inputs, List.map_cons, List.map_nil, List.cons_append, List.nil_append, List.getD_cons_succ, List.getD_cons_zero, Rat.cast_ofNat, Rat.cast_one]
+    simp only [run, Instr.exact, prog, inputs, List.map_cons, List.map_nil, List.cons_append,
+        List.nil_append, List.getD_cons_succ, List.getD_cons_zero, Rat.cast_ofNat, Rat.cast_one]
   have h_delta : (run Instr.exact (prog.map Prod.fst) (inputs x)).getD 18 0 =
       (((((x 0 * x 0) - (x 1 * x 1)) + ((x 2 * x 2) - (x 3 * x 3))) * (((x 0 * x 0) - (x 1 * x 1)) + ((x 2 * x 2) - (x 3 * x 3)))) + ((2 * ((x 0 * x 1) + (x 2 * x 3))) * (2 * ((x 0 * x 1) + (x 2 * x 3))))) := by
-    simp only [run, Instr.exact, prog, inputs, List.map_cons, List.map_nil, List.cons_append, List.nil_append, List.getD_cons_succ, List.getD_cons_zero, Rat.cast_ofNat, Rat.cast_one]
+    simp only [run, Instr.exact, prog, inputs, List.map_cons, List.map_nil, List.cons_append,
+        List.nil_append, List.getD_cons_succ, List.getD_cons_zero, Rat.cast_ofNat, Rat.cast_one]
   have hsk : Real.sqrt (normSq x) ^ 2 * (cond x)⁻¹ = Real.sqrt (normN x) := by
     rw [Real.sq_sqrt hS0.le, cond]; field_simp
   have hm1 : mono [Real.sqrt (normSq x), cond x] [2, -1] = Real.sqrt (normN x) := by
     rw [← hsk]; simp [mono]
   have hQ' : 0 ≤ normN x := (Real.sqrt_pos.1 hQ0).le
   have hm2 : mono [Real.sqrt (normSq x), cond x] [4, -2] = normN x := by
-    have : mono [Real.sqrt (normSq x), cond x] [4, -2] = (mono [Real.sqrt (normSq x), cond x] [2, -1]) ^ 2 := by
+    have : mono [Real.sqrt (normSq x), cond x] [4, -2] = (mono [Real.sqrt (normSq x), cond x] [2,
+        -1]) ^ 2 := by
       simp [mono]; ring
     rw [this, hm1, Real.sq_sqrt hQ']
   have hQ : normN x = (((x 0 * x 0) - (x 1 * x 1)) + ((x 2 * x 2) - (x 3 * x 3))) ^ 2 + (2 * ((x 0 * x 1) + (x 2 * x 3))) ^ 2 := by unfold normN; ring
   have hD : (((((x 0 * x 0) - (x 1 * x 1)) + ((x 2 * x 2) - (x 3 * x 3))) * (((x 0 * x 0) - (x 1 * x 1)) + ((x 2 * x 2) - (x 3 * x 3)))) + ((2 * ((x 0 * x 1) + (x 2 * x 3))) * (2 * ((x 0 * x 1) + (x 2 * x 3))))) = normN x := by rw [hQ]; ring
-  have hann : ∀ k ∈ [8, 11, 14], ∀ hk : k < spec64.prog.length, AnnHolds [Real.sqrt (normSq x), cond x]
+  have hann : ∀ k ∈ [8, 11, 14], ∀ hk : k < spec64.prog.length, AnnHolds [Real.sqrt (normSq x),
+      cond x]
       (spec64.prog[k]).2 ((run Instr.exact spec64.instrs (inputs x)).getD
         ((inputs x).length + k) 0) := by
     intro k hk hk'
@@ -356,7 +385,7 @@ theorem accuracy_binary64 (fused : Bool) (x : Fin 4 → ℝ)
       change _ ≤ mono [Real.sqrt (normSq x), cond x] [2, -1]
       rw [hm1]
       apply Real.abs_le_sqrt
-      rw [hQ]; nlinarith [sq_nonneg (2 * ((x 0 * x 1) + (x 2 * x 3)))]
+      rw [hQ]; exact le_add_of_nonneg_right (sq_nonneg _)
     · have e : (run Instr.exact spec64.instrs (inputs x)).getD ((inputs x).length + 11) 0 = _ := h_v
       rw [e]
       refine AnnHolds.of_value rfl rfl ?_
@@ -364,7 +393,7 @@ theorem accuracy_binary64 (fused : Bool) (x : Fin 4 → ℝ)
       change _ ≤ mono [Real.sqrt (normSq x), cond x] [2, -1]
       rw [hm1]
       apply Real.abs_le_sqrt
-      rw [hQ]; nlinarith [sq_nonneg (((x 0 * x 0) - (x 1 * x 1)) + ((x 2 * x 2) - (x 3 * x 3)))]
+      rw [hQ]; exact le_add_of_nonneg_left (sq_nonneg _)
     · have e : (run Instr.exact spec64.instrs (inputs x)).getD ((inputs x).length + 14) 0 = _ := h_delta
       rw [e]
       refine AnnHolds.of_both rfl rfl ?_ ?_
@@ -380,7 +409,8 @@ theorem accuracy_binary64 (fused : Bool) (x : Fin 4 → ℝ)
   dsimp only at h
   rw [← exact_eq x k]
   have hu : (spec64.params.u : ℝ) = (2 : ℝ) ^ (-53 : ℤ) := binary64_unitRoundoff
-  have hσ : mono [Real.sqrt (normSq x), cond x] (edeg64 k) = Real.sqrt (normSq x) ^ (-1 : ℤ) * cond x ^ (2 : ℤ) := by
+  have hσ : mono [Real.sqrt (normSq x),
+      cond x] (edeg64 k) = Real.sqrt (normSq x) ^ (-1 : ℤ) * cond x ^ (2 : ℤ) := by
     fin_cases k <;> simp [edeg64, mono]
   rw [hu, hσ] at h
   exact le_of_le_of_eq h (by simp [spec64, Spec.instrs])

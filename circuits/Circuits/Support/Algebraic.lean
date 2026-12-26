@@ -15,8 +15,9 @@ cosine.
   `cos((N/2) θ) = cos(π/2) = 0` (`cos_eq_zero_of_eq_pi_div_two`) is the polynomial relation of
   `cos θ`, and `cos θ` is positive (`cos_pi_div_ne_zero`).
 * The reciprocal of `√2` satisfies `2 (√2)⁻¹^2 = 1` (`inv_sqrt_two_relation`) and equals
-  `cos(π/4)` (`inv_sqrt_two_eq_cos`), and `√2/2` satisfies the same relation
-  (`sqrt_two_div_two_relation`). -/
+  `cos(π/4)` (`inv_sqrt_two_eq_cos`), `√2/2` satisfies the same relation
+  (`sqrt_two_div_two_relation`), and `√3/2` satisfies `4 (√3/2)^2 = 3`
+  (`sqrt_three_div_two_relation`). -/
 
 namespace Circuits.Algebraic
 
@@ -72,6 +73,11 @@ theorem inv_sqrt_two_relation : 2 * (Real.sqrt 2)⁻¹ ^ 2 = 1 := by
 
 /-- The number `√2/2` satisfies `2 (√2/2)^2 = 1`. -/
 theorem sqrt_two_div_two_relation : 2 * (Real.sqrt 2 / 2) ^ 2 = 1 := by
+  rw [div_pow, Real.sq_sqrt (by norm_num)]
+  norm_num
+
+/-- The number `√3/2` satisfies `4 (√3/2)^2 = 3`. -/
+theorem sqrt_three_div_two_relation : 4 * (Real.sqrt 3 / 2) ^ 2 = 3 := by
   rw [div_pow, Real.sq_sqrt (by norm_num)]
   norm_num
 
