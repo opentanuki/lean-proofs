@@ -1194,6 +1194,9 @@ def module_text(db, record, directory):
     fields = load_rule("circuit_field_constants")
     if fields.applies(db, record, directory):
         return fields.module_text(db, record, directory, GeneratorError)
+    cyc = load_rule("circuit_complex_constants")
+    if cyc.applies(db, record, directory):
+        return cyc.module_text(db, record, directory, GeneratorError)
     coordinate = load_rule("circuit_coordinate_maps")
     if coordinate.applies(db, record, directory):
         return coordinate.module_text(db, record, directory, GeneratorError)
