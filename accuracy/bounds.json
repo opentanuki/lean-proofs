@@ -42551,58 +42551,6 @@
   },
   "implementation": "I000401"
  },
- "C000429": {
-  "body": "kernels/unit-complex-norm/0-products",
-  "formats": {
-   "binary32": {
-    "kind": "box",
-    "log2_lower": [
-     -106
-    ],
-    "log2_upper": [
-     124
-    ],
-    "outputs": [
-     {
-      "bound": "0",
-      "exponents": [
-       0
-      ],
-      "kap": "0",
-      "rho": "0"
-     }
-    ],
-    "scales": [
-     "s"
-    ],
-    "theorem": "Accuracy.C000429.accuracy_binary32"
-   },
-   "binary64": {
-    "kind": "box",
-    "log2_lower": [
-     -1002
-    ],
-    "log2_upper": [
-     1020
-    ],
-    "outputs": [
-     {
-      "bound": "0",
-      "exponents": [
-       0
-      ],
-      "kap": "0",
-      "rho": "0"
-     }
-    ],
-    "scales": [
-     "s"
-    ],
-    "theorem": "Accuracy.C000429.accuracy_binary64"
-   }
-  },
-  "implementation": "I000402"
- },
  "C000435": {
   "body": "kernels/pentarnion-associator/common-middle",
   "formats": {
