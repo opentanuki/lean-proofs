@@ -10,12 +10,12 @@
 - {record: O000706, module: Catalogue.GeneralizedDihedralGroups, declarations: [Catalogue.GeneralizedDihedralGroups, Catalogue.GeneralizedDihedralGroups.instMul, Catalogue.GeneralizedDihedralGroups.act, Catalogue.GeneralizedDihedralGroups.instGroup]}
 - {record: O000707, module: Catalogue.DicyclicGroups, declarations: [Catalogue.DicyclicGroups]}
 - {record: O000708, module: Catalogue.GeneralizedQuaternionGroups, declarations: [Catalogue.GeneralizedQuaternionGroups, Catalogue.DicyclicGroups]}
-- {record: O000709, module: Catalogue.SemidihedralGroups, declarations: [Catalogue.SemidihedralGroups, Catalogue.MetacyclicGroups, Catalogue.MetacyclicGroups.instMul, Catalogue.MetacyclicGroups.carry]}
-- {record: O000710, module: Catalogue.ModularPGroups, declarations: [Catalogue.ModularPGroups, Catalogue.MetacyclicGroups, Catalogue.MetacyclicGroups.instMul, Catalogue.MetacyclicGroups.carry]}
-- {record: O000711, module: Catalogue.ExtraspecialGroups, declarations: [Catalogue.ExtraspecialGroups, Catalogue.ExtraspecialGroups.instMul, Catalogue.ExtraspecialGroups.delta, Catalogue.ExtraspecialGroups.carry, Catalogue.ExtraspecialGroups.instGroup]}
+- {record: O000709, module: Catalogue.SemidihedralGroups, declarations: [Catalogue.SemidihedralGroups, Catalogue.MetacyclicGroups, Catalogue.MetacyclicGroups.instMulOfNeZeroNat, Catalogue.MetacyclicGroups.carry]}
+- {record: O000710, module: Catalogue.ModularPGroups, declarations: [Catalogue.ModularPGroups, Catalogue.MetacyclicGroups, Catalogue.MetacyclicGroups.instMulOfNeZeroNat, Catalogue.MetacyclicGroups.carry]}
+- {record: O000711, module: Catalogue.ExtraspecialGroups, declarations: [Catalogue.ExtraspecialGroups, Catalogue.ExtraspecialGroups.instMul, Catalogue.ExtraspecialGroups.delta, Catalogue.ExtraspecialGroups.carry, Catalogue.ExtraspecialGroups.instGroupOfNeZeroNat]}
 - {record: O000712, module: Catalogue.HeisenbergGroupsOverFiniteFields, declarations: [Catalogue.HeisenbergGroupsOverFiniteFields, Catalogue.HeisenbergGroupsOverFiniteFields.instMul, Catalogue.HeisenbergGroupsOverFiniteFields.instGroup]}
 - {record: O000713, module: Catalogue.UnitriangularGroupsOverFiniteFields, declarations: [Catalogue.UnitriangularGroupsOverFiniteFields, OpenTanuki.AlgebraicGroups.MatrixAlgGroup.unipotent]}
-- {record: O000714, module: Catalogue.MetacyclicGroups, declarations: [Catalogue.MetacyclicGroups, Catalogue.MetacyclicGroups.instMul, Catalogue.MetacyclicGroups.carry, Catalogue.MetacyclicGroups.instGroup]}
+- {record: O000714, module: Catalogue.MetacyclicGroups, declarations: [Catalogue.MetacyclicGroups, Catalogue.MetacyclicGroups.instMulOfNeZeroNat, Catalogue.MetacyclicGroups.carry, Catalogue.MetacyclicGroups.instGroup]}
 - {record: O000715, module: Catalogue.AffineGroupsOfTheLine, declarations: [Catalogue.AffineGroupsOfTheLine, Catalogue.AffineGeneralLinearGroupsOverFiniteFields]}
 - {record: O000716, module: Catalogue.FrobeniusGroupsOfOrderPd, declarations: [Catalogue.FrobeniusGroupsOfOrderPd, Catalogue.FrobeniusGroupsOfOrderPd.rootsMatrices, OpenTanuki.AlgebraicGroups.MatrixAlgGroup.affineSubgroup]}
 - {record: O000717, module: Catalogue.SymmetricGroups, declarations: [Catalogue.SymmetricGroups]}
