@@ -25,6 +25,7 @@ namespace Circuits.C003053
 
 open Catalogue OpenTanuki.StraightLine.Division
 
+set_option maxRecDepth 8192 in
 /-- The straight-line program of the circuit over the field `R`. The inputs `a0`, ..., `a5` are the
 entries of `x`. Each further `let` is one line of the circuit file, and the result lists the outputs
 `o0`, ..., `o5`. -/
@@ -972,6 +973,7 @@ set_option linter.unusedVariables false in
 set_option maxHeartbeats 2000000 in
 set_option linter.unusedTactic false in
 set_option linter.unreachableTactic false in
+set_option maxRecDepth 8192 in
 /-- Let `R` be a field. Then output `k` of `program` at the generic point `vars 6 R` of the field
 `RatFun 6 R` of rational functions is the rational function `cyclicConvolutionInverse 6 R k`. -/
 theorem correct (R : Type*) [Field R] (k : Fin 6) :

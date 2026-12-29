@@ -179,7 +179,10 @@ class Map:
         reader(self)
 
     def element(self, name):
-        return self.field.element(str(self.values.get(name, "")))
+        value = self.values.get(name, "")
+        if isinstance(value, dict) and value.keys() == {"literal"}:
+            value = value["literal"]
+        return self.field.element(str(value))
 
 
 def _order_fact(self, alpha, n):
@@ -256,7 +259,8 @@ def read_systematic(self):
     self.inputs, self.outputs = k, n
     self.rows = [[F.neg(divided[i][1][j]) if j < shift else (F.one() if j == shift + i else F.zero())
                   for i in range(k)] for j in range(n)]
-    self.application = f"reedSolomonSystematicEncoding {n} {k} {b} F {element_text(alpha)} horder"
+    self.application = (f"reedSolomonSystematicEncoding {n} {k} {b} "
+                        f"({F.lean_type()}) {element_text(alpha)} horder")
     self.order = (alpha, n)
     self.generator = (n, k, b, alpha, g)
     self.systematic = (shift, divided)
@@ -400,7 +404,7 @@ def applies(db, record, directory):
         program = db.checker.parse((Path(directory) / record["file"]).read_text(encoding="utf-8"))
     except (OSError, db.checker.CircuitError):
         return False
-    return getattr(program, "field", None) is not None
+    return isinstance(program.field, db.checker.FiniteField)
 
 
 class Proof:

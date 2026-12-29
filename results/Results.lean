@@ -1974,6 +1974,7 @@ import MatrixAlgebras.R010147.Main
 import MatrixAlgebras.R013623.Main
 import MatrixAlgebras.R013624.Main
 import MatrixAlgebras.R013625.Main
+import MatrixAlgebras.R017773.Main
 import MatrixAlgebras.RankTwoTwoP.Main
 import MatrixAlgebrasOverFieldExtensions.R003454.Main
 import MatrixAlgebrasOverFieldExtensions.R010059.Main

@@ -624,11 +624,34 @@ FIELD_TRANSFORMS = {"discreteFourierTransform": "matvec", "inverseDiscreteFourie
 
 def prime_field(text):
     """The prime q of the name GFq of a prime field, or None."""
+    if isinstance(text, dict) and text.keys() == {"literal"}:
+        text = text["literal"]
     found = re.fullmatch(r"GF(\d+)", str(text))
     if not found:
         return None
     q = int(found[1])
     return q if q > 1 and all(q % p for p in range(2, int(q ** 0.5) + 1)) else None
+
+
+def transform_field(db, mapping, algorithm, record, values):
+    """The prime field of a transform, including a domain fixed by the circuit's assumptions."""
+    base = mapping["base_ring"]
+    named = prime_field(values.get(base))
+    domains = {fact["domain"] for source in (algorithm, record) for fact in source.get("assumptions", [])
+               if fact.get("parameter") == base and fact.get("predicate") == "equals-domain" and fact.get("domain")}
+    if not domains:
+        return named, None
+    if len(domains) != 1:
+        return None, None
+    identifier = next(iter(domains))
+    domain = db.find("domain", identifier)
+    cardinality = domain.get("cardinality")
+    if domain.get("type") != "finite-field" or cardinality != domain.get("characteristic"):
+        return None, None
+    q = prime_field(f"GF{cardinality}")
+    if not q or (base in values and named != q):
+        return None, None
+    return q, identifier
 
 
 class FieldTransformProof:
@@ -638,19 +661,19 @@ class FieldTransformProof:
 
     def __init__(self, c2l, db, record, directory, error):
         self.c2l, self.db, self.error = c2l, db, error
-        self.circuit = circuit = c2l.Circuit(db, record, directory)
-        self.key, self.mapping = circuit.key, circuit.mapping
+        algorithm = db.find("algorithm", record["algorithm"])
+        self.mapping = db.find("map", algorithm["map"])
+        values = {**(algorithm.get("parameters") or {}), **(record.get("parameters") or {})}
+        self.q, domain = transform_field(db, self.mapping, algorithm, record, values)
+        if self.q is None:
+            raise error(f"{record['id']}: the circuit does not fix a prime field for the transform")
+        self.circuit = circuit = c2l.Circuit(db, record, directory, fixed_domain=domain)
+        self.key = circuit.key
         if circuit.divides:
             raise error(f"{self.key}: the program of a transform divides")
         decl = c2l.declaration(self.mapping, "the statement")
         self.name = c2l.short(decl["name"])
         self.kind = FIELD_TRANSFORMS[self.name]
-        values = circuit.values
-        base = self.mapping["base_ring"]
-        self.q = prime_field(values.get(base))
-        if self.q is None:
-            raise error(f"{self.key}: the rule reads the transforms over a prime field GFq, and the base ring is "
-                        f"{values.get(base)}")
         self.n, self.omega = int(values["n"]), int(values["omega"]) % self.q
         q, n, w = self.q, self.n, self.omega
         if pow(w, n, q) != 1 or any(sum(pow(w, j * l, q) for j in range(n)) % q for l in range(1, n)):
@@ -856,7 +879,7 @@ def applies(db, record, directory):
     if form.kind in ("matvec", "vecmat"):
         name = c2l.short(decl)
         if name in FIELD_TRANSFORMS:
-            if prime_field(values.get(mapping.get("base_ring"))) is None:
+            if transform_field(db, mapping, algorithm, record, values)[0] is None:
                 return False
         elif name not in MATRICES:
             return False
@@ -997,7 +1020,10 @@ class Proof:
             stated = {self.c2l.PARAMETER_NAMES.get(n, n): v for n, v in circuit.values.items()}
             self.matrix = MATRICES[name][0](stated)
             self.form.lemmas = MATRICES[name][1]
-        if self.rational and self.model.cast:
+        # In the two-point partial rotation monoid the enumerated basis length reduces
+        # definitionally to seven. The proof below checks every product in that very basis.
+        self.partial_inverse = name == "partialRotationMonoidInverse" and args[0] == "2" and self.size == 7
+        if self.rational and self.model.cast and not self.partial_inverse:
             raise error(f"{self.key}: the rule reads inverses only in bases indexed by numerals or products and powers "
                         f"of numerals")
         if self.circuit.sizes[:-1] != [self.size] * (len(self.circuit.sizes) - 1) or \
@@ -1304,6 +1330,8 @@ class Proof:
         tensor = [[[Fraction(int(W[i][j] == k)) for k in range(N)] for j in range(N)] for i in range(N)]
         identity = [Fraction(int(k == u)) for k in range(N)]
         d, n = literal_value(self.rational["d"]), literal_value(self.rational["n"])
+        if self.partial_inverse:
+            d = n = N
         if d is None or n is None:
             raise self.error(f"{self.key}: the dimensions of {self.inst.lean_type} are not numerals")
         lookup = ["Matrix.cons_val_zero", "Matrix.cons_val_succ", "Matrix.cons_val", "Fin.isValue", "Fin.reduceSucc"]
@@ -1355,6 +1383,17 @@ class Proof:
 
     def structure_lemma(self):
         m, ring, N = self.model, self.ring, self.size
+        if self.partial_inverse:
+            return [
+                "/-- The table of the partial rotations gives the structure constants. -/",
+                f"theorem structure_table ({ring} : Type*) [Field {ring}] (i j k : Fin 7) :",
+                f"    OpenTanuki.structureTensor (PartialRotationMonoidAlgebras.basis 2 {ring}) i j k =",
+                "      if W i j = k then 1 else 0 := by",
+                "  apply structureTensor_table _ W",
+                "  intro a b",
+                f"  apply ListMonoid.basis_mul_basis (PartialRotationMonoidAlgebras.monoid 2) {ring}",
+                "  fin_cases a <;> fin_cases b <;> decide +kernel",
+            ]
         B = self.statement_basis
         out = [f"/-- The structure constants of the basis `{display(B)}`: the product of the basis elements of indices "
                f"`i` and `j` is the basis element of index `W i j`. -/",

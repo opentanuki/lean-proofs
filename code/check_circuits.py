@@ -11,7 +11,8 @@ type ascription becomes a constant line, the final vector becomes the output lin
 spelling of the circuit-text format, and `x * y + w` becomes `fma(x, y, w)`. A real constant of a
 module for a circuit with algebraic constants, `constant c = root(p, a)`, is compared by its name
 and by its value: the value of the module's expression, such as `Real.cos (Real.pi / 8)`, must lie
-at the approximation a, and p must vanish there.
+in the isolating interval around a, and p must vanish there exactly. Indexed transcriptions of long regular programs
+are expanded to their ordered assignments before comparison.
 
 The printed text must equal the circuit file once comments, blank lines, and spaces are removed,
 and the names must agree after `«name»` becomes `name`. The script shares no code with
@@ -24,7 +25,8 @@ differs from its circuit file, or when a module belongs to no circuit.
 """
 
 import argparse
-import math
+import importlib.util
+from functools import lru_cache
 import re
 import sys
 from fractions import Fraction
@@ -57,7 +59,7 @@ def text_tokens(line):
     return out
 
 
-# the values of the real constants of the last module read, by name, which compare checks against the circuit file
+# the expressions for the real constants of the last module read, by name, which compare checks against the circuit file
 REAL_VALUES = {}
 ROOTS = {}
 
@@ -73,106 +75,27 @@ def circuit_lines(text):
             continue
         algebraic = re.fullmatch(r"constant\s+(\w+)\s*=\s*root\((.*),\s*([-0-9.eE]+)\)\s*", line.strip())
         if algebraic:
-            ROOTS[algebraic[1]] = (algebraic[2], float(algebraic[3]))
+            ROOTS[algebraic[1]] = (algebraic[2], algebraic[3])
         out.append(text_tokens(f"constant {algebraic[1]} = real" if algebraic else line))
     return out
 
 
-REAL_TOKEN = re.compile(r"\s*(?:(Real\.cos|Real\.sin|Real\.sqrt|Real\.pi|π)|([A-Za-z_][\w']*)|(\d+(?:\.\d+)?)|(⁻¹)|(\S))")
-
-
-def real_value(text, names):
-    """The value of a Lean expression for a real constant: numerals, earlier constants, `Real.pi`, `Real.cos`,
-    `Real.sin`, `Real.sqrt`, `+`, `-`, `*`, `/`, `^`, `⁻¹`, and parentheses."""
-    tokens, position = [], 0
-    while position < len(text):
-        found = REAL_TOKEN.match(text, position)
-        if not found or found.end() == position:
-            break
-        tokens.append(next((i, g) for i, g in enumerate(found.groups()) if g is not None))
-        position = found.end()
-    k = [0]
-
-    def peek():
-        return tokens[k[0]] if k[0] < len(tokens) else (None, None)
-
-    def take():
-        k[0] += 1
-        return tokens[k[0] - 1]
-
-    def atom():
-        kind, value = take()
-        if kind == 0:
-            if value in ("Real.pi", "π"):
-                return math.pi
-            argument = atom()
-            return {"Real.cos": math.cos, "Real.sin": math.sin, "Real.sqrt": math.sqrt}[value](argument)
-        if kind == 1:
-            if value not in names:
-                raise Mismatch(f"the real constant uses the unknown name {value}")
-            return names[value]
-        if kind == 2:
-            return float(value)
-        if value == "(":
-            v = expression()
-            if take() != (4, ")"):
-                raise Mismatch("unbalanced parentheses in a real constant")
-            return v
-        if value == "-":
-            return -atom()
-        raise Mismatch(f"cannot read the real constant {text!r}")
-
-    def power():
-        v = atom()
-        while True:
-            if peek() == (3, "⁻¹"):
-                take()
-                v = 1 / v
-            elif peek() == (4, "^"):
-                take()
-                v = v ** atom()
-            else:
-                return v
-
-    def product():
-        v = power()
-        while peek() in ((4, "*"), (4, "/")):
-            op = take()[1]
-            w = power()
-            v = v * w if op == "*" else v / w
-        return v
-
-    def expression():
-        v = -product() if peek() == (4, "-") and take() else product()
-        while peek() in ((4, "+"), (4, "-")):
-            op = take()[1]
-            w = product()
-            v = v + w if op == "+" else v - w
-        return v
-
-    value = expression()
-    if k[0] != len(tokens):
-        raise Mismatch(f"cannot read the real constant {text!r}")
-    return value
+@lru_cache(maxsize=1)
+def root_checker():
+    path = Path(__file__).with_name("check_root_values.py")
+    spec = importlib.util.spec_from_file_location("check_root_values", path)
+    checker = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(checker)
+    return checker
 
 
 def check_real_constants():
-    """Each real constant of the module lies at the approximation of the circuit file's algebraic constant, and its
-    polynomial, with the earlier constants at their values, vanishes there."""
-    for name, (poly, approximation) in ROOTS.items():
-        if name not in REAL_VALUES:
-            raise Mismatch(f"the module has no real constant {name}")
-        value = REAL_VALUES[name]
-        if abs(value - approximation) > 1e-9 * max(1.0, abs(approximation)):
-            raise Mismatch(f"the constant {name} is {value} in the module and about {approximation} in the circuit file")
-        names = dict(REAL_VALUES)
-        expression = poly.replace("^", "**")
+    """Check the polynomial identities and their isolating intervals over the rationals."""
+    if ROOTS:
         try:
-            residual = eval(expression, {"__builtins__": {}}, names)
-        except Exception as error:
-            raise Mismatch(f"cannot evaluate the polynomial of the constant {name}: {error}") from None
-        if abs(residual) > 1e-8:
-            raise Mismatch(f"the polynomial of the constant {name} does not vanish at its value in the module")
+            root_checker().check(REAL_VALUES, ROOTS)
+        except (ArithmeticError, ValueError, SyntaxError) as error:
+            raise Mismatch(f"cannot verify the real constants: {error}") from None
 
 
 def lean_tokens(text):
@@ -292,12 +215,28 @@ def assignment_text(name, expression):
     return f"{name} = {''.join(out)}"
 
 
-def program_text(source):
+def check_program_boundary(source, matched):
+    """A wrapped output must end before another top-level Lean declaration."""
+    declarations = re.findall(r"^(?:(?:private|protected|noncomputable) )*def program\b", source, re.M)
+    if len(declarations) != 1:
+        raise Mismatch("the module must have exactly one definition of program")
+    tail = source[matched.end():]
+    while tail:
+        comment = re.match(r"(?:[ \t]*\n|--[^\n]*(?:\n|\Z)|/-.*?-/[ \t]*(?:\n|\Z))", tail, re.S)
+        if not comment:
+            break
+        tail = tail[comment.end():]
+    if tail and not re.match(r"(?:private|set_option|theorem|lemma|def|noncomputable|end|open|local)\s", tail):
+        raise Mismatch("unexpected continuation after the program")
+
+
+def program_text(source, field_constants=None, field_type=None):
     """The circuit text of the `program` definition in a module's source."""
     found = re.search(r"^(?:noncomputable )?def program (?P<binders>.*?):\s*Fin (?:\d+|\([^()]*\)) → \w+ :=\n"
                       r"(?P<body>(?:  [^\n]*\n)+)", source, re.M | re.S)
     if not found:
         raise Mismatch("the module has no definition `program`")
+    check_program_boundary(source, found)
     vectors = re.findall(r"\(([\w ]+) : Fin (\d+) → \w+\)", found["binders"])
     order = [(v, int(size)) for names, size in vectors for v in names.split()]
     body = found["body"]
@@ -322,6 +261,10 @@ def program_text(source):
         elif ascription is not None:
             if assignments:
                 raise Mismatch(f"the constant {name} follows an assignment")
+            if field_constants is not None and ascription == field_type:
+                field_constants[name] = expression
+                constants.append(f"constant {name} = field_element")
+                continue
             try:
                 value = product_of(lean_tokens(expression))
             except Mismatch:
@@ -331,11 +274,11 @@ def program_text(source):
                     raise Mismatch(f"the constant {name} depends on {value[1] if value else expression}")
                 # a real constant: its value, computed from the Lean expression, is compared with the algebraic
                 # constant of the circuit file
-                reals[name] = real_value(expression, reals)
+                reals[name] = expression
                 constants.append(f"constant {name} = real")
             else:
                 constants.append(f"constant {name} = {fraction_text(value[0])}")
-                reals[name] = float(value[0])
+                reals[name] = value[0]
         else:
             assignments.append(assignment_text(name, expression))
     last = re.fullmatch(r"!\[(.*)\]", statements[-1])
@@ -357,13 +300,148 @@ def circuits(database):
     return sorted(found, key=lambda item: item[0]["id"])
 
 
-def compare(record, directory, modules):
-    """Read a circuit's module back and compare it with its circuit file, raising Mismatch at the first difference."""
-    module = modules / f"{record['id']}.lean"
-    if not module.is_file():
-        raise Mismatch("has no module")
-    printed = [text_tokens(line) for line in program_text(module.read_text(encoding="utf-8"))]
-    original = circuit_lines((directory / record["file"]).read_text(encoding="utf-8"))
+def compare_cyclotomic(source, text, checker):
+    """Check the root, constants, and straight-line program of a fixed complex circuit."""
+    program = checker.parse(text)
+    if not isinstance(program.field, checker.CyclotomicField):
+        raise Mismatch("the circuit has no cyclotomic field")
+    field = program.field
+    root = "Complex.I" if field.order == 4 else f"Complex.exp (2 * Real.pi * Complex.I / {field.order})"
+    declarations = re.findall(r"^noncomputable abbrev z : ℂ := (.+)$", source, re.M)
+    if not declarations and "def program (F : Type*) [Field F]" in source:
+        n, m = len(program.input_names()), len(program.outputs)
+        signature = f"def program (F : Type*) [Field F] (q : F) (x : Fin {n} → F) : Fin {m} → F :="
+        theorem = (f"theorem correct (F : Type*) [Field F] (q : F) (hq : IsPrimitiveRoot q {field.order}) "
+                   f"(x : Fin {n} → F) (k : Fin {m}) : program F q x k = ")
+        if signature not in source.splitlines() or theorem not in " ".join(source.split()):
+            raise Mismatch(f"the field program must use a primitive root of order {field.order}")
+        return compare_field_program(source, program, checker, "F", "q")
+    if declarations != [root]:
+        raise Mismatch(f"the complex generator is not the declared primitive root of order {field.order}")
+
+    return compare_field_program(source, program, checker, "ℂ", "z")
+
+
+def compare_finite_field(source, text, checker):
+    """Check the field alias and its root against the circuit's finite-field declaration."""
+    program = checker.parse(text)
+    if not isinstance(program.field, checker.FiniteField):
+        raise Mismatch("the circuit has no finite field")
+    modulus = r"\((.+) : Polynomial \(ZMod (\d+)\)\)"
+    aliases = re.findall(r"^abbrev F : Type := AdjoinRoot " + modulus + "$", source, re.M)
+    roots = re.findall(r"^noncomputable abbrev gen : F := AdjoinRoot.root " + modulus + "$", source, re.M)
+    if len(aliases) != 1 or aliases != roots:
+        raise Mismatch("the module does not declare the root of its field's defining polynomial")
+    polynomial, prime = aliases[0]
+    try:
+        field = checker.finite_field(int(prime), polynomial.replace("X", "x").replace("Polynomial.", ""))
+    except (ValueError, checker.TooLarge) as error:
+        raise Mismatch(f"cannot read the field's defining polynomial: {error}") from error
+    if field.characteristic != program.field.characteristic or field.modulus != program.field.modulus:
+        raise Mismatch("the module's field differs from the circuit's field")
+    return compare_field_program(source, program, checker, "F", "gen")
+
+
+def compare_field_program(source, program, checker, field_type, generator):
+    """Check the ordered gates and the field values of the constants independently of the proof generator."""
+    field = program.field
+    constants = {}
+    printed = [text_tokens(line) for line in program_text(source, constants, field_type)]
+    original = [text_tokens(f"input {' '.join(group)}") for group in program.inputs]
+    original.extend(text_tokens(f"constant {name} = field_element") for name in program.constants)
+    original.append(text_tokens(f"output {' '.join(program.outputs)}"))
+    original.extend(text_tokens(line.text) for line in program.lines)
+    if printed != original:
+        raise Mismatch("the field program's inputs, output order, constants, or assignments differ")
+
+    for name, value in program.constants.items():
+        expected = value.coefficients if name in program.elements else (value,)
+        try:
+            actual = checker.polynomial(constants[name], [generator])
+        except (ValueError, checker.TooLarge) as error:
+            raise Mismatch(f"cannot read the field constant {name}: {error}") from error
+        difference = list(expected)
+        difference.extend(Fraction(0) for _ in range(1 + max(map(len, actual), default=0) - len(difference)))
+        for monomial, coefficient in actual.items():
+            difference[len(monomial)] -= coefficient
+        while len(difference) >= len(field.modulus):
+            leading = difference.pop()
+            offset = len(difference) - len(field.modulus) + 1
+            for k, coefficient in enumerate(field.modulus[:-1]):
+                difference[offset + k] -= leading * coefficient
+        if field.characteristic:
+            try:
+                difference = [c.numerator * pow(c.denominator, -1, field.characteristic) % field.characteristic
+                              for c in map(Fraction, difference)]
+            except ValueError as error:
+                raise Mismatch(f"constant {name} has a noninvertible denominator") from error
+        if any(difference):
+            raise Mismatch(f"constant {name} differs in the declared field")
+    return len(original) + 1
+
+
+def compare_scalar_program(source, text):
+    """Check a scalar program, expanding indexed forms before comparing every line."""
+    original = circuit_lines(text)
+    addition = re.search(
+        r"^def program \((\w+) : Type\*\) \[CommRing \1\] \(u v : Fin ([1-9][0-9]*) → \1\) : Fin \2 → \1 :=\n"
+        r"  fun k => u k \+ v k\n(?:\n|$)", source, re.M)
+    if addition:
+        check_program_boundary(source, addition)
+        width = int(addition[2])
+        if len(original) != width + 3 or [line[0] for line in original[:3]] != ["input", "input", "output"]:
+            raise Mismatch("the circuit has no coordinate-wise addition layout")
+        left, right, outputs = (line[1:] for line in original[:3])
+        if any(len(group) != width for group in (left, right, outputs)):
+            raise Mismatch("the coordinate-wise addition widths differ")
+        for index, (a, b, o, assignment) in enumerate(zip(left, right, outputs, original[3:])):
+            if assignment not in ([o, "=", a, "+", b], [o, "=", b, "+", a]):
+                raise Mismatch(f"output {index} does not add the corresponding inputs")
+        return len(original)
+    if re.search(r"^private def jpegIndex ", source, re.M):
+        spec = importlib.util.spec_from_file_location("check_indexed_jpeg", Path(__file__).with_name("check_indexed_jpeg.py"))
+        expander = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(expander)
+        REAL_VALUES.clear()
+        lines = expander.expand(source, REAL_VALUES)
+        if lines is None:
+            raise Mismatch("the indexed cosine program has an unrecognized form")
+        for count, line in enumerate(lines, 1):
+            if count > len(original) or text_tokens(line) != original[count - 1]:
+                raise Mismatch(f"indexed line {count} differs from the circuit file")
+        if count != len(original):
+            raise Mismatch(f"the indexed program has {count} lines, and the circuit file has {len(original)}")
+        check_real_constants()
+        return count
+    loop_table = re.search(r"^private def wireRows ", source, re.M)
+    cayley = re.search(r"^private def (?:negativeRows|squareSign|squareSum) ", source, re.M)
+    clifford = re.search(r"^private def bladeSign ", source, re.M)
+    nichols = re.search(r"^private def signedRows ", source, re.M)
+    if loop_table or cayley or clifford or nichols or re.search(r"^def program .*:=\n  fun k =>\n", source, re.M):
+        # An indexed program occupies one contiguous indented block. A blank line
+        # followed by a continuation must not hide an extra summand from the reader.
+        block = re.search(r"^def program [^\n]*:=\n(?:[ \t]+\S[^\n]*\n)+"
+                          r"(?=\n(?:--|/-|private |set_option |theorem |end |\Z)|\Z)", source, re.M)
+        if block is None or len(re.findall(r"^def program\b", source, re.M)) != 1:
+            raise Mismatch("the indexed program has an unexpected declaration boundary")
+        check_program_boundary(source, block)
+        name = ("check_indexed_loops" if loop_table else "check_indexed_cayley" if cayley else
+                "check_indexed_clifford" if clifford else "check_indexed_nichols" if nichols else
+                "check_indexed_residue")
+        spec = importlib.util.spec_from_file_location(name, Path(__file__).with_name(name + ".py"))
+        expander = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(expander)
+        indexed = expander.expand(source)
+        if indexed is None:
+            raise Mismatch("the program does not have a recognized indexed form")
+        count = 0
+        for count, line in enumerate(indexed, 1):
+            if count > len(original) or text_tokens(line) != original[count - 1]:
+                raise Mismatch(f"indexed line {count} differs from the circuit file")
+        if count != len(original):
+            raise Mismatch(f"the indexed program has {count} lines, and the circuit file has {len(original)}")
+        return count
+    printed = [text_tokens(line) for line in program_text(source)]
     check_real_constants()
     for k, (a, b) in enumerate(zip(printed, original), 1):
         if a != b:
@@ -371,6 +449,24 @@ def compare(record, directory, modules):
     if len(printed) != len(original):
         raise Mismatch(f"the program has {len(printed)} lines, and the circuit file has {len(original)}")
     return len(original)
+
+
+def compare(record, directory, modules):
+    """Read a circuit's module back and compare it with its circuit file, raising Mismatch at the first difference."""
+    module = modules / f"{record['id']}.lean"
+    if not module.is_file():
+        raise Mismatch("has no module")
+    source = module.read_text(encoding="utf-8")
+    text = (directory / record["file"]).read_text(encoding="utf-8")
+    field = re.search(r"^field[ \t]+(Q|GF)[ \t]*\(", text, re.M)
+    if field:
+        tool = directory.parents[1] / "tools" / "circuits.py"
+        spec = importlib.util.spec_from_file_location("database_circuits", tool)
+        checker = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(checker)
+        compare_field = compare_cyclotomic if field[1] == "Q" else compare_finite_field
+        return compare_field(source, text, checker)
+    return compare_scalar_program(source, text)
 
 
 def main():

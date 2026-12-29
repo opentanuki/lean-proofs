@@ -16,6 +16,7 @@ namespace Circuits.C000132
 
 open Catalogue
 
+set_option maxRecDepth 8192 in
 /-- The straight-line program of the circuit over `R`. The inputs `a0`, ..., `a7` are the entries of
 `x`, `b0`, ..., `b7` are those of `y`, and `d0`, ..., `d7` are those of `z`. Each further `let` is
 one line of the circuit file, and the result lists the outputs `c0`, ..., `c7`. -/
@@ -508,6 +509,8 @@ set_option linter.unusedSimpArgs false in
 -- leave `ring` no output to close
 set_option linter.unusedTactic false in
 set_option linter.unreachableTactic false in
+set_option maxHeartbeats 4000000 in
+set_option maxRecDepth 8192 in
 /-- Let `R` be a commutative ring, and let `x`, `y`, and `z` in `Fin 8 → R` be the coordinates of
 three elements of `Octonions R` in the basis `e_0, e_1, ..., e_7`. Then output `k` of
 `program R x y z` is coordinate `k` of the value of `octonionAssociator R` at these inputs, in the

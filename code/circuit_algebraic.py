@@ -184,7 +184,7 @@ class System:
             half = N // 2
             power_of_two = half & (half - 1) == 0
             prime = half > 2 and all(half % p for p in range(2, math.isqrt(half) + 1))
-            if not (power_of_two or prime):
+            if not (power_of_two or prime or N == 18):
                 raise AlgebraicError(f"the rule writes cos(π/{N}) by the relation T_{half} = 0, whose factor without "
                                      f"the root 0 is irreducible only when {half} is a power of 2 or a prime")
             self.base = self.atom(("cos", Fraction(1, N)), f"Real.cos (Real.pi / {N})")
@@ -254,6 +254,18 @@ class System:
     def _top(self):
         u, base, half = sympy.Symbol("u"), self.base, self.N // 2
         top = sympy.expand(chebyshev(half).subs(u, base))
+        if self.N == 18:
+            # T₃(cos(π/18)) = cos(π/6), so 4 T₃² - 3 vanishes at the base.
+            self.chain(3)
+            t = chebyshev(3).subs(u, base)
+            reduced = sympy.expand(4*t**2 - 3)
+            statement = f"{self._poly_text(reduced)} = 0"
+            proof = (f"by\n      have h : 4 * Real.cos (3 * {self.theta()}) ^ 2 - 3 = 0 := by\n"
+                     "        rw [show 3 * (Real.pi / 18) = Real.pi / 6 by ring, Real.cos_pi_div_six]\n"
+                     "        linear_combination Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 3)\n"
+                     "      rw [a3] at h\n      linear_combination h")
+            self.relation("top", reduced, statement, proof, base, ["a3"])
+            return
         if half == 2:
             # cos(2θ) = 2 C^2 - 1 is the top itself
             statement = f"{self._poly_text(top)} = 0"
@@ -811,6 +823,55 @@ def wrap_list(start, items, end, indent):
     return "\n".join(lines)
 
 
+class RealCoordinates(Proof):
+    """Program transcription shared by real coordinate maps with trigonometric constants."""
+
+    def __init__(self, program, mapping, key, file_path, error, denominator):
+        self.program, self.mapping, self.key = program, mapping, key
+        self.file_path, self.error = file_path, error
+        self.system = System(denominator, False)
+        self.constants = self.instantiate()
+
+    def program_module(self, args):
+        p, formal = self.program, self.mapping["formalization"]
+        out = [f"import {formal['module']}", "import Circuits.Support.General", "import Circuits.Support.Algebraic", "",
+               wrap_doc(f"/-! The circuit {self.key} computes {self.mapping['name']}. The definition "
+                        f"`program` transcribes `{self.file_path}` in the order of its assignments, and the theorem "
+                        f"`correct` compares the resulting coordinates with the catalogue map. -/"),
+               "", f"namespace Circuits.{self.key}", "", "open Catalogue", "",
+               "/-- The real program with each algebraic constant written as its trigonometric value. -/"]
+        binders = " ".join(f"({x} : Fin {len(group)} → ℝ)" for x, group in zip(args, p.inputs))
+        out.append(f"noncomputable def program {binders} : Fin {len(p.outputs)} → ℝ :=")
+        for x, group in zip(args, p.inputs):
+            out.extend(f"  let {lean_name(name)} := {x} {j}" for j, name in enumerate(group))
+        for name, c in p.constants.items():
+            text = self.constants[name][1] if name in self.constants else _coefficient(c)
+            out.append(wrap(f"  let {lean_name(name)} : ℝ := {text}", 4))
+        for line in p.lines:
+            out.append(wrap(f"  let {lean_name(line.name)} := {line_text(line)}", 4))
+        out.extend([wrap("  ![" + ", ".join(lean_name(o) for o in p.outputs) + "]", 4), ""])
+        return out
+
+    def su3(self):
+        if [len(v) for v in self.program.inputs] != [8, 8] or len(self.program.outputs) != 8:
+            raise self.error(f"{self.key}: the Lie bracket takes two vectors of length eight")
+        out = self.program_module(("x", "y"))
+        out += """set_option maxHeartbeats 4000000 in
+/-- The bracket is expressed in the ordered basis of Gell-Mann generators. -/
+theorem correct (x y : Fin 8 → ℝ) (k : Fin 8) :
+    program x y k = Su3LieAlgebra.basis.repr (su3LieBracket
+      (∑ i, x i • Su3LieAlgebra.basis i) (∑ i, y i • Su3LieAlgebra.basis i)) k := by
+  simp only [Su3LieAlgebra.basis, su3LieBracket, structAlg_sum_smul_basis,
+    LinearMap.mul_apply', StructAlg.basis_repr, StructAlg.mul_apply,
+    structAlg_equivFun_symm_apply_apply]
+  fin_cases k
+  all_goals simp [program, Fin.sum_univ_succ, Su3LieAlgebra.tensor_eq,
+    Su3LieAlgebra.tensorZ_eq_table, Su3LieAlgebra.table, Su3LieAlgebra.toReal,
+    Zsqrtd.lift_apply_apply, Real.cos_pi_div_six]
+  all_goals ring""".splitlines()
+        return "\n".join([*out, "", f"end Circuits.{self.key}", ""])
+
+
 def module_text(db, record, directory, error=AlgebraicError):
     """The Lean module of one circuit record whose program has algebraic constants, with db a database of
     code/circuit_to_lean.py."""
@@ -823,6 +884,9 @@ def module_text(db, record, directory, error=AlgebraicError):
     mapping = db.find("map", algorithm["map"])
     values = {**(algorithm.get("parameters") or {}), **(record.get("parameters") or {})}
     file_path = f"circuits/{directory.name}/{record['file']}"
+    decl = mapping["formalization"]["declarations"][0]["name"]
+    if decl == "Catalogue.su3LieBracket":
+        return RealCoordinates(program, mapping, record["id"], file_path, error, 6).su3()
     return Proof(checker, program, mapping, values, record["id"], file_path, record["name"], error).text()
 
 
