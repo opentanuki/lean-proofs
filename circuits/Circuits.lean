@@ -2931,7 +2931,6 @@ import Circuits.C006526
 import Circuits.C006538
 import Circuits.C006539
 import Circuits.C006548
-import Circuits.C009398
 import Circuits.Support
 import Circuits.Support.Hypercomplex
 
