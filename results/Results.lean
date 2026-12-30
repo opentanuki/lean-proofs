@@ -2130,6 +2130,8 @@ import PlanarRookMonoidAlgebras.R008118.Main
 import PlanarRookMonoidAlgebras.R008119.Main
 import PolynomialMultiplication.R010148.Main
 import PolynomialMultiplication.R010149.Main
+import PolynomialMultiplication.R021917.Main
+import PolynomialMultiplication.R021918.Main
 import PreprojectiveAlgebrasTypeA.R004269.Main
 import PreprojectiveAlgebrasTypeA.R004270.Main
 import PreprojectiveAlgebrasTypeA.R004271.Main

@@ -174,16 +174,27 @@ def load_checker(database):
 
 
 class Database:
-    """The records of a database checkout, read when they are first needed."""
+    """The records of a database checkout, read when they are first needed.
 
-    def __init__(self, root):
+    A caller that keeps an index of the checkout may pass it as `record_source`, an object with the methods
+    `texts(kind)`, `text(kind, key)`, `record(kind, key)`, `circuit_records()`, and `circuits_of_maps(map_ids)`, which
+    answer as the methods of this class do without one. One circuit then reads only the records that its proof uses
+    instead of every record of every kind it touches."""
+
+    def __init__(self, root, record_source=None):
         self.root = root
         self.checker = load_checker(root)
         self.texts = {}
         self.index = None
+        self.record_source = record_source
 
     def find(self, kind, key):
         """A record by identifier, stored as <id>.yml or as <kind>.yml in its own directory."""
+        if self.record_source is not None:
+            record = self.record_source.record(kind, key)
+            if record is None:
+                raise GeneratorError(f"the database has no {kind} {key}")
+            return record
         text = self.record_text(kind, key)
         if text is None:
             raise GeneratorError(f"the database has no {kind} {key}")
@@ -191,6 +202,8 @@ class Database:
 
     def record_text(self, kind, key):
         """The text of a record by identifier, or None, from an index of the records of the kind built once."""
+        if self.record_source is not None:
+            return self.record_source.text(kind, key)
         indexes = self.__dict__.setdefault("by_id", {})
         texts = self.load(kind)
         # the index follows the loaded texts, which a caller may drop to read new records
@@ -204,6 +217,8 @@ class Database:
         return indexes[kind][1].get(key)
 
     def load(self, kind):
+        if kind not in self.texts and self.record_source is not None:
+            self.texts[kind] = self.record_source.texts(kind)
         if kind not in self.texts:
             directory = self.root / f"{kind}s"
             paths = sorted(directory.glob("*.yml")) + sorted(directory.glob(f"*/{kind}.yml"))
@@ -273,12 +288,22 @@ class Database:
 
     def circuits(self):
         """Every circuit record with its directory, in the order of their identifiers, read once."""
+        if getattr(self, "circuit_records", None) is None and self.record_source is not None:
+            self.circuit_records = self.record_source.circuit_records()
         if getattr(self, "circuit_records", None) is None:
             loader = getattr(yaml, "CSafeLoader", yaml.SafeLoader)
             found = [(yaml.load(path.read_text(encoding="utf-8"), Loader=loader), path.parent)
                      for path in sorted((self.root / "circuits").glob("*/circuit.yml"))]
             self.circuit_records = sorted(found, key=lambda item: item[0]["id"])
         return self.circuit_records
+
+    def circuits_of_maps(self, map_ids):
+        """The circuit records with their directories, in the order of `circuits`, among which are all those whose
+        algorithm computes one of the maps. Without a record source these are all circuits; a record source may leave out the
+        circuits whose algorithm it knows to compute another map. Callers still check the map of each circuit."""
+        if self.record_source is not None:
+            return self.record_source.circuits_of_maps(map_ids)
+        return self.circuits()
 
 
 # polynomials in the input coordinates and the inverses ⅟p, as {(coordinates, exponents): integer},
@@ -2786,7 +2811,7 @@ def reference_circuit(circuit):
     if circuit.divides or circuit.free_parameters:
         return None
     db, found = circuit.db, []
-    for record, directory in db.circuits():
+    for record, directory in db.circuits_of_maps({circuit.mapping["id"]}):
         if record["id"] >= circuit.key or record.get("input_domain") or record.get("nonvanishing"):
             continue
         text = db.record_text("algorithm", record["algorithm"])
@@ -5369,12 +5394,14 @@ def structure_from_multiplication(circuit, obj):
     object's multiplication at the same parameter values, whose outputs are the bilinear forms
     `∑ i j, c_ijk x_i y_j`. Lean checks every consequence, so that a wrong table makes a proof fail."""
     db, checker = circuit.db, circuit.db.checker
-    mult_maps = [m for m in (yaml.safe_load(t) for _, t in db.load("map"))
+    # a map whose definition names the operation and the object has both words in its text, so the other texts are
+    # not parsed
+    mult_maps = [m for m in (yaml.safe_load(t) for _, t in db.load("map") if "multiplication" in t and obj["id"] in t)
                  if (m.get("definition") or {}).get("operation") == "multiplication"
                  and (m.get("definition") or {}).get("object") == obj["id"] and len(m.get("inputs", [])) == 2]
     ids = {m["id"] for m in mult_maps}
     d = len(circuit.program.outputs)
-    for record, directory in db.circuits():
+    for record, directory in db.circuits_of_maps(ids):
         if record.get("input_domain") or record.get("nonvanishing"):
             continue
         try:
