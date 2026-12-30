@@ -1,0 +1,7 @@
+# The catalogue record of the result.
+result: R004848
+# The catalogue record of the object.
+object: O000246
+# The theorems that state the result, by full name.
+theorems:
+  - NullFiliformZinbielAlgebras.R004848.main

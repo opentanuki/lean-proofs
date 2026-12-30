@@ -1,0 +1,7 @@
+# The catalogue record of the result.
+result: R004285
+# The catalogue record of the object.
+object: O000270
+# The theorems that state the result, by full name.
+theorems:
+  - ErdmannSchrollAlgebra.R004285.main

@@ -1,5 +1,7 @@
 import MatrixAlgebras.R017773.LastCase
 import MatrixAlgebras.R017773.ActiveFinish
+import Catalogue.MatrixAlgebras
+import Catalogue.RankHelpers.ExplicitMaps
 
 /-!
 Over every field of characteristic zero, the tensor rank of `3 × 3` matrix multiplication is at
@@ -46,10 +48,12 @@ theorem bounds (K : Type*) [Field K] [CharZero K] :
 
 end TwentyTwo
 
-/-- Over every field `K` of characteristic zero, the tensor rank of `3 × 3` matrix multiplication is
-at least 22. -/
-theorem main (K : Type*) [Field K] [CharZero K] :
-    22 ≤ tensorRank (Tensor.matMul (R := K) 3 3 3) :=
-  TwentyTwo.lower_bound K
+/-- Over every field `R` of characteristic zero, the tensor rank of `3 × 3` matrix multiplication is
+at least 22. The catalogue's matrix multiplication is the bilinear map of the tensor `⟨3, 3, 3⟩`, whose
+bilinear rank is the tensor rank of that tensor. -/
+theorem main (R : Type) [Field R] [CharZero R] :
+    22 ≤ OpenTanuki.bilinearRank (Catalogue.matrixMultiplication R 3 3 3) := by
+  rw [Catalogue.matrixMultiplication, OpenTanuki.Phase1.bilinearRank_tensorBilin]
+  exact TwentyTwo.lower_bound R
 
 end MatrixAlgebras.R017773
