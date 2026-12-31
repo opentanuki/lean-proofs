@@ -139,21 +139,21 @@ theorem tw {g : ℕ} (hg : g ∈ roots) {z : ℤ} (hz : z = 1 ∨ z = -1) :
     twist SteinbergTrialityGroups.symmetry (p ^ f) (D4.data.rootElement (GaloisField p (3 * f)) g (z : GaloisField p (3 * f))) =
       D4.data.rootElement (GaloisField p (3 * f)) g (z : GaloisField p (3 * f)) := by
   simp only [roots, List.mem_cons, List.not_mem_nil, or_false] at hg
-  rcases hz with rfl | rfl <;>
-  rcases hg with rfl | rfl | rfl | rfl | rfl | rfl <;>
-  first
-  | exact twist_rootElement ChevalleyGroupsD4Tables.tablesFor (by decide +kernel) _ perm_injective _ sym_1_pos _ _ (intCast_pow_eq p _ f)
-  | exact twist_rootElement ChevalleyGroupsD4Tables.tablesFor (by decide +kernel) _ perm_injective _ sym_1_neg _ _ (intCast_pow_eq p _ f)
-  | exact twist_rootElement ChevalleyGroupsD4Tables.tablesFor (by decide +kernel) _ perm_injective _ sym_10_pos _ _ (intCast_pow_eq p _ f)
-  | exact twist_rootElement ChevalleyGroupsD4Tables.tablesFor (by decide +kernel) _ perm_injective _ sym_10_neg _ _ (intCast_pow_eq p _ f)
-  | exact twist_rootElement ChevalleyGroupsD4Tables.tablesFor (by decide +kernel) _ perm_injective _ sym_11_pos _ _ (intCast_pow_eq p _ f)
-  | exact twist_rootElement ChevalleyGroupsD4Tables.tablesFor (by decide +kernel) _ perm_injective _ sym_11_neg _ _ (intCast_pow_eq p _ f)
-  | exact twist_rootElement ChevalleyGroupsD4Tables.tablesFor (by decide +kernel) _ perm_injective _ sym_13_pos _ _ (intCast_pow_eq p _ f)
-  | exact twist_rootElement ChevalleyGroupsD4Tables.tablesFor (by decide +kernel) _ perm_injective _ sym_13_neg _ _ (intCast_pow_eq p _ f)
-  | exact twist_rootElement ChevalleyGroupsD4Tables.tablesFor (by decide +kernel) _ perm_injective _ sym_22_pos _ _ (intCast_pow_eq p _ f)
-  | exact twist_rootElement ChevalleyGroupsD4Tables.tablesFor (by decide +kernel) _ perm_injective _ sym_22_neg _ _ (intCast_pow_eq p _ f)
-  | exact twist_rootElement ChevalleyGroupsD4Tables.tablesFor (by decide +kernel) _ perm_injective _ sym_23_pos _ _ (intCast_pow_eq p _ f)
-  | exact twist_rootElement ChevalleyGroupsD4Tables.tablesFor (by decide +kernel) _ perm_injective _ sym_23_neg _ _ (intCast_pow_eq p _ f)
+  rcases hz with rfl | rfl
+  · rcases hg with rfl | rfl | rfl | rfl | rfl | rfl
+    · exact twist_rootElement ChevalleyGroupsD4Tables.tablesFor (by decide +kernel) _ perm_injective _ sym_1_pos _ _ (intCast_pow_eq p _ f)
+    · exact twist_rootElement ChevalleyGroupsD4Tables.tablesFor (by decide +kernel) _ perm_injective _ sym_10_pos _ _ (intCast_pow_eq p _ f)
+    · exact twist_rootElement ChevalleyGroupsD4Tables.tablesFor (by decide +kernel) _ perm_injective _ sym_11_pos _ _ (intCast_pow_eq p _ f)
+    · exact twist_rootElement ChevalleyGroupsD4Tables.tablesFor (by decide +kernel) _ perm_injective _ sym_13_pos _ _ (intCast_pow_eq p _ f)
+    · exact twist_rootElement ChevalleyGroupsD4Tables.tablesFor (by decide +kernel) _ perm_injective _ sym_22_pos _ _ (intCast_pow_eq p _ f)
+    · exact twist_rootElement ChevalleyGroupsD4Tables.tablesFor (by decide +kernel) _ perm_injective _ sym_23_pos _ _ (intCast_pow_eq p _ f)
+  · rcases hg with rfl | rfl | rfl | rfl | rfl | rfl
+    · exact twist_rootElement ChevalleyGroupsD4Tables.tablesFor (by decide +kernel) _ perm_injective _ sym_1_neg _ _ (intCast_pow_eq p _ f)
+    · exact twist_rootElement ChevalleyGroupsD4Tables.tablesFor (by decide +kernel) _ perm_injective _ sym_10_neg _ _ (intCast_pow_eq p _ f)
+    · exact twist_rootElement ChevalleyGroupsD4Tables.tablesFor (by decide +kernel) _ perm_injective _ sym_11_neg _ _ (intCast_pow_eq p _ f)
+    · exact twist_rootElement ChevalleyGroupsD4Tables.tablesFor (by decide +kernel) _ perm_injective _ sym_13_neg _ _ (intCast_pow_eq p _ f)
+    · exact twist_rootElement ChevalleyGroupsD4Tables.tablesFor (by decide +kernel) _ perm_injective _ sym_22_neg _ _ (intCast_pow_eq p _ f)
+    · exact twist_rootElement ChevalleyGroupsD4Tables.tablesFor (by decide +kernel) _ perm_injective _ sym_23_neg _ _ (intCast_pow_eq p _ f)
 
 theorem lt {g : ℕ} (hg : g ∈ roots) : g < 2 * D4.data.npos := by
   simp only [roots, List.mem_cons, List.not_mem_nil, or_false] at hg
@@ -171,7 +171,7 @@ theorem hinv (K : Type*) [Field K] {g : ℕ} (hg : g ∈ roots) : HasInverses D4
 
 /-- The root element `x_g(z)`, for a root `g` fixed by the symmetry and `z = ±1`, as an element
 of `{}^3D_4(q^3)`. -/
-def elt {g : ℕ} (hg : g ∈ roots) {z : ℤ} (hz : z = 1 ∨ z = -1) : SteinbergTrialityGroups p f :=
+noncomputable def elt {g : ℕ} (hg : g ∈ roots) {z : ℤ} (hz : z = 1 ∨ z = -1) : SteinbergTrialityGroups p f :=
   stElt D4.data (GaloisField p (3 * f)) SteinbergTrialityGroups.symmetry (p ^ f) (hinv (GaloisField p (3 * f)) hg) (lt hg) z
     (tw p f hg hz)
 

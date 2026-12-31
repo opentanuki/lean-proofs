@@ -32,6 +32,31 @@ open Catalogue.SimpleGroupsLieType Catalogue.Properties.ChevalleyRootElements
   Catalogue.SimpleGroupsData Catalogue.Properties.ChevalleyGroupsG2Checks
 open scoped commutatorElement
 
+section Generic
+
+variable {D : ChevalleyData} {K : Type*} [Field K]
+
+theorem rootElt_eq_comm {a b g : ℕ} (ha : HasInverses D K a) (hb : HasInverses D K b)
+    (hg : HasInverses D K g) (ha' : a < 2 * D.npos) (hb' : b < 2 * D.npos) (hg' : g < 2 * D.npos)
+    {x y z : K} (e : D.rootElement K a x * D.rootElement K b y * D.rootElement K a (-x) *
+      D.rootElement K b (-y) = D.rootElement K g z) :
+    rootElt D K g hg hg' z = ⁅rootElt D K a ha ha' x, rootElt D K b hb hb' y⁆ :=
+  Subtype.ext (Units.ext (by rw [commutator_val, e]; rfl))
+
+theorem comm_eq_prod4 {a b g1 g2 g3 g4 : ℕ} (ha : HasInverses D K a) (hb : HasInverses D K b)
+    (h1 : HasInverses D K g1) (h2 : HasInverses D K g2) (h3 : HasInverses D K g3)
+    (h4 : HasInverses D K g4) (ha' : a < 2 * D.npos) (hb' : b < 2 * D.npos)
+    (h1' : g1 < 2 * D.npos) (h2' : g2 < 2 * D.npos) (h3' : g3 < 2 * D.npos)
+    (h4' : g4 < 2 * D.npos) {x y p1 p2 p3 p4 : K}
+    (e : D.rootElement K a x * D.rootElement K b y * D.rootElement K a (-x) *
+      D.rootElement K b (-y) = D.rootElement K g1 p1 * D.rootElement K g2 p2 *
+        D.rootElement K g3 p3 * D.rootElement K g4 p4) :
+    ⁅rootElt D K a ha ha' x, rootElt D K b hb hb' y⁆ = rootElt D K g1 h1 h1' p1 *
+      rootElt D K g2 h2 h2' p2 * rootElt D K g3 h3 h3' p3 * rootElt D K g4 h4 h4' p4 :=
+  Subtype.ext (Units.ext (by rw [commutator_val, e]; rfl))
+
+end Generic
+
 /-- The tables describe the root elements of type $G_2$. -/
 theorem tablesFor : TablesFor G2.data tabs where
   sorted := sorted
@@ -71,9 +96,7 @@ theorem elt_eq_commutator {g a b : ℕ} (hg : g < 12) (ha : a < 12) (hb : b < 12
     (h : checkEqT G2.data.dim tabs 0
       [(a, s, 1, 0), (b, e, 0, 0), (a, -s, 1, 0), (b, -e, 0, 0)] [(g, 1, 1, 0)] = true) (t : K) :
     elt K g hg t = ⁅elt K a ha (s * t), elt K b hb e⁆ :=
-  Subtype.ext (Units.ext (by
-    rw [commutator_val, long_of K h t]
-    rfl))
+  rootElt_eq_comm _ _ _ _ _ _ (long_of K h t)
 
 /-- The long roots of type $G_2$. -/
 def longRoots : List ℕ := [1, 4, 5, 7, 10, 11]
@@ -170,24 +193,22 @@ theorem rel_elt {a b g1 g2 g3 g4 : ℕ} (ha : a < 12) (hb : b < 12) (h1 : g1 < 1
       [(g1, c1, 1, 1), (g2, c2, 2, 1), (g3, c3, 3, 1), (g4, c4, 3, 2)] = true) (t u : K) :
     ⁅elt K a ha t, elt K b hb u⁆ = elt K g1 h1 (c1 * t * u) * elt K g2 h2 (c2 * t ^ 2 * u) *
       elt K g3 h3 (c3 * t ^ 3 * u) * elt K g4 h4 (c4 * t ^ 3 * u ^ 2) := by
+  refine comm_eq_prod4 _ _ _ _ _ _ _ _ _ _ _ _ ?_
   have := rootProdM_eq tablesFor rel K (by simp) t u
-  simp only [rootProdM, monoEval, List.map_cons, List.map_nil, List.prod_cons, List.prod_nil,
-    mul_one, pow_one, pow_zero, Int.cast_one, one_mul, Int.cast_neg, neg_one_mul] at this
-  refine Subtype.ext (Units.ext ?_)
-  rw [commutator_val]
-  simp only [Subgroup.coe_mul, Units.val_mul, elt, rootElt, rootUnit]
-  simpa [mul_assoc] using this
+  simpa [rootProdM, monoEval, mul_assoc] using this
 
 /-- The short root element `x_g` is additive: `x_g(p) x_g(q) = x_g(p + q)`. -/
 theorem add_elt {g : ℕ} (hg : g < 12)
     (h : checkEqP G2.data.dim tabs 0 [(g, [[], [1]]), (g, [[0, 1]])] [(g, [[0, 1], [1]])] = true)
     (p q : K) : elt K g hg p * elt K g hg q = elt K g hg (p + q) := by
   have := rootProdP_eq tablesFor h K (by simp) p q
-  simp only [rootProdP, List.map_cons, List.map_nil, List.prod_cons, List.prod_nil, mul_one,
-    P2.eval_cons, P2.eval_nil, Poly.eval_cons, Poly.eval_nil] at this
-  refine Subtype.ext (Units.ext ?_)
-  simp only [Subgroup.coe_mul, Units.val_mul, elt, rootElt, rootUnit]
-  convert this using 2 <;> push_cast <;> ring
+  have e1 : P2.eval p q [[], [1]] = p := by simp only [P2.eval, Poly.eval]; push_cast; ring
+  have e2 : P2.eval p q [[0, 1]] = q := by simp only [P2.eval, Poly.eval]; push_cast; ring
+  have e3 : P2.eval p q [[0, 1], [1]] = p + q := by
+    simp only [P2.eval, Poly.eval]; push_cast; ring
+  simp only [rootProdP, List.map_cons, List.map_nil, List.prod_cons, List.prod_nil, mul_one, e1,
+    e2, e3] at this
+  exact Subtype.ext (Units.ext this)
 
 /-- Let `a` be a short and `b` a long root with the commutator relation `rel`, and let `λ ∈ K`
 differ from `0` and `1`. Then the root elements of `a + b` and `2a + b` lie in the commutator
@@ -243,6 +264,7 @@ theorem short_mem {a b g1 g2 g3 g4 : ℕ} (ha : a < 12) (hb : b < 12) (h1 : g1 <
   field_simp
 
 theorem exists_ne_zero_one [Fintype K] (hK : 3 ≤ Fintype.card K) : ∃ l : K, l ≠ 0 ∧ l ≠ 1 := by
+  classical
   by_contra h
   simp only [not_exists, not_and, not_not] at h
   have hsub : (Finset.univ : Finset K) ⊆ {0, 1} := fun x _ => by

@@ -127,21 +127,21 @@ theorem tw {g : ℕ} (hg : g ∈ roots) {z : ℤ} (hz : z = 1 ∨ z = -1) :
     twist SteinbergGroups2E6.symmetry (p ^ f) (E6.data.rootElement (GaloisField p (2 * f)) g (z : GaloisField p (2 * f))) =
       E6.data.rootElement (GaloisField p (2 * f)) g (z : GaloisField p (2 * f)) := by
   simp only [roots, List.mem_cons, List.not_mem_nil, or_false] at hg
-  rcases hz with rfl | rfl <;>
-  rcases hg with rfl | rfl | rfl | rfl | rfl | rfl <;>
-  first
-  | exact twist_rootElement ChevalleyGroupsE6.tablesFor (by decide +kernel) _ perm_injective _ sym_1_pos _ _ (intCast_pow_eq p _ f)
-  | exact twist_rootElement ChevalleyGroupsE6.tablesFor (by decide +kernel) _ perm_injective _ sym_1_neg _ _ (intCast_pow_eq p _ f)
-  | exact twist_rootElement ChevalleyGroupsE6.tablesFor (by decide +kernel) _ perm_injective _ sym_3_pos _ _ (intCast_pow_eq p _ f)
-  | exact twist_rootElement ChevalleyGroupsE6.tablesFor (by decide +kernel) _ perm_injective _ sym_3_neg _ _ (intCast_pow_eq p _ f)
-  | exact twist_rootElement ChevalleyGroupsE6.tablesFor (by decide +kernel) _ perm_injective _ sym_7_pos _ _ (intCast_pow_eq p _ f)
-  | exact twist_rootElement ChevalleyGroupsE6.tablesFor (by decide +kernel) _ perm_injective _ sym_7_neg _ _ (intCast_pow_eq p _ f)
-  | exact twist_rootElement ChevalleyGroupsE6.tablesFor (by decide +kernel) _ perm_injective _ sym_37_pos _ _ (intCast_pow_eq p _ f)
-  | exact twist_rootElement ChevalleyGroupsE6.tablesFor (by decide +kernel) _ perm_injective _ sym_37_neg _ _ (intCast_pow_eq p _ f)
-  | exact twist_rootElement ChevalleyGroupsE6.tablesFor (by decide +kernel) _ perm_injective _ sym_39_pos _ _ (intCast_pow_eq p _ f)
-  | exact twist_rootElement ChevalleyGroupsE6.tablesFor (by decide +kernel) _ perm_injective _ sym_39_neg _ _ (intCast_pow_eq p _ f)
-  | exact twist_rootElement ChevalleyGroupsE6.tablesFor (by decide +kernel) _ perm_injective _ sym_43_pos _ _ (intCast_pow_eq p _ f)
-  | exact twist_rootElement ChevalleyGroupsE6.tablesFor (by decide +kernel) _ perm_injective _ sym_43_neg _ _ (intCast_pow_eq p _ f)
+  rcases hz with rfl | rfl
+  · rcases hg with rfl | rfl | rfl | rfl | rfl | rfl
+    · exact twist_rootElement ChevalleyGroupsE6.tablesFor (by decide +kernel) _ perm_injective _ sym_1_pos _ _ (intCast_pow_eq p _ f)
+    · exact twist_rootElement ChevalleyGroupsE6.tablesFor (by decide +kernel) _ perm_injective _ sym_3_pos _ _ (intCast_pow_eq p _ f)
+    · exact twist_rootElement ChevalleyGroupsE6.tablesFor (by decide +kernel) _ perm_injective _ sym_7_pos _ _ (intCast_pow_eq p _ f)
+    · exact twist_rootElement ChevalleyGroupsE6.tablesFor (by decide +kernel) _ perm_injective _ sym_37_pos _ _ (intCast_pow_eq p _ f)
+    · exact twist_rootElement ChevalleyGroupsE6.tablesFor (by decide +kernel) _ perm_injective _ sym_39_pos _ _ (intCast_pow_eq p _ f)
+    · exact twist_rootElement ChevalleyGroupsE6.tablesFor (by decide +kernel) _ perm_injective _ sym_43_pos _ _ (intCast_pow_eq p _ f)
+  · rcases hg with rfl | rfl | rfl | rfl | rfl | rfl
+    · exact twist_rootElement ChevalleyGroupsE6.tablesFor (by decide +kernel) _ perm_injective _ sym_1_neg _ _ (intCast_pow_eq p _ f)
+    · exact twist_rootElement ChevalleyGroupsE6.tablesFor (by decide +kernel) _ perm_injective _ sym_3_neg _ _ (intCast_pow_eq p _ f)
+    · exact twist_rootElement ChevalleyGroupsE6.tablesFor (by decide +kernel) _ perm_injective _ sym_7_neg _ _ (intCast_pow_eq p _ f)
+    · exact twist_rootElement ChevalleyGroupsE6.tablesFor (by decide +kernel) _ perm_injective _ sym_37_neg _ _ (intCast_pow_eq p _ f)
+    · exact twist_rootElement ChevalleyGroupsE6.tablesFor (by decide +kernel) _ perm_injective _ sym_39_neg _ _ (intCast_pow_eq p _ f)
+    · exact twist_rootElement ChevalleyGroupsE6.tablesFor (by decide +kernel) _ perm_injective _ sym_43_neg _ _ (intCast_pow_eq p _ f)
 
 theorem lt {g : ℕ} (hg : g ∈ roots) : g < 2 * E6.data.npos := by
   simp only [roots, List.mem_cons, List.not_mem_nil, or_false] at hg
@@ -159,7 +159,7 @@ theorem hinv (K : Type*) [Field K] {g : ℕ} (hg : g ∈ roots) : HasInverses E6
 
 /-- The root element `x_g(z)`, for a root `g` fixed by the symmetry and `z = ±1`, as an element
 of `{}^2E_6(q^2)`. -/
-def elt {g : ℕ} (hg : g ∈ roots) {z : ℤ} (hz : z = 1 ∨ z = -1) : SteinbergGroups2E6 p f :=
+noncomputable def elt {g : ℕ} (hg : g ∈ roots) {z : ℤ} (hz : z = 1 ∨ z = -1) : SteinbergGroups2E6 p f :=
   stElt E6.data (GaloisField p (2 * f)) SteinbergGroups2E6.symmetry (p ^ f) (hinv (GaloisField p (2 * f)) hg) (lt hg) z
     (tw p f hg hz)
 
