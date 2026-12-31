@@ -157,6 +157,13 @@ private theorem pair_product (F : Type*) [Field F] (x : Fin 8 → F) (w r : Fin 
   all_goals simp +decide [W, Fin.sum_univ_succ, combinePair, klein, pairSum, residual, twist, pairDiff]
   all_goals ring
 
+-- `simp` alone closes the identities below when the circuit computes the solution's own expressions,
+-- which leaves `ring` nothing to close; otherwise one goal remains for `ring`; and not every
+-- coordinate needs every `simp` argument
+set_option linter.unusedSimpArgs false in
+set_option linter.unusedTactic false in
+set_option linter.unreachableTactic false in
+set_option linter.unnecessarySeqFocus false in
 private theorem completed (F : Type*) [Field F] (x : Fin 8 → F)
     (hd : ∀ j, divisors F x j ≠ 0) (o : Fin 8) :
     (∑ i, ∑ j, (if W i j = o then (1 : F) else 0) * x i * program F x j) =
@@ -166,15 +173,27 @@ private theorem completed (F : Type*) [Field F] (x : Fin 8 → F)
   let u := 1 / divisors F x 0
   let v := 1 / divisors F x 1
   let w := solveSum F s u
+  -- a circuit may compute the determinant of the Klein group matrix in another form, such as the
+  -- product of its characters, so the divisor equals `delta` only as a polynomial identity
+  have hdelta : divisors F x 0 = delta F s := by
+    simp only [divisors, delta, s, pairSum, Matrix.cons_val, Fin.isValue] <;> ring
   have hu : delta F s * u = 1 := by
+    rw [← hdelta]
     change divisors F x 0 * (1 / divisors F x 0) = 1
     rw [one_div, mul_inv_cancel₀ (hd 0)]
   have hv : normSq F d * v = 1 := by
     change divisors F x 1 * (1 / divisors F x 1) = 1
     rw [one_div, mul_inv_cancel₀ (hd 1)]
+  -- likewise the coordinates of the program equal those of the solution as polynomial identities,
+  -- in which the two reciprocals stay atoms
+  have hu0 : (1 : F) / divisors F x 0 = u := rfl
+  have hv0 : (1 : F) / divisors F x 1 = v := rfl
+  simp only [divisors, Matrix.cons_val, Fin.isValue] at hu0 hv0
   have hp : program F x = combinePair F w (adjust F d (residual F x w) v) := by
-    simp only [program, combinePair, w, s, d, u, v, solveSum, adjust, residual, pairDiff, pairSum,
-      divisors, Matrix.cons_val, Fin.isValue]
+    funext j
+    fin_cases j <;>
+      simp only [program, combinePair, w, s, d, solveSum, adjust, residual, pairDiff, pairSum,
+        Matrix.cons_val, Fin.isValue, Fin.zero_eta, Fin.mk_one, Fin.reduceFinMk, hu0, hv0] <;> ring
   have hq : klein F s w = ![1, 0, 0, 0] := by rw [show w = solveSum F s u from rfl, quotient_eq, hu]
   simp only [hp]
   rw [pair_product, adjust_eq F d _ v hv, hq]
