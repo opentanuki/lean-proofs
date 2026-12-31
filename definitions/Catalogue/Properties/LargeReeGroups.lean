@@ -4,6 +4,12 @@ import Catalogue.Properties.ChevalleyGroupsF4
 import Catalogue.Properties.Support.ExceptionalAutomorphisms
 import Catalogue.Properties.Support.SteinbergTwist
 import Catalogue.Properties.Support.UnprovedSimpleGroups
+import Catalogue.Properties.LargeReeGroupsFix
+import Catalogue.Properties.LargeReeGroupsRelB
+import Catalogue.Properties.LargeReeGroupsChain0
+import Catalogue.Properties.LargeReeGroupsChain1
+import Catalogue.Properties.LargeReeGroupsChain2
+import Catalogue.Properties.LargeReeGroupsChain3
 
 /-! The group properties that the record O000517 asserts of all the groups `{}^2F_4(q)`, `q = 2^{2n+1}`, and the
 noncommutativity of their group algebras (record O000561), which hold without knowing which
@@ -22,16 +28,9 @@ namespace Catalogue.Properties.LargeReeGroups
 open Catalogue.SimpleGroupsLieType Catalogue.Properties.ChevalleyRootElements
   Catalogue.Properties.ChevalleyCommutators Catalogue.Properties.ExceptionalAutomorphisms
   Catalogue.Properties.SteinbergTwist Catalogue.Properties.UnprovedSimpleGroups
-  Catalogue.SimpleGroupsData
-
-/-- The substitution of the indices of the simple root elements and their negatives. -/
-def tau (i : ℕ) : ℕ := if i = 0 then 1 else if i = 1 then 0 else if i = 2 then 3 else if i = 3 then 2 else if i = 24 then 25 else if i = 25 then 24 else if i = 26 then 27 else if i = 27 then 26 else i
-
-/-- The word `a`. -/
-def wa : List (ℕ × ℤ) := [(0, 1), (1, 1), (24, 1), (25, 1), (0, 1), (1, 1)]
-
-/-- The word `b`. -/
-def wb : List (ℕ × ℤ) := [(27, 1), (2, 1), (26, 1), (27, 1), (3, 1), (26, 1), (27, 1), (2, 1), (26, 1), (27, 1), (3, 1), (26, 1), (27, 1), (2, 1), (26, 1), (0, 1), (1, 1), (24, 1), (25, 1), (26, 1), (2, 1), (27, 1), (26, 1), (3, 1), (27, 1), (26, 1), (2, 1), (27, 1), (26, 1), (3, 1), (27, 1), (26, 1), (2, 1), (27, 1)]
+  Catalogue.SimpleGroupsData Catalogue.Properties.LargeReeGroupsWords
+  Catalogue.Properties.ChevalleyRootElementsChain Catalogue.Properties.LargeReeGroupsFix
+  Catalogue.Properties.LargeReeGroupsRelB
 
 theorem idx_a : IndicesOk F4.data [(0, 1, 2), (1, 0, 1), (2, 3, 2), (3, 2, 1)] tau wa = true := by decide +kernel
 
@@ -45,32 +44,22 @@ theorem lt_ta : ∀ x ∈ tauWord tau wa, x.1 < 2 * F4.data.npos := by decide +k
 
 theorem lt_tb : ∀ x ∈ tauWord tau wb, x.1 < 2 * F4.data.npos := by decide +kernel
 
-/-- The word `a` and its image under the substitution have the same value over `𝔽_2`. -/
-theorem fix_a : checkEqT F4.data.dim ChevalleyGroupsF4Tables.tabs 2 (monos wa) (monos (tauWord tau wa)) = true := by
-  decide +kernel
-
-/-- The word `b` and its image under the substitution have the same value over `𝔽_2`. -/
-theorem fix_b : checkEqT F4.data.dim ChevalleyGroupsF4Tables.tabs 2 (monos wb) (monos (tauWord tau wb)) = true := by
-  decide +kernel
-
 /-- The value of `a` is not `1`: its entry `(0, 0)` differs from that of the identity modulo `2`. -/
 theorem ne_a : (entryAt (applyAllT F4.data.dim ChevalleyGroupsF4Tables.tabs (monos wa) [(0, [[1]])]) 0 -
     if (0 : ℕ) = 0 then 1 else 0) % (2 : ℤ) ≠ 0 := by decide +kernel
 
 theorem lt_monos_a : ∀ f ∈ monos wa, f.1 < ChevalleyGroupsF4Tables.tabs.length := by decide +kernel
 
-/-- The relation `a^2 = 1` holds over `𝔽_2`. -/
-theorem rel_a : checkEqT F4.data.dim ChevalleyGroupsF4Tables.tabs 2 (monos (wa ++ wa)) [] = true := by
-  decide +kernel
-
-/-- The relation `b^3 = 1` holds over `𝔽_2`. -/
-theorem rel_b : checkEqT F4.data.dim ChevalleyGroupsF4Tables.tabs 2 (monos (wb ++ wb ++ wb)) [] = true := by
-  decide +kernel
-
-/-- The relation `(ab)^5 = 1` holds over `𝔽_2`. -/
-theorem rel_ab : checkEqT F4.data.dim ChevalleyGroupsF4Tables.tabs 2
-    (monos (List.flatten (List.replicate 5 (wa ++ wb)))) [] = true := by
-  decide +kernel
+/-- Each segment `ab` maps `u_{k+1}` to `u_k` for every basis vector `e_j`. -/
+theorem chain_all : ∀ j < F4.data.dim, ∀ k < segs.length, stepCheck F4.data.dim ChevalleyGroupsF4Tables.tabs 2
+    (segs.getD k []) ((vecs j).getD (k + 1) []) ((vecs j).getD k []) = true :=
+  ChevalleyCommutators.forall_lt_of_chunks _ 13 4 fun c hc => by
+    match c, hc with
+    | 0, _ => exact LargeReeGroupsChain0.chain
+    | 1, _ => exact LargeReeGroupsChain1.chain
+    | 2, _ => exact LargeReeGroupsChain2.chain
+    | 3, _ => exact LargeReeGroupsChain3.chain
+    | c + 4, h => exact absurd h (by omega)
 
 section Elements
 
@@ -133,9 +122,15 @@ theorem pow_val (w : List (ℕ × ℤ)) (k : ℕ) :
   | succ k ih => rw [List.replicate_succ, List.flatten_cons, wordElt_append, ih, pow_succ']
 
 theorem rels_eval : ∀ r ∈ rels, r.eval ![a n, b n] = 1 := by
-  have ea := wordElt_eq ChevalleyGroupsF4.tablesFor (hinvK n) (hm n) (by decide +kernel) (by decide +kernel) rel_a
-  have eb := wordElt_eq ChevalleyGroupsF4.tablesFor (hinvK n) (hm n) (by decide +kernel) (by decide +kernel) rel_b
-  have eab := wordElt_eq ChevalleyGroupsF4.tablesFor (hinvK n) (hm n) (by decide +kernel) (by decide +kernel) rel_ab
+  have ea := wordElt_eq ChevalleyGroupsF4.tablesFor (hinvK n) (hm n) (w := wa ++ wa) (w' := []) (by decide +kernel) (by decide +kernel) rel_a
+  have eb := wordElt_eq ChevalleyGroupsF4.tablesFor (hinvK n) (hm n) (w := wb ++ wb ++ wb) (w' := []) (by decide +kernel) (by decide +kernel) rel_b
+  have eab : wordElt F4.data (GaloisField 2 (2 * n + 1)) (hinvK n) (List.flatten (List.replicate 5 (wa ++ wb))) =
+      wordElt F4.data (GaloisField 2 (2 * n + 1)) (hinvK n) [] := by
+    apply Subtype.ext
+    apply Units.ext
+    rw [wordElt_val _ (List.flatten (List.replicate 5 (wa ++ wb))) (by decide +kernel) 0 0, wordElt_nil]
+    exact rootProdM_eq_one_of_chains ChevalleyGroupsF4.tablesFor (hm n) 0 0 _ segs (by decide +kernel)
+      (by decide +kernel) vecs (by decide +kernel) chain_all
   rw [pow_val] at eab
   simp only [wordElt_append, wordElt_nil] at ea eb eab
   have ca := congrArg (fun x : ↥(F4.data.group (GaloisField 2 (2 * n + 1))) => (x : GL (Fin F4.data.dim) (GaloisField 2 (2 * n + 1)))) ea
@@ -145,7 +140,7 @@ theorem rels_eval : ∀ r ∈ rels, r.eval ![a n, b n] = 1 := by
   intro r hr
   simp only [rels, List.mem_cons, List.not_mem_nil, or_false] at hr
   rcases hr with rfl | rfl | rfl <;> apply Subtype.ext <;>
-    simp only [GenWord.eval, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons,
+    simp only [GenWord.eval, Matrix.cons_val_zero, Matrix.cons_val_one,
       Subgroup.coe_pow, Subgroup.coe_mul, OneMemClass.coe_one, val_a, val_b]
   · rw [pow_two]; exact ca
   · rw [pow_three, ← mul_assoc]; exact cb
@@ -157,12 +152,12 @@ end Elements
 subgroup generated by two elements `a`, `b` with `a^2 = b^3 = (ab)^5 = 1` and `a ≠ 1`. -/
 theorem not_isSolvableGroup (n : ℕ) : ¬ IsSolvableGroup (LargeReeGroups n) := by
   intro hs
-  have hs' : IsSolvable (LargeReeGroups n) := hs
+  have hs' : Group.IsSolvable (LargeReeGroups n) := hs
   let H := Subgroup.closure (Set.range ![a n, b n])
   have hp : Group.IsPerfect ↥H := isPerfect_closure_of_relations _ rels (rels_eval n) _ rels_span
   have hne : (⟨a n, Subgroup.subset_closure ⟨0, rfl⟩⟩ : ↥H) ≠ 1 := fun e => a_ne_one n (congrArg Subtype.val e)
   have : Nontrivial ↥H := ⟨⟨_, _, hne⟩⟩
-  exact SimpleGroups.not_isSolvableGroup_of_isPerfectGroup hp inferInstance
+  exact SimpleGroups.not_isSolvableGroup_of_isPerfectGroup hp (show Group.IsSolvable ↥H from inferInstance)
 
 /-- Let `q = 2^{2n+1}`. Then `{}^2F_4(q)` is not nilpotent, since it is not solvable. -/
 theorem not_isNilpotentGroup (n : ℕ) : ¬ IsNilpotentGroup (LargeReeGroups n) :=

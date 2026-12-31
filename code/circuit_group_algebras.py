@@ -1542,6 +1542,8 @@ class Proof:
         binders = [] if fixed else [*circuit.binders(cls), *(f"[{h}]" for h in self.inst.hypotheses)]
         groups = itertools.groupby(args, key=lambda a: N)
         binders.append(f"({' '.join(args)} : Fin {N} → {self.ring_type if fixed else ring})")
+        # the equations of the circuit's input domain, which the proof's certificates use
+        binders.extend(circuit.domain_binders())
         binders.append(f"(k : Fin {N})")
         header = c2l.header("theorem correct", binders, ":")
         application = self.inst.application

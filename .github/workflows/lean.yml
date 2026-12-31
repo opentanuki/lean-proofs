@@ -1,0 +1,204 @@
+name: Lean build
+
+# Every module is built with the options of lakefile.toml (warnings are errors) once for each content: code/ci_plan.py
+# fingerprints each module with everything it imports, a ledger in the Actions cache records the fingerprints that
+# passed, and a run builds only the modules whose fingerprint is not in it, those affected by the pushed commits
+# first. The base job builds the modules that several units share and saves its build in the cache; each shard job
+# restores it and builds one share of the remaining units. A run takes a bounded share of the pending modules and
+# the schedule takes the rest, so no job runs long enough to be cut off, and a lost cache costs a rebuild, never a
+# skipped check.
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: "23 */4 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  # a newer push to a pull request replaces its running check; on main a newer run waits and loses nothing,
+  # because every plan starts from the recorded results
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  PYTHONDONTWRITEBYTECODE: "1"
+  # Lake runs its build jobs on the Lean thread pool; two at a time keep the largest certificate checks (about 5 GB
+  # each) within the 16 GB of a standard runner
+  LEAN_NUM_THREADS: "2"
+
+jobs:
+  plan:
+    name: Plan the modules to build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    outputs:
+      base: ${{ steps.plan.outputs.base }}
+      base_key: ${{ steps.plan.outputs.base_key }}
+      shards: ${{ steps.plan.outputs.shards }}
+      any: ${{ steps.plan.outputs.any }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 50
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - uses: actions/cache/restore@v6
+        with:
+          path: ledger
+          key: lean-ledger-v1-${{ github.run_id }}
+          restore-keys: lean-ledger-v1-
+      - id: plan
+        env:
+          SINCE: ${{ github.event_name == 'push' && github.event.before || github.event.pull_request.base.sha || '' }}
+        run: python code/ci_plan.py plan --ledger ledger --output plan.json --changed-since "$SINCE"
+      - name: Check imports and forbidden constructs
+        run: python code/ci_plan.py static plan.json
+      - uses: actions/upload-artifact@v6
+        with:
+          name: lean-plan
+          path: plan.json
+          retention-days: 3
+
+  base:
+    name: Build the shared modules
+    needs: plan
+    if: needs.plan.outputs.base == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 340
+    outputs:
+      complete: ${{ steps.build.outputs.complete }}
+      cache_key: ${{ steps.key.outputs.key }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Free disk space
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL /usr/local/share/boost
+          df -h /
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Install Lean
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Fetch the dependencies and the compiled Mathlib
+        run: lake exe cache get
+      - uses: actions/download-artifact@v7
+        with:
+          name: lean-plan
+      - uses: actions/cache/restore@v6
+        with:
+          path: |
+            .lake/build
+            .lake/packages/TauCeti/.lake/build
+          key: lean-build-v1-${{ needs.plan.outputs.base_key }}-
+          restore-keys: |
+            lean-build-v1-${{ needs.plan.outputs.base_key }}-
+            lean-build-v1-
+      - id: build
+        run: python code/ci_plan.py build plan.json --part base --output results/base.json --minutes 300
+      - id: key
+        if: ${{ !cancelled() }}
+        run: echo "key=lean-build-v1-${{ needs.plan.outputs.base_key }}-${{ github.run_id }}-${{ github.run_attempt }}" >> "$GITHUB_OUTPUT"
+      - uses: actions/cache/save@v6
+        if: ${{ !cancelled() }}
+        with:
+          path: |
+            .lake/build
+            .lake/packages/TauCeti/.lake/build
+          key: ${{ steps.key.outputs.key }}
+      - uses: actions/upload-artifact@v6
+        if: ${{ !cancelled() }}
+        with:
+          name: lean-results-base
+          path: results/base.json
+          retention-days: 3
+
+  shards:
+    name: Build shard ${{ matrix.shard }}
+    needs: [plan, base]
+    if: >-
+      ${{ !cancelled() && needs.plan.result == 'success' && needs.plan.outputs.shards != '[]'
+      && (needs.base.result == 'skipped' || (needs.base.result == 'success' && needs.base.outputs.complete == 'true')) }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 200
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: ${{ fromJSON(needs.plan.outputs.shards) }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Free disk space
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL /usr/local/share/boost
+          df -h /
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Install Lean
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Fetch the dependencies and the compiled Mathlib
+        run: lake exe cache get
+      - uses: actions/download-artifact@v7
+        with:
+          name: lean-plan
+      - uses: actions/cache/restore@v6
+        with:
+          path: |
+            .lake/build
+            .lake/packages/TauCeti/.lake/build
+          key: ${{ needs.base.outputs.cache_key || format('lean-build-v1-{0}-', needs.plan.outputs.base_key) }}
+          restore-keys: |
+            lean-build-v1-${{ needs.plan.outputs.base_key }}-
+            lean-build-v1-
+      - run: python code/ci_plan.py build plan.json --part ${{ matrix.shard }} --output results/shard-${{ matrix.shard }}.json --minutes 170
+      - uses: actions/upload-artifact@v6
+        if: ${{ !cancelled() }}
+        with:
+          name: lean-results-shard-${{ matrix.shard }}
+          path: results/shard-${{ matrix.shard }}.json
+          retention-days: 3
+
+  record:
+    name: Record the modules that passed
+    needs: [plan, base, shards]
+    if: ${{ !cancelled() && needs.plan.result == 'success' && needs.plan.outputs.any == 'true' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - uses: actions/download-artifact@v7
+        with:
+          name: lean-plan
+      - uses: actions/download-artifact@v7
+        with:
+          pattern: lean-results-*
+          path: results
+          merge-multiple: true
+      - uses: actions/cache/restore@v6
+        with:
+          path: ledger
+          key: lean-ledger-v1-${{ github.run_id }}
+          restore-keys: lean-ledger-v1-
+      - run: python code/ci_plan.py record plan.json --results results --ledger ledger
+      - uses: actions/cache/save@v6
+        with:
+          path: ledger
+          key: lean-ledger-v1-${{ github.run_id }}-${{ github.run_attempt }}

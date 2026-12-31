@@ -49,9 +49,68 @@ theorem lt_tb : ∀ x ∈ tauWord tau wb, x.1 < 2 * G2.data.npos := by decide +k
 theorem fix_a : checkEqT G2.data.dim ChevalleyGroupsG2Checks.tabs 3 (monos wa) (monos (tauWord tau wa)) = true := by
   decide +kernel
 
-/-- The word `b` and its image under the substitution have the same value over `𝔽_3`. -/
-theorem fix_b : checkEqT G2.data.dim ChevalleyGroupsG2Checks.tabs 3 (monos wb) (monos (tauWord tau wb)) = true := by
+theorem fix_b_col_0 : colCheck G2.data.dim ChevalleyGroupsG2Checks.tabs 3 (monos wb) (monos (tauWord tau wb)) 0 = true := by
   decide +kernel
+
+theorem fix_b_col_1 : colCheck G2.data.dim ChevalleyGroupsG2Checks.tabs 3 (monos wb) (monos (tauWord tau wb)) 1 = true := by
+  decide +kernel
+
+theorem fix_b_col_2 : colCheck G2.data.dim ChevalleyGroupsG2Checks.tabs 3 (monos wb) (monos (tauWord tau wb)) 2 = true := by
+  decide +kernel
+
+theorem fix_b_col_3 : colCheck G2.data.dim ChevalleyGroupsG2Checks.tabs 3 (monos wb) (monos (tauWord tau wb)) 3 = true := by
+  decide +kernel
+
+theorem fix_b_col_4 : colCheck G2.data.dim ChevalleyGroupsG2Checks.tabs 3 (monos wb) (monos (tauWord tau wb)) 4 = true := by
+  decide +kernel
+
+theorem fix_b_col_5 : colCheck G2.data.dim ChevalleyGroupsG2Checks.tabs 3 (monos wb) (monos (tauWord tau wb)) 5 = true := by
+  decide +kernel
+
+theorem fix_b_col_6 : colCheck G2.data.dim ChevalleyGroupsG2Checks.tabs 3 (monos wb) (monos (tauWord tau wb)) 6 = true := by
+  decide +kernel
+
+theorem fix_b_col_7 : colCheck G2.data.dim ChevalleyGroupsG2Checks.tabs 3 (monos wb) (monos (tauWord tau wb)) 7 = true := by
+  decide +kernel
+
+theorem fix_b_col_8 : colCheck G2.data.dim ChevalleyGroupsG2Checks.tabs 3 (monos wb) (monos (tauWord tau wb)) 8 = true := by
+  decide +kernel
+
+theorem fix_b_col_9 : colCheck G2.data.dim ChevalleyGroupsG2Checks.tabs 3 (monos wb) (monos (tauWord tau wb)) 9 = true := by
+  decide +kernel
+
+theorem fix_b_col_10 : colCheck G2.data.dim ChevalleyGroupsG2Checks.tabs 3 (monos wb) (monos (tauWord tau wb)) 10 = true := by
+  decide +kernel
+
+theorem fix_b_col_11 : colCheck G2.data.dim ChevalleyGroupsG2Checks.tabs 3 (monos wb) (monos (tauWord tau wb)) 11 = true := by
+  decide +kernel
+
+theorem fix_b_col_12 : colCheck G2.data.dim ChevalleyGroupsG2Checks.tabs 3 (monos wb) (monos (tauWord tau wb)) 12 = true := by
+  decide +kernel
+
+theorem fix_b_col_13 : colCheck G2.data.dim ChevalleyGroupsG2Checks.tabs 3 (monos wb) (monos (tauWord tau wb)) 13 = true := by
+  decide +kernel
+
+/-- The word `b` and its image under the substitution have the same value over `𝔽_3`. -/
+theorem fix_b : checkEqT G2.data.dim ChevalleyGroupsG2Checks.tabs 3 (monos wb) (monos (tauWord tau wb)) = true :=
+  checkEqT_of_cols (by decide +kernel) fun j hj => by
+    have hj' : j < 14 := hj
+    match j, hj' with
+    | 0, _ => exact fix_b_col_0
+    | 1, _ => exact fix_b_col_1
+    | 2, _ => exact fix_b_col_2
+    | 3, _ => exact fix_b_col_3
+    | 4, _ => exact fix_b_col_4
+    | 5, _ => exact fix_b_col_5
+    | 6, _ => exact fix_b_col_6
+    | 7, _ => exact fix_b_col_7
+    | 8, _ => exact fix_b_col_8
+    | 9, _ => exact fix_b_col_9
+    | 10, _ => exact fix_b_col_10
+    | 11, _ => exact fix_b_col_11
+    | 12, _ => exact fix_b_col_12
+    | 13, _ => exact fix_b_col_13
+    | j + 14, h => exact absurd h (by omega)
 
 /-- The value of `a` is not `1`: its entry `(0, 0)` differs from that of the identity modulo `3`. -/
 theorem ne_a : (entryAt (applyAllT G2.data.dim ChevalleyGroupsG2Checks.tabs (monos wa) [(0, [[1]])]) 0 -
@@ -60,17 +119,134 @@ theorem ne_a : (entryAt (applyAllT G2.data.dim ChevalleyGroupsG2Checks.tabs (mon
 theorem lt_monos_a : ∀ f ∈ monos wa, f.1 < ChevalleyGroupsG2Checks.tabs.length := by decide +kernel
 
 /-- The relation `a^2 = 1` holds over `𝔽_3`. -/
-theorem rel_a : checkEqT G2.data.dim ChevalleyGroupsG2Checks.tabs 3 (monos (wa ++ wa)) [] = true := by
+theorem rel_a : checkEqT G2.data.dim ChevalleyGroupsG2Checks.tabs 3 (monos (wa ++ wa)) ([]) = true := by
+  decide +kernel
+
+theorem rel_b_col_0 : colCheck G2.data.dim ChevalleyGroupsG2Checks.tabs 3 (monos (wb ++ wb ++ wb)) ([]) 0 = true := by
+  decide +kernel
+
+theorem rel_b_col_1 : colCheck G2.data.dim ChevalleyGroupsG2Checks.tabs 3 (monos (wb ++ wb ++ wb)) ([]) 1 = true := by
+  decide +kernel
+
+theorem rel_b_col_2 : colCheck G2.data.dim ChevalleyGroupsG2Checks.tabs 3 (monos (wb ++ wb ++ wb)) ([]) 2 = true := by
+  decide +kernel
+
+theorem rel_b_col_3 : colCheck G2.data.dim ChevalleyGroupsG2Checks.tabs 3 (monos (wb ++ wb ++ wb)) ([]) 3 = true := by
+  decide +kernel
+
+theorem rel_b_col_4 : colCheck G2.data.dim ChevalleyGroupsG2Checks.tabs 3 (monos (wb ++ wb ++ wb)) ([]) 4 = true := by
+  decide +kernel
+
+theorem rel_b_col_5 : colCheck G2.data.dim ChevalleyGroupsG2Checks.tabs 3 (monos (wb ++ wb ++ wb)) ([]) 5 = true := by
+  decide +kernel
+
+theorem rel_b_col_6 : colCheck G2.data.dim ChevalleyGroupsG2Checks.tabs 3 (monos (wb ++ wb ++ wb)) ([]) 6 = true := by
+  decide +kernel
+
+theorem rel_b_col_7 : colCheck G2.data.dim ChevalleyGroupsG2Checks.tabs 3 (monos (wb ++ wb ++ wb)) ([]) 7 = true := by
+  decide +kernel
+
+theorem rel_b_col_8 : colCheck G2.data.dim ChevalleyGroupsG2Checks.tabs 3 (monos (wb ++ wb ++ wb)) ([]) 8 = true := by
+  decide +kernel
+
+theorem rel_b_col_9 : colCheck G2.data.dim ChevalleyGroupsG2Checks.tabs 3 (monos (wb ++ wb ++ wb)) ([]) 9 = true := by
+  decide +kernel
+
+theorem rel_b_col_10 : colCheck G2.data.dim ChevalleyGroupsG2Checks.tabs 3 (monos (wb ++ wb ++ wb)) ([]) 10 = true := by
+  decide +kernel
+
+theorem rel_b_col_11 : colCheck G2.data.dim ChevalleyGroupsG2Checks.tabs 3 (monos (wb ++ wb ++ wb)) ([]) 11 = true := by
+  decide +kernel
+
+theorem rel_b_col_12 : colCheck G2.data.dim ChevalleyGroupsG2Checks.tabs 3 (monos (wb ++ wb ++ wb)) ([]) 12 = true := by
+  decide +kernel
+
+theorem rel_b_col_13 : colCheck G2.data.dim ChevalleyGroupsG2Checks.tabs 3 (monos (wb ++ wb ++ wb)) ([]) 13 = true := by
   decide +kernel
 
 /-- The relation `b^3 = 1` holds over `𝔽_3`. -/
-theorem rel_b : checkEqT G2.data.dim ChevalleyGroupsG2Checks.tabs 3 (monos (wb ++ wb ++ wb)) [] = true := by
+theorem rel_b : checkEqT G2.data.dim ChevalleyGroupsG2Checks.tabs 3 (monos (wb ++ wb ++ wb)) ([]) = true :=
+  checkEqT_of_cols (by decide +kernel) fun j hj => by
+    have hj' : j < 14 := hj
+    match j, hj' with
+    | 0, _ => exact rel_b_col_0
+    | 1, _ => exact rel_b_col_1
+    | 2, _ => exact rel_b_col_2
+    | 3, _ => exact rel_b_col_3
+    | 4, _ => exact rel_b_col_4
+    | 5, _ => exact rel_b_col_5
+    | 6, _ => exact rel_b_col_6
+    | 7, _ => exact rel_b_col_7
+    | 8, _ => exact rel_b_col_8
+    | 9, _ => exact rel_b_col_9
+    | 10, _ => exact rel_b_col_10
+    | 11, _ => exact rel_b_col_11
+    | 12, _ => exact rel_b_col_12
+    | 13, _ => exact rel_b_col_13
+    | j + 14, h => exact absurd h (by omega)
+
+theorem rel_ab_col_0 : colCheck G2.data.dim ChevalleyGroupsG2Checks.tabs 3 (monos (List.flatten (List.replicate 7 (wa ++ wb)))) ([]) 0 = true := by
+  decide +kernel
+
+theorem rel_ab_col_1 : colCheck G2.data.dim ChevalleyGroupsG2Checks.tabs 3 (monos (List.flatten (List.replicate 7 (wa ++ wb)))) ([]) 1 = true := by
+  decide +kernel
+
+theorem rel_ab_col_2 : colCheck G2.data.dim ChevalleyGroupsG2Checks.tabs 3 (monos (List.flatten (List.replicate 7 (wa ++ wb)))) ([]) 2 = true := by
+  decide +kernel
+
+theorem rel_ab_col_3 : colCheck G2.data.dim ChevalleyGroupsG2Checks.tabs 3 (monos (List.flatten (List.replicate 7 (wa ++ wb)))) ([]) 3 = true := by
+  decide +kernel
+
+theorem rel_ab_col_4 : colCheck G2.data.dim ChevalleyGroupsG2Checks.tabs 3 (monos (List.flatten (List.replicate 7 (wa ++ wb)))) ([]) 4 = true := by
+  decide +kernel
+
+theorem rel_ab_col_5 : colCheck G2.data.dim ChevalleyGroupsG2Checks.tabs 3 (monos (List.flatten (List.replicate 7 (wa ++ wb)))) ([]) 5 = true := by
+  decide +kernel
+
+theorem rel_ab_col_6 : colCheck G2.data.dim ChevalleyGroupsG2Checks.tabs 3 (monos (List.flatten (List.replicate 7 (wa ++ wb)))) ([]) 6 = true := by
+  decide +kernel
+
+theorem rel_ab_col_7 : colCheck G2.data.dim ChevalleyGroupsG2Checks.tabs 3 (monos (List.flatten (List.replicate 7 (wa ++ wb)))) ([]) 7 = true := by
+  decide +kernel
+
+theorem rel_ab_col_8 : colCheck G2.data.dim ChevalleyGroupsG2Checks.tabs 3 (monos (List.flatten (List.replicate 7 (wa ++ wb)))) ([]) 8 = true := by
+  decide +kernel
+
+theorem rel_ab_col_9 : colCheck G2.data.dim ChevalleyGroupsG2Checks.tabs 3 (monos (List.flatten (List.replicate 7 (wa ++ wb)))) ([]) 9 = true := by
+  decide +kernel
+
+theorem rel_ab_col_10 : colCheck G2.data.dim ChevalleyGroupsG2Checks.tabs 3 (monos (List.flatten (List.replicate 7 (wa ++ wb)))) ([]) 10 = true := by
+  decide +kernel
+
+theorem rel_ab_col_11 : colCheck G2.data.dim ChevalleyGroupsG2Checks.tabs 3 (monos (List.flatten (List.replicate 7 (wa ++ wb)))) ([]) 11 = true := by
+  decide +kernel
+
+theorem rel_ab_col_12 : colCheck G2.data.dim ChevalleyGroupsG2Checks.tabs 3 (monos (List.flatten (List.replicate 7 (wa ++ wb)))) ([]) 12 = true := by
+  decide +kernel
+
+theorem rel_ab_col_13 : colCheck G2.data.dim ChevalleyGroupsG2Checks.tabs 3 (monos (List.flatten (List.replicate 7 (wa ++ wb)))) ([]) 13 = true := by
   decide +kernel
 
 /-- The relation `(ab)^7 = 1` holds over `𝔽_3`. -/
-theorem rel_ab : checkEqT G2.data.dim ChevalleyGroupsG2Checks.tabs 3
-    (monos (List.flatten (List.replicate 7 (wa ++ wb)))) [] = true := by
-  decide +kernel
+theorem rel_ab : checkEqT G2.data.dim ChevalleyGroupsG2Checks.tabs 3 (monos (List.flatten (List.replicate 7 (wa ++ wb)))) ([]) = true :=
+  checkEqT_of_cols (by decide +kernel) fun j hj => by
+    have hj' : j < 14 := hj
+    match j, hj' with
+    | 0, _ => exact rel_ab_col_0
+    | 1, _ => exact rel_ab_col_1
+    | 2, _ => exact rel_ab_col_2
+    | 3, _ => exact rel_ab_col_3
+    | 4, _ => exact rel_ab_col_4
+    | 5, _ => exact rel_ab_col_5
+    | 6, _ => exact rel_ab_col_6
+    | 7, _ => exact rel_ab_col_7
+    | 8, _ => exact rel_ab_col_8
+    | 9, _ => exact rel_ab_col_9
+    | 10, _ => exact rel_ab_col_10
+    | 11, _ => exact rel_ab_col_11
+    | 12, _ => exact rel_ab_col_12
+    | 13, _ => exact rel_ab_col_13
+    | j + 14, h => exact absurd h (by omega)
 
 section Elements
 
@@ -133,9 +309,9 @@ theorem pow_val (w : List (ℕ × ℤ)) (k : ℕ) :
   | succ k ih => rw [List.replicate_succ, List.flatten_cons, wordElt_append, ih, pow_succ']
 
 theorem rels_eval : ∀ r ∈ rels, r.eval ![a n, b n] = 1 := by
-  have ea := wordElt_eq ChevalleyGroupsG2.tablesFor (hinvK n) (hm n) (by decide +kernel) (by decide +kernel) rel_a
-  have eb := wordElt_eq ChevalleyGroupsG2.tablesFor (hinvK n) (hm n) (by decide +kernel) (by decide +kernel) rel_b
-  have eab := wordElt_eq ChevalleyGroupsG2.tablesFor (hinvK n) (hm n) (by decide +kernel) (by decide +kernel) rel_ab
+  have ea := wordElt_eq ChevalleyGroupsG2.tablesFor (hinvK n) (hm n) (w := wa ++ wa) (w' := []) (by decide +kernel) (by decide +kernel) rel_a
+  have eb := wordElt_eq ChevalleyGroupsG2.tablesFor (hinvK n) (hm n) (w := wb ++ wb ++ wb) (w' := []) (by decide +kernel) (by decide +kernel) rel_b
+  have eab := wordElt_eq ChevalleyGroupsG2.tablesFor (hinvK n) (hm n) (w := List.flatten (List.replicate 7 (wa ++ wb))) (w' := []) (by decide +kernel) (by decide +kernel) rel_ab
   rw [pow_val] at eab
   simp only [wordElt_append, wordElt_nil] at ea eb eab
   have ca := congrArg (fun x : ↥(G2.data.group (GaloisField 3 (2 * n + 1))) => (x : GL (Fin G2.data.dim) (GaloisField 3 (2 * n + 1)))) ea
@@ -145,7 +321,7 @@ theorem rels_eval : ∀ r ∈ rels, r.eval ![a n, b n] = 1 := by
   intro r hr
   simp only [rels, List.mem_cons, List.not_mem_nil, or_false] at hr
   rcases hr with rfl | rfl | rfl <;> apply Subtype.ext <;>
-    simp only [GenWord.eval, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons,
+    simp only [GenWord.eval, Matrix.cons_val_zero, Matrix.cons_val_one,
       Subgroup.coe_pow, Subgroup.coe_mul, OneMemClass.coe_one, val_a, val_b]
   · rw [pow_two]; exact ca
   · rw [pow_three, ← mul_assoc]; exact cb
@@ -157,12 +333,12 @@ end Elements
 subgroup generated by two elements `a`, `b` with `a^2 = b^3 = (ab)^7 = 1` and `a ≠ 1`. -/
 theorem not_isSolvableGroup (n : ℕ) : ¬ IsSolvableGroup (SmallReeGroups n) := by
   intro hs
-  have hs' : IsSolvable (SmallReeGroups n) := hs
+  have hs' : Group.IsSolvable (SmallReeGroups n) := hs
   let H := Subgroup.closure (Set.range ![a n, b n])
   have hp : Group.IsPerfect ↥H := isPerfect_closure_of_relations _ rels (rels_eval n) _ rels_span
   have hne : (⟨a n, Subgroup.subset_closure ⟨0, rfl⟩⟩ : ↥H) ≠ 1 := fun e => a_ne_one n (congrArg Subtype.val e)
   have : Nontrivial ↥H := ⟨⟨_, _, hne⟩⟩
-  exact SimpleGroups.not_isSolvableGroup_of_isPerfectGroup hp inferInstance
+  exact SimpleGroups.not_isSolvableGroup_of_isPerfectGroup hp (show Group.IsSolvable ↥H from inferInstance)
 
 /-- Let `q = 3^{2n+1}`. Then `{}^2G_2(q)` is not nilpotent, since it is not solvable. -/
 theorem not_isNilpotentGroup (n : ℕ) : ¬ IsNilpotentGroup (SmallReeGroups n) :=

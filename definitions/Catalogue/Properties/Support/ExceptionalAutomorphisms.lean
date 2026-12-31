@@ -188,6 +188,20 @@ theorem rootProdM_ne_one {tabs : List ColTree} (h : TablesFor D tabs) (p : ℕ) 
     split_ifs <;> simp
   exact Int.emod_eq_zero_of_dvd ((CharP.intCast_eq_zero_iff K p _).1 h2)
 
+/-- The part of `checkEqT` for the basis vector `e_j`. -/
+def colCheck (d : ℕ) (tabs : List ColTree) (m : ℕ) (lhs rhs : List (ℕ × ℤ × ℕ × ℕ)) (j : ℕ) :
+    Bool :=
+  SV.zeroMod m (SV.collect
+    (applyAllT d tabs lhs [(j, [[1]])] ++ SV.neg (applyAllT d tabs rhs [(j, [[1]])])))
+
+/-- `checkEqT` accepts two products when their roots have tables and every column passes. -/
+theorem checkEqT_of_cols {d : ℕ} {tabs : List ColTree} {m : ℕ} {lhs rhs : List (ℕ × ℤ × ℕ × ℕ)}
+    (hb : (lhs ++ rhs).all (fun f => decide (f.1 < tabs.length)) = true)
+    (hc : ∀ j < d, colCheck d tabs m lhs rhs j = true) : checkEqT d tabs m lhs rhs = true := by
+  unfold checkEqT
+  rw [hb, Bool.true_and, List.all_eq_true]
+  exact fun j hj => hc j (List.mem_range.mp hj)
+
 /-- Let `G` be a group with elements `a ≠ 1` and `b` such that `b a = a^2 b`. Then `G` is not
 nilpotent: `[a, b] = a⁻¹` and `[a⁻¹, b] = a`, so `a` and `a⁻¹` lie in every term of the lower
 central series. -/
