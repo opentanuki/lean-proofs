@@ -1,0 +1,7 @@
+# The catalogue record of the result.
+result: R000251
+# The catalogue record of the object.
+object: O000106
+# The theorems that state the result, by full name.
+theorems:
+  - ProductsOfMatrixAlgebras.R000251.main

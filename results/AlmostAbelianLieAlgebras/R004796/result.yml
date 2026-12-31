@@ -1,0 +1,7 @@
+# The catalogue record of the result.
+result: R004796
+# The catalogue record of the object.
+object: O000206
+# The theorems that state the result, by full name.
+theorems:
+  - AlmostAbelianLieAlgebras.R004796.main

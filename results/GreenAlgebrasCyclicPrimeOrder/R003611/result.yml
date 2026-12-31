@@ -1,0 +1,7 @@
+# The catalogue record of the result.
+result: R003611
+# The catalogue record of the object.
+object: O000125
+# The theorems that state the result, by full name.
+theorems:
+  - GreenAlgebrasCyclicPrimeOrder.R003611.main

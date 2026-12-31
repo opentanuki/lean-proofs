@@ -1,0 +1,7 @@
+# The catalogue record of the result.
+result: R004400
+# The catalogue record of the object.
+object: O000209
+# The theorems that state the result, by full name.
+theorems:
+  - FiliformLieAlgebrasM2.R004400.main

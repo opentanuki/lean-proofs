@@ -1,0 +1,7 @@
+# The catalogue record of the result.
+result: R004515
+# The catalogue record of the object.
+object: O000227
+# The theorems that state the result, by full name.
+theorems:
+  - NortonAlgebrasHammingGraphs.R004515.main

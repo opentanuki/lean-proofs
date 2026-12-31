@@ -1,0 +1,7 @@
+# The catalogue record of the result.
+result: R004591
+# The catalogue record of the object.
+object: O000278
+# The theorems that state the result, by full name.
+theorems:
+  - TaftAlgebras.R004591.main

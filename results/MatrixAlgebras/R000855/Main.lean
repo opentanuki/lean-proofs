@@ -1,18 +1,12 @@
-import OpenTanuki.Catalogue.BilinearCounts
-
-/-! Over every field of characteristic zero, a quadratic algorithm for the product of a 2 × 2 matrix
-and a 2 × 15 matrix uses at least 30 products of linear forms, one for each of its linearly
-independent outputs. -/
+import Catalogue.MatrixAlgebras
+import OpenTanuki.Bilinear.Quantities
 
 namespace MatrixAlgebras.R000855
+open OpenTanuki Catalogue
 
-open OpenTanuki
-
-/-- Over every field of characteristic zero, every program for `⟨2, 2, 15⟩` uses at least 30
-products. -/
-theorem main (F : Type*) [Field F] [CharZero F] :
-    30 ≤ StraightLine.multiplicativeComplexity
-      (Tensor.matMul 2 2 15 : Tensor _ _ _ F).bilinearPolynomial :=
-  le_trans (by norm_num) (Tensor.le_multiplicativeComplexity_matMul F 2 2 15 (by norm_num))
+theorem main (R : Type) [Field R] [CharZero R] :
+    30 ≤ OpenTanuki.StraightLine.multiplicativeComplexity (OpenTanuki.bilinearPolynomials (Catalogue.matrixMultiplication R 2 2 15)) := by
+  rw [multiplicativeComplexity_bilinearPolynomials_of_eval _ _ fun _ _ => rfl]
+  exact (Tensor.le_multiplicativeComplexity_matMul R 2 2 15 (by norm_num)).trans' (by norm_num)
 
 end MatrixAlgebras.R000855

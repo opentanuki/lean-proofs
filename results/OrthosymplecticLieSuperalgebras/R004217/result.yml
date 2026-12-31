@@ -1,0 +1,7 @@
+# The catalogue record of the result.
+result: R004217
+# The catalogue record of the object.
+object: O000219
+# The theorems that state the result, by full name.
+theorems:
+  - OrthosymplecticLieSuperalgebras.R004217.main

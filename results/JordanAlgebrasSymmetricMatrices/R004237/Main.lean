@@ -1,0 +1,39 @@
+import Mathlib.Basic.Complex.Basic
+import Catalogue.JordanAlgebrasSymmetricMatrices
+import OpenTanuki.Bilinear.Coordinates
+import OpenTanuki.Bilinear.OperationCount
+import Catalogue.Properties.JordanAlgebrasSymmetricMatrices
+
+namespace JordanAlgebrasSymmetricMatrices.R004237
+open OpenTanuki Catalogue
+
+/-- In an algebra with a two-sided identity the coordinates of the product are linearly
+independent, so every program performs at least one operation per coordinate. -/
+theorem unital_le {F : Type} [Field F] {A : Type} [NonUnitalNonAssocRing A] [Module F A]
+    [SMulCommClass F A A] [IsScalarTower F A A] {d : ℕ} (b : Module.Basis (Fin d) F A)
+    (h : _root_.IsUnital A) :
+    d ≤ StraightLine.totalComplexity (coordinatePolynomialsIn b b b (LinearMap.mul F A)) := by
+  obtain ⟨e, he⟩ := @IsUnital.isUnital A _ h
+  have hli : LinearIndependent F fun k => (structureTensor b).bilinearPolynomial (id k) := by
+    rw [Fintype.linearIndependent_iff]
+    intro g hg j
+    have h1 := congrArg (MvPolynomial.eval (Fin.append (b.repr e) (Finsupp.single j (1 : F)))) hg
+    have h2 : ∀ k, MvPolynomial.eval (Fin.append (b.repr e) (Finsupp.single j (1 : F)))
+        ((structureTensor b).bilinearPolynomial k) = if j = k then 1 else 0 := by
+      intro k
+      have h3 := eval_coordinatePolynomialsIn b b b (LinearMap.mul F A) e (b j) k
+      rw [Module.Basis.repr_self, LinearMap.mul_apply', (he (b j)).1, Module.Basis.repr_self,
+        Finsupp.single_apply] at h3
+      exact h3
+    simp only [map_sum, MvPolynomial.smul_eval, map_zero, id, h2] at h1
+    simpa using h1
+  rw [coordinatePolynomialsIn_mul]
+  exact Tensor.le_totalComplexity_of_linearIndependent _ id hli
+
+
+theorem main [Invertible (2 : ℂ)] :
+    6 ≤ OpenTanuki.StraightLine.totalComplexity (OpenTanuki.coordinatePolynomialsIn (Catalogue.JordanAlgebrasSymmetricMatrices.basis 3 ℂ) (Catalogue.JordanAlgebrasSymmetricMatrices.basis 3 ℂ) (Catalogue.JordanAlgebrasSymmetricMatrices.basis 3 ℂ) (Catalogue.symmetricMatrixJordanProduct 3 ℂ)) := by
+  rw [Catalogue.symmetricMatrixJordanProduct]
+  exact unital_le _ (JordanAlgebrasSymmetricMatrices.isUnital 3 ℂ)
+
+end JordanAlgebrasSymmetricMatrices.R004237

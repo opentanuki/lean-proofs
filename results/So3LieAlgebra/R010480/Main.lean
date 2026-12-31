@@ -1,21 +1,35 @@
-import Su2LieAlgebra.R010479.Main
+import Catalogue.So3LieAlgebra
+import Catalogue.RankHelpers.FiniteInstances
+import OpenTanuki.Bilinear.Coordinates
+import OpenTanuki.Catalogue.SignedPattern
+import Mathlib.Basic.Real.Basic
 
-/-! Over every field, the bracket of `so(3)` in the basis `L_1, L_2, L_3` has the coordinates of the
-bracket of `su(2)` in the basis `u_1, u_2, u_3`, so the circuit C000170 of the latter, which result
-R010183 counts, computes the former as well. -/
+/-! The structure constants of `so(3)` are the Levi-Civita symbol, so each coordinate of the
+bracket is a difference of two products of one coordinate of each factor, and nine operations
+compute it. -/
 
 namespace So3LieAlgebra.R010480
+open OpenTanuki Catalogue
 
-open OpenTanuki Catalogue Module
+/-- The sign pattern of the Levi-Civita symbol. -/
+def leviCivitaSigns (i j o : Fin 3) : Option Bool :=
+  if (i, j, o) ∈ ([(0, 1, 2), (1, 2, 0), (2, 0, 1)] : List (Fin 3 × Fin 3 × Fin 3)) then some false
+  else if (i, j, o) ∈ ([(0, 2, 1), (2, 1, 0), (1, 0, 2)] : List (Fin 3 × Fin 3 × Fin 3)) then
+    some true
+  else none
 
-/-- Let `F` be a field and `x, y ∈ F^3`. Then the bracket of `so(3)_F` at the elements with
-coordinates `x` and `y` in the basis `L_1, L_2, L_3` has the coordinates of the bracket of `su(2)`
-at the elements with coordinates `x` and `y` in the basis `u_1, u_2, u_3`. -/
-theorem main (F : Type*) [Field F] (x y : Fin 3 → F) (k : Fin 3) :
-    (So3LieAlgebra.basis F).repr (so3LieBracket F
-      (∑ i, x i • So3LieAlgebra.basis F i) (∑ i, y i • So3LieAlgebra.basis F i)) k =
-      (Su2LieAlgebra.basis F).repr (su2LieBracket F
-        (∑ i, x i • Su2LieAlgebra.basis F i) (∑ i, y i • Su2LieAlgebra.basis F i)) k :=
-  (Su2LieAlgebra.R010479.su2_coords_so3 F x y k).symm
+theorem tensor_eq (R : Type) [CommRing R] :
+    So3LieAlgebra.tensor R = Tensor.ofSigns leviCivitaSigns := by
+  funext i j o
+  fin_cases i <;> fin_cases j <;> fin_cases o <;>
+    simp [So3LieAlgebra.tensor, Tensor.ofSigns, leviCivitaSigns]
+
+theorem main  :
+    OpenTanuki.StraightLine.totalComplexity (OpenTanuki.coordinatePolynomialsIn (Catalogue.So3LieAlgebra.basis ℝ) (Catalogue.So3LieAlgebra.basis ℝ) (Catalogue.So3LieAlgebra.basis ℝ) (Catalogue.so3LieBracket ℝ)) ≤ 9 := by
+  change StraightLine.totalComplexity
+    (structureTensor (So3LieAlgebra.basis ℝ)).bilinearPolynomial ≤ 9
+  rw [show structureTensor (So3LieAlgebra.basis ℝ) = So3LieAlgebra.tensor ℝ from
+    StructAlg.structureTensor_basis, tensor_eq]
+  exact totalComplexity_ofSigns_le _ (by decide) _ (by decide)
 
 end So3LieAlgebra.R010480

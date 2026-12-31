@@ -1,0 +1,7 @@
+# The catalogue record of the result.
+result: R003678
+# The catalogue record of the map, which belongs to no object.
+map: M000340
+# The theorems that state the result, by full name.
+theorems:
+  - LittleCoppersmithWinogradTensors.R003678.main

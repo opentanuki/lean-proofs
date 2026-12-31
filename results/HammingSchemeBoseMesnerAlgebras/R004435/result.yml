@@ -1,0 +1,7 @@
+# The catalogue record of the result.
+result: R004435
+# The catalogue record of the object.
+object: O000283
+# The theorems that state the result, by full name.
+theorems:
+  - HammingSchemeBoseMesnerAlgebras.R004435.main

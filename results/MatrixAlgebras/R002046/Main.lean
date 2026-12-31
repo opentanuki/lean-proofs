@@ -1,18 +1,12 @@
-import OpenTanuki.Catalogue.BilinearCounts
-import MatrixAlgebras.R002039.Main
-
-/-! Over every field of characteristic zero, a quadratic algorithm for the product of a 3 × 3 matrix
-and a 3 × 4 matrix uses at least 12 products of linear forms, half of the tensor rank bound 24. -/
+import Catalogue.MatrixAlgebras
+import OpenTanuki.Bilinear.Quantities
 
 namespace MatrixAlgebras.R002046
+open OpenTanuki Catalogue
 
-open OpenTanuki
-
-/-- Over every field of characteristic zero, every program for `⟨3, 3, 4⟩` uses at least 12
-products. -/
-theorem main (F : Type*) [Field F] [CharZero F] :
-    12 ≤ StraightLine.multiplicativeComplexity
-      (Tensor.matMul 3 3 4 : Tensor _ _ _ F).bilinearPolynomial :=
-  le_trans (by norm_num) (Tensor.le_multiplicativeComplexity_of_le_tensorRank _ (MatrixAlgebras.R002039.main F))
+theorem main (R : Type) [Field R] [CharZero R] :
+    12 ≤ OpenTanuki.StraightLine.multiplicativeComplexity (OpenTanuki.bilinearPolynomials (Catalogue.matrixMultiplication R 3 3 4)) := by
+  rw [multiplicativeComplexity_bilinearPolynomials_of_eval _ _ fun _ _ => rfl]
+  exact (Tensor.le_multiplicativeComplexity_matMul R 3 3 4 (by norm_num)).trans' (by norm_num)
 
 end MatrixAlgebras.R002046

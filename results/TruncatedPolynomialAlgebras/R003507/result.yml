@@ -1,0 +1,7 @@
+# The catalogue record of the result.
+result: R003507
+# The catalogue record of the object.
+object: O000110
+# The theorems that state the result, by full name.
+theorems:
+  - TruncatedPolynomialAlgebras.R003507.main

@@ -1,18 +1,45 @@
-import CliffordAlgebras.R013496.Main
+import Catalogue.CliffordAlgebras
+import Catalogue.RankHelpers.FiniteInstances
+import Catalogue.RankHelpers.NonassociativeBounds
+import OpenTanuki.Catalogue.StructuredMatMul
 
-/-! The Clifford product for `p = q = 1` agrees up to signed permutations of the coordinates with
-split-quaternion multiplication, so result R011477 for the latter holds for the former as well. -/
+/-! The coordinates of the blades of `Cl_{1,1}` are a signed permutation of those of the split quaternions,
+and the product is carried along. A bilinear algorithm with 8 products for the split quaternions therefore
+gives one for `Cl_{1,1}`, whose integer decomposition the sparse checker verifies against the
+structure constants of `Cl_{1,1}`. -/
 
 namespace CliffordAlgebras.R013503
+open OpenTanuki Catalogue SparseDecomposition
 
-open OpenTanuki Catalogue MvPolynomial
+/-- The structure constants of `Cl_{p,q}` over a commutative ring are the casts of the integer
+ones. -/
+theorem tensor_cast (p q : ℕ) (R : Type) [CommRing R] :
+    CliffordAlgebras.tensor p q R =
+      fun a b c => ((CliffordAlgebras.tensor p q ℤ a b c : ℤ) : R) := by
+  funext a b c
+  simp only [CliffordAlgebras.tensor, CliffordAlgebras.sign]
+  split_ifs <;> simp
 
-/-- Let `R` be a commutative ring. Then the Clifford product for `p = q = 1` at the inputs moved by
-a signed permutation of their coordinates has the coordinates of split-quaternion multiplication,
-permuted and with signs changed in the same way. -/
-theorem main (R : Type*) [CommRing R] (x y : Fin 4 → R) (k : Fin 4) :
-    (CliffordAlgebras.basis 1 1 R).repr (cliffordProduct 1 1 R (∑ i, ![x 0, x 2, x 1, -x 3] i • CliffordAlgebras.basis 1 1 R i) (∑ i, ![y 0, y 2, y 1, -y 3] i • CliffordAlgebras.basis 1 1 R i)) k =
-      ![(SplitQuaternions.basis R).repr (splitQuaternionMultiplication R (∑ i, x i • SplitQuaternions.basis R i) (∑ i, y i • SplitQuaternions.basis R i)) 0, (SplitQuaternions.basis R).repr (splitQuaternionMultiplication R (∑ i, x i • SplitQuaternions.basis R i) (∑ i, y i • SplitQuaternions.basis R i)) 2, (SplitQuaternions.basis R).repr (splitQuaternionMultiplication R (∑ i, x i • SplitQuaternions.basis R i) (∑ i, y i • SplitQuaternions.basis R i)) 1, -((SplitQuaternions.basis R).repr (splitQuaternionMultiplication R (∑ i, x i • SplitQuaternions.basis R i) (∑ i, y i • SplitQuaternions.basis R i)) 3)] k :=
-  CliffordAlgebras.R013496.coords_F01 R x y k
+/-- 8 terms of a decomposition of the structure tensor `Cl_{1,1}` over the integers. -/
+def terms : List (Term 4 4 4 ℤ) := [
+  ⟨[(2, 1)], [(0, 1), (2, -1)], [(0, 1), (1, 1), (2, 1), (3, 1)]⟩,
+  ⟨[(1, 1)], [(1, 1), (3, 1)], [(0, 1), (1, 1), (2, 1), (3, 1)]⟩,
+  ⟨[(0, 1), (1, -1), (2, 1), (3, -1)], [(1, 1)], [(1, 1), (2, 1)]⟩,
+  ⟨[(0, 1), (2, 1)], [(1, -1), (2, 1)], [(2, 1), (3, 1)]⟩,
+  ⟨[(0, 1), (1, -1), (2, -1), (3, 1)], [(0, 1)], [(0, 1), (3, 1)]⟩,
+  ⟨[(1, 1), (3, -1)], [(0, 1), (3, -1)], [(0, 1), (1, 1)]⟩,
+  ⟨[(0, 1), (1, -1)], [(0, 1), (1, -1), (2, 1), (3, -1)], [(3, -1)]⟩,
+  ⟨[(2, 1), (3, -1)], [(0, 1), (1, 1), (2, -1), (3, -1)], [(1, -1)]⟩]
+
+/-- The sparse checker accepts the terms. -/
+theorem checked : check terms (StructuredMatMul.denseSlices fun i j o =>
+    1 * CliffordAlgebras.tensor 1 1 ℤ i j o) = true := by
+  decide +kernel
+
+theorem main (R : Type) [CommRing R] [StrongRankCondition R] :
+    OpenTanuki.bilinearRank (Catalogue.cliffordProduct 1 1 R) ≤ 8 := by
+  change algebraRank R (StructAlg R (CliffordAlgebras.tensor 1 1 R)) ≤ 8
+  rw [OpenTanuki.Phase1.algebraRank_structAlg, tensor_cast]
+  exact StructuredMatMul.tensorRank_le_of_check _ 1 terms checked R (by simp)
 
 end CliffordAlgebras.R013503

@@ -1,0 +1,7 @@
+# The catalogue record of the result.
+result: R004194
+# The catalogue record of the object.
+object: O000235
+# The theorems that state the result, by full name.
+theorems:
+  - KaplanskyJordanSuperalgebraK3.R004194.main

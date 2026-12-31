@@ -1,23 +1,25 @@
+import Catalogue.AlgebrasWithStructureConstants
+import Catalogue.RankHelpers.FiniteInstances
+import OpenTanuki.Bilinear.Quantities
+import Mathlib.Data.Complex.Basic
 import OpenTanuki.Catalogue.SignedSchoolbook
-import Mathlib.Basic.Complex.Basic
-
-/-! Over the complex numbers, the multiplication of the two-dimensional algebra with e_1 e_1 = e_1
-and e_2 e_1 = e_2 and all other products of basis vectors zero needs exactly 2 products: its two
-outputs are independent products of coordinates. -/
+import OpenTanuki.Catalogue.IntTables
+import OpenTanuki.Catalogue.Hessian
+import Catalogue.RankHelpers.BilinearQuantities
 
 namespace AlgebrasWithStructureConstants.R003364
+open OpenTanuki Catalogue
 
-open OpenTanuki
-
-/-- Over the complex numbers, the two-dimensional algebra with e_1 e_1 = e_1 and e_2 e_1 = e_2 and
-all other products of basis vectors zero has multiplicative complexity 2. -/
-theorem main :
-    StraightLine.multiplicativeComplexity (Tensor.ofProducts ℂ 2 [((0, 0), 0), ((1, 0), 1)]).bilinearPolynomial = 2 :=
-  le_antisymm
-    ((Tensor.multiplicativeComplexity_le_totalComplexity _).trans
-      ((Tensor.totalComplexity_le_schoolbook (Tensor.ofProducts ℤ 2 [((0, 0), 0), ((1, 0), 1)]) _ (Tensor.ofProducts_eq_cast ℂ 2 _)
-        (Tensor.ofProducts_zero_or_one 2 _)).trans (by decide +kernel)))
-    (Tensor.le_multiplicativeComplexity_of_intWitnesses ℂ (Tensor.ofProducts ℤ 2 [((0, 0), 0), ((1, 0), 1)]) _ (Tensor.ofProducts_eq_cast ℂ 2 _)
-      ![0, 1] ![0, 1] ![0, 0] (by decide +kernel) (by decide +kernel))
+theorem main  :
+    OpenTanuki.StraightLine.quadraticComplexity (OpenTanuki.bilinearPolynomials (Catalogue.structureConstantMultiplication 2 ℂ (OpenTanuki.Tensor.ofProducts _ _ [((0, 0), 0), ((1, 0), 1)]))) = 2 := by
+  unfold Catalogue.structureConstantMultiplication
+  rw [Phase1.quadraticComplexity_bilinearPolynomials_structAlg]
+  apply le_antisymm
+  · exact (Tensor.quadraticComplexity_le_tensorRank _).trans
+      ((Tensor.tensorRank_le_card_support (Tensor.ofProducts ℤ 2 [((0, 0), 0), ((1, 0), 1)]) _
+        (fun u v o h => by rw [Tensor.ofProducts_eq_cast, h, Int.cast_zero])).trans (by decide +kernel))
+  · exact (Tensor.le_multiplicativeComplexity_of_intWitnesses ℂ (Tensor.ofProducts ℤ 2 [((0, 0), 0), ((1, 0), 1)]) _
+      (Tensor.ofProducts_eq_cast ℂ 2 _) ![0, 1] ![0, 1] ![0, 0] (by decide +kernel) (by decide +kernel)).trans
+      (Tensor.multiplicativeComplexity_le_quadraticComplexity _)
 
 end AlgebrasWithStructureConstants.R003364

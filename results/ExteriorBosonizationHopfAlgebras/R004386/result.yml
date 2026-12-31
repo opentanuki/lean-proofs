@@ -1,0 +1,7 @@
+# The catalogue record of the result.
+result: R004386
+# The catalogue record of the object.
+object: O000277
+# The theorems that state the result, by full name.
+theorems:
+  - ExteriorBosonizationHopfAlgebras.R004386.main

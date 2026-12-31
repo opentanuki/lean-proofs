@@ -1,18 +1,79 @@
-import CliffordAlgebras.R013496.Main
+import Catalogue.CliffordAlgebras
+import Catalogue.SplitQuaternions
+import Catalogue.Properties.SplitQuaternions
+import Catalogue.RankHelpers.FiniteInstances
+import Catalogue.RankHelpers.NonassociativeBounds
+import OpenTanuki.Algebra.LocalRank
+import OpenTanuki.Algebra.NaiveBounds
 
-/-! The Clifford product for `p = q = 1` agrees up to signed permutations of the coordinates with
-split-quaternion multiplication, so result R008053 for the latter holds for the former as well. -/
+/-! The signed permutation `e_1 ↦ j`, `e_2 ↦ i`, `e_1 e_2 ↦ -k` carries the structure constants of
+the split quaternions to those of `Cl_{1,1}`, so the two products have the same tensor rank. Over a
+field of characteristic other than `2` the split quaternions are simple of dimension `4`, and the
+Alder-Strassen bound gives tensor rank at least `7`. -/
 
 namespace CliffordAlgebras.R013497
+open OpenTanuki Catalogue Module
 
-open OpenTanuki Catalogue MvPolynomial
+/-- The structure constants of `Cl_{1,1}` in the basis of blades `1, e_1, e_2, e_1 e_2`. -/
+def clTable : Fin 4 → Fin 4 → Fin 4 → ℤ :=
+  ![![![1, 0, 0, 0], ![0, 1, 0, 0], ![0, 0, 1, 0], ![0, 0, 0, 1]], ![![0, 1, 0, 0], ![1, 0, 0, 0], ![0, 0, 0, 1], ![0, 0, 1, 0]], ![![0, 0, 1, 0], ![0, 0, 0, -1], ![-1, 0, 0, 0], ![0, 1, 0, 0]], ![![0, 0, 0, 1], ![0, 0, -1, 0], ![0, -1, 0, 0], ![1, 0, 0, 0]]]
 
-/-- Let `R` be a commutative ring. Then the Clifford product for `p = q = 1` at the inputs moved by
-a signed permutation of their coordinates has the coordinates of split-quaternion multiplication,
-permuted and with signs changed in the same way. -/
-theorem main (R : Type*) [CommRing R] (x y : Fin 4 → R) (k : Fin 4) :
-    (CliffordAlgebras.basis 1 1 R).repr (cliffordProduct 1 1 R (∑ i, ![x 0, x 2, x 1, -x 3] i • CliffordAlgebras.basis 1 1 R i) (∑ i, ![y 0, y 2, y 1, -y 3] i • CliffordAlgebras.basis 1 1 R i)) k =
-      ![(SplitQuaternions.basis R).repr (splitQuaternionMultiplication R (∑ i, x i • SplitQuaternions.basis R i) (∑ i, y i • SplitQuaternions.basis R i)) 0, (SplitQuaternions.basis R).repr (splitQuaternionMultiplication R (∑ i, x i • SplitQuaternions.basis R i) (∑ i, y i • SplitQuaternions.basis R i)) 2, (SplitQuaternions.basis R).repr (splitQuaternionMultiplication R (∑ i, x i • SplitQuaternions.basis R i) (∑ i, y i • SplitQuaternions.basis R i)) 1, -((SplitQuaternions.basis R).repr (splitQuaternionMultiplication R (∑ i, x i • SplitQuaternions.basis R i) (∑ i, y i • SplitQuaternions.basis R i)) 3)] k :=
-  CliffordAlgebras.R013496.coords_F01 R x y k
+/-- The structure constants of the split quaternions in the basis `1, i, j, k`. -/
+def sqTable : Fin 4 → Fin 4 → Fin 4 → ℤ :=
+  ![![![1, 0, 0, 0], ![0, 1, 0, 0], ![0, 0, 1, 0], ![0, 0, 0, 1]], ![![0, 1, 0, 0], ![-1, 0, 0, 0], ![0, 0, 0, 1], ![0, 0, -1, 0]], ![![0, 0, 1, 0], ![0, 0, 0, -1], ![1, 0, 0, 0], ![0, -1, 0, 0]], ![![0, 0, 0, 1], ![0, 0, 1, 0], ![0, 1, 0, 0], ![1, 0, 0, 0]]]
+
+/-- The signed permutation of the coordinates. -/
+def perm (R : Type) [CommRing R] : Matrix (Fin 4) (Fin 4) R :=
+  !![1, 0, 0, 0; 0, 0, 1, 0; 0, 1, 0, 0; 0, 0, 0, -1]
+
+theorem perm_mul_perm (R : Type) [CommRing R] : perm R * perm R = 1 := by
+  ext i j
+  fin_cases i <;> fin_cases j <;> simp [perm, Matrix.mul_apply, Fin.sum_univ_succ]
+
+/-- The structure constants of `Cl_{p,q}` over a commutative ring are the casts of the integer
+ones. -/
+theorem tensor_cast (p q : ℕ) (R : Type) [CommRing R] :
+    CliffordAlgebras.tensor p q R =
+      fun a b c => ((CliffordAlgebras.tensor p q ℤ a b c : ℤ) : R) := by
+  funext a b c
+  simp only [CliffordAlgebras.tensor, CliffordAlgebras.sign]
+  split_ifs <;> simp
+
+theorem cl_eq (R : Type) [CommRing R] :
+    CliffordAlgebras.tensor 1 1 R = fun a b c => ((clTable a b c : ℤ) : R) := by
+  have h : ∀ a b c, CliffordAlgebras.tensor 1 1 ℤ a b c = clTable a b c := by decide +kernel
+  rw [tensor_cast]
+  funext a b c
+  rw [h]
+
+theorem sq_eq (R : Type) [CommRing R] :
+    structureTensor (SplitQuaternions.basis R) = fun a b c => ((sqTable a b c : ℤ) : R) := by
+  funext i j k
+  rw [structureTensor_apply, SplitQuaternions.basis, QuaternionAlgebra.coe_basisOneIJK_repr]
+  fin_cases i <;> fin_cases j <;> fin_cases k <;>
+    simp [QuaternionAlgebra.basisOneIJK, sqTable]
+
+theorem cl_eq_transform (R : Type) [CommRing R] :
+    (fun a b c => ((clTable a b c : ℤ) : R) : Tensor 4 4 4 R) =
+      Tensor.transform (fun a b c => ((sqTable a b c : ℤ) : R) : Tensor 4 4 4 R) (perm R) (perm R)
+        (perm R) := by
+  funext a b c
+  fin_cases a <;> fin_cases b <;> fin_cases c <;>
+    simp [Tensor.transform_apply, Fin.sum_univ_succ, perm, clTable, sqTable]
+
+theorem main (R : Type) [Field R] (hchar2 : (2 : R) ≠ 0) :
+    7 ≤ OpenTanuki.bilinearRank (Catalogue.cliffordProduct 1 1 R) := by
+  have hSQ : 2 * 4 - 1 ≤ bilinearRank (splitQuaternionMultiplication R) := by
+    have : IsSimpleRing (SplitQuaternions R) := Catalogue.SplitQuaternions.isSimple hchar2
+    have h := algebraRank_alderStrassen_simple R (SplitQuaternions R)
+    rw [finrank_eq_of_basis (Catalogue.SplitQuaternions.basis R)] at h
+    exact h
+  change _ ≤ algebraRank R (SplitQuaternions R) at hSQ
+  rw [algebraRank_eq (SplitQuaternions.basis R), sq_eq] at hSQ
+  change 7 ≤ algebraRank R (StructAlg R (CliffordAlgebras.tensor 1 1 R))
+  rw [OpenTanuki.Phase1.algebraRank_structAlg, cl_eq, cl_eq_transform,
+    tensorRank_transform_eq _ _ _ _ (perm R) (perm R) (perm R) (perm_mul_perm R) (perm_mul_perm R)
+      (perm_mul_perm R)]
+  exact hSQ
 
 end CliffordAlgebras.R013497

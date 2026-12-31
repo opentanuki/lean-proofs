@@ -1,26 +1,38 @@
-import OpenTanuki.Catalogue.IntTables
+import Catalogue.NullFiliformLeibnizAlgebras
+import OpenTanuki.Bilinear.Quantities
+import Catalogue.RankHelpers.BilinearQuantities
 import Mathlib.Basic.Complex.Basic
 
-/-! Over the complex numbers, the multiplication of the null-filiform Leibniz algebra NF_3 needs
-exactly 2 products in a quadratic algorithm: 2 outputs are linearly independent, and evaluating the
-outputs term by term uses 2 products. -/
-
 namespace NullFiliformLeibnizAlgebras.R004826
+open OpenTanuki Catalogue
 
-open OpenTanuki
+/-- Multiplication in `NF_{k+1}` over the complex numbers needs exactly `k` products: the `k`
+products `e_i e_1 = e_{i+1}` give a decomposition, and the `k` outputs `x_i y_1` are linearly
+independent. -/
+theorem quadraticComplexity_nullFiliform (k : ℕ) :
+    StraightLine.quadraticComplexity
+      (bilinearPolynomials (nullFiliformLeibnizMultiplication (k + 1) ℂ)) = k := by
+  have hb : StraightLine.quadraticComplexity
+      (bilinearPolynomials (nullFiliformLeibnizMultiplication (k + 1) ℂ)) =
+      StraightLine.quadraticComplexity
+        (Tensor.nullFiliformLeibniz (R := ℂ) (k + 1)).bilinearPolynomial := by
+    rw [← NullFiliformLeibnizAlgebras.tensor_eq_nullFiliformLeibniz]
+    exact Phase1.quadraticComplexity_bilinearPolynomials_structAlg _
+  rw [hb]
+  apply le_antisymm
+  · exact (Tensor.quadraticComplexity_le_tensorRank _).trans (Tensor.rank_nullFiliformLeibniz k).1.le
+  · refine le_trans ?_ (Tensor.multiplicativeComplexity_le_quadraticComplexity _)
+    refine Tensor.le_multiplicativeComplexity_of_linearIndependent _ Fin.succ
+      (Tensor.linearIndependent_bilinearPolynomial _ Fin.succ Fin.castSucc (fun _ => 0)
+        (fun a b hab => ?_) (fun a => ?_))
+    · simp only [Tensor.nullFiliformLeibniz, Fin.val_castSucc, Fin.val_succ, Fin.val_zero, true_and]
+      split_ifs with h
+      · exact absurd (Fin.ext (by omega)).symm hab
+      · rfl
+    · simp [Tensor.nullFiliformLeibniz]
 
-/-- Over the complex numbers, the multiplication of the null-filiform Leibniz algebra NF_3 has
-multiplicative complexity 2. -/
-theorem main :
-    StraightLine.multiplicativeComplexity (Tensor.nullFiliform ℂ 3).bilinearPolynomial = 2 :=
-  le_antisymm
-    ((Tensor.multiplicativeComplexity_le_totalComplexity _).trans
-      ((Tensor.totalComplexity_le_schoolbook (Tensor.nullFiliform ℤ 3) _ (Tensor.nullFiliform_eq_cast ℂ 3)
-        (Tensor.nullFiliform_zero_or_one 3)).trans (by decide +kernel)))
-    (Tensor.le_multiplicativeComplexity_of_intWitnesses ℂ (Tensor.nullFiliform ℤ 3) _ (Tensor.nullFiliform_eq_cast ℂ 3)
-    ![1, 2]
-    ![0, 1]
-    ![0, 0]
-    (by decide +kernel) (by decide +kernel))
+theorem main  :
+    OpenTanuki.StraightLine.quadraticComplexity (OpenTanuki.bilinearPolynomials (Catalogue.nullFiliformLeibnizMultiplication 3 ℂ)) = 2 := by
+  exact quadraticComplexity_nullFiliform 2
 
 end NullFiliformLeibnizAlgebras.R004826

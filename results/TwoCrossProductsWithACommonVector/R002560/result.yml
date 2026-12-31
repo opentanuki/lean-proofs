@@ -1,0 +1,7 @@
+# The catalogue record of the result.
+result: R002560
+# The catalogue record of the map, which belongs to no object.
+map: M000219
+# The theorems that state the result, by full name.
+theorems:
+  - TwoCrossProductsWithACommonVector.R002560.main

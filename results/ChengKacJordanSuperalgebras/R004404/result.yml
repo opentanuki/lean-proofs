@@ -1,0 +1,7 @@
+# The catalogue record of the result.
+result: R004404
+# The catalogue record of the object.
+object: O000239
+# The theorems that state the result, by full name.
+theorems:
+  - ChengKacJordanSuperalgebras.R004404.main

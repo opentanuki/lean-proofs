@@ -1,18 +1,79 @@
-import OpenTanuki.Catalogue.QuadraticTables
-import Mathlib.Algebra.Field.ZMod
+import Catalogue.Maps.GramProductOfAnUpperTriangularMatrix
+import OpenTanuki.Catalogue.QuadraticAlgorithm
+import OpenTanuki.Catalogue.QuadraticAlgorithm
+import OpenTanuki.Catalogue.QuadraticAlgorithm
 
-/-! Over the field with two elements, the entries on and above the diagonal of AAᵀ for an upper
-triangular 2 × 2 matrix A are computed by a quadratic algorithm with at most 4 products, one for
-each product of two entries in the expansion. -/
+/-! Over the field with two elements, the entries on and above the diagonal of `A Aᵀ` for a upper triangular `2 × 2` matrix `A` are linear combinations of 4 products of linear forms in the entries of `A`. Each entry is a sum of products of two entries, and equal products are shared. -/
 
 namespace MatrixAlgebras.R003299
+open OpenTanuki Catalogue MvPolynomial
 
-open OpenTanuki
+set_option linter.unusedTactic false
+set_option linter.unreachableTactic false
+set_option linter.unnecessarySeqFocus false
 
-/-- Over the field with two elements, the Gram product of an upper triangular 2 × 2 matrix has
-multiplicative complexity at most 4. -/
-theorem main :
-    StraightLine.multiplicativeComplexity (Quadratic.polynomial (ZMod 2) (Quadratic.gramUpper 2)) ≤ 4 :=
-  (Quadratic.multiplicativeComplexity_polynomial_le (ZMod 2) _).trans (by decide +kernel)
+/-- The upper triangular matrix of variables. -/
+theorem mat (R : Type) [CommRing R] :
+    upperOfCoords 2 (X : Fin 3 → MvPolynomial (Fin 3) R) =
+      !![X 0, X 1; 0, X 2] := by
+  ext i j; fin_cases i <;> fin_cases j <;> rfl
+
+/-- The entries on and above the diagonal in row-major order. -/
+theorem ue {A : Type} (M : Matrix (Fin 2) (Fin 2) A) :
+    upperEntries 2 M = ![M 0 0, M 0 1, M 1 1] := by
+  funext o; fin_cases o <;> rfl
+
+/-- The entries of the Gram product as explicit quadratic forms. -/
+theorem out (R : Type) [CommRing R] : gramProductOfAnUpperTriangularMatrix R 2 =
+    ![X 0 * X 0 + X 1 * X 1,
+      X 1 * X 2,
+      X 2 * X 2] := by
+  rw [gramProductOfAnUpperTriangularMatrix, mat, ue]
+  funext o; fin_cases o <;> simp [Matrix.mul_apply, Fin.sum_univ_succ] <;> ring
+
+/-- The left factors of the 4 products. -/
+noncomputable def pa (R : Type) [CommRing R] : Fin 4 → MvPolynomial (Fin 3) R := ![
+    X 0,
+    X 1,
+    X 1,
+    X 2]
+
+/-- The right factors of the 4 products. -/
+noncomputable def pb (R : Type) [CommRing R] : Fin 4 → MvPolynomial (Fin 3) R := ![
+    X 0,
+    X 1,
+    X 2,
+    X 2]
+
+/-- A polynomial lies in the span of the products when a nonzero multiple of it is an integer
+combination of them. -/
+theorem mem_span_of_eq {R : Type} [Field R] {N r : ℕ} (P : Fin r → MvPolynomial (Fin N) R)
+    (d : ℤ) (hd : (d : R) ≠ 0) (c : Fin r → ℤ) {q : MvPolynomial (Fin N) R}
+    (h : (d : MvPolynomial (Fin N) R) * q = ∑ t, (c t : MvPolynomial (Fin N) R) * P t) :
+    q ∈ Submodule.span R (Set.range P) := by
+  have hq : q = (d : R)⁻¹ • ∑ t, (c t : R) • P t := by
+    rw [eq_inv_smul_iff₀ hd]
+    simp only [smul_eq_C_mul, map_intCast]
+    exact h
+  rw [hq]
+  exact Submodule.smul_mem _ _
+    (Submodule.sum_mem _ fun t _ => Submodule.smul_mem _ _ (Submodule.subset_span ⟨t, rfl⟩))
+
+theorem main (R : Type) [Field R] [Fintype R] (hcard : Fintype.card R = 2) :
+    OpenTanuki.StraightLine.quadraticComplexity (Catalogue.gramProductOfAnUpperTriangularMatrix R 2) ≤ 4 := by
+  have _hc := hcard
+  apply StraightLine.quadraticComplexity_le
+  refine ⟨pa R, pb R, fun t => ?_, fun t => ?_, ?_⟩
+  · fin_cases t <;> simp only [pa] <;> apply_rules [IsHomogeneous.add, IsHomogeneous.sub, IsHomogeneous.neg, isHomogeneous_X, isHomogeneous_C_mul_X]
+  · fin_cases t <;> simp only [pb] <;> apply_rules [IsHomogeneous.add, IsHomogeneous.sub, IsHomogeneous.neg, isHomogeneous_X, isHomogeneous_C_mul_X]
+  rw [out]
+  intro k
+  fin_cases k
+  · exact mem_span_of_eq _ 1 (by simp) ![1, 1, 0, 0]
+      (by simp [Fin.sum_univ_succ, pa, pb] <;> ring)
+  · exact mem_span_of_eq _ 1 (by simp) ![0, 0, 1, 0]
+      (by simp [Fin.sum_univ_succ, pa, pb] <;> ring)
+  · exact mem_span_of_eq _ 1 (by simp) ![0, 0, 0, 1]
+      (by simp [Fin.sum_univ_succ, pa, pb] <;> ring)
 
 end MatrixAlgebras.R003299

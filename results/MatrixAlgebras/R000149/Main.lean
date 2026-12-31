@@ -1,16 +1,12 @@
-import OpenTanuki.Catalogue.BilinearCounts
-
-/-! Over every field, a quadratic algorithm for the product of an m × 2 matrix and a 2 × p matrix
-uses at least mp products of linear forms, one for each of its linearly independent outputs. -/
+import Catalogue.MatrixAlgebras
+import OpenTanuki.Bilinear.Quantities
 
 namespace MatrixAlgebras.R000149
+open OpenTanuki Catalogue
 
-open OpenTanuki
-
-/-- Over every field, every program for `⟨m, 2, p⟩` uses at least `mp` products. -/
-theorem main (F : Type*) [Field F] (m p : ℕ) :
-    m * p ≤ StraightLine.multiplicativeComplexity
-      (Tensor.matMul m 2 p : Tensor _ _ _ F).bilinearPolynomial :=
-  Tensor.le_multiplicativeComplexity_matMul F m 2 p (by norm_num)
+theorem main (R : Type) [Field R] (m p : ℕ) :
+    (m * p) ≤ OpenTanuki.StraightLine.multiplicativeComplexity (OpenTanuki.bilinearPolynomials (Catalogue.matrixMultiplication R m 2 p)) := by
+  rw [multiplicativeComplexity_bilinearPolynomials_of_eval _ _ fun _ _ => rfl]
+  exact Tensor.le_multiplicativeComplexity_matMul R m 2 p (by norm_num)
 
 end MatrixAlgebras.R000149

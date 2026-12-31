@@ -1,17 +1,44 @@
-import CayleyDicksonAlgebras.R013445.Main
+import Catalogue.Quaternions
+import Catalogue.CayleyDicksonAlgebras
+import Catalogue.RankHelpers.FiniteInstances
+import OpenTanuki.Catalogue.StructuredMatMul
 
-/-! Quaternion multiplication agrees with Cayley-Dickson multiplication for `n = 2`, so result
-R011068 for the latter holds for the former as well. -/
+/-! Over every commutative ring, eight products of a linear form in each factor compute the product
+of two quaternions: the structure tensor of the quaternions in the basis `1, i, j, k` is the
+integer Cayley-Dickson tensor after two doublings, and an integer decomposition with eight terms
+reproduces it. -/
 
 namespace Quaternions.R013456
+open OpenTanuki Catalogue SparseDecomposition
 
-open OpenTanuki Catalogue MvPolynomial
+/-- The Cayley-Dickson tensor over a commutative ring is the cast of the integer one. -/
+theorem cd_cast (R : Type) [CommRing R] (n : ℕ) :
+    Tensor.cayleyDickson R n = fun i j o => ((Tensor.cayleyDickson ℤ n i j o : ℤ) : R) := by
+  funext i j o
+  simp only [Tensor.cayleyDickson]
+  split_ifs <;> simp
 
-/-- Let `R` be a commutative ring. Then quaternion multiplication and Cayley-Dickson multiplication
-for `n = 2` give values with the same coordinates at inputs with the same coordinates. -/
-theorem main (R : Type*) [CommRing R] (x y : Fin 4 → R) (k : Fin 4) :
-    (Quaternions.basis R).repr (quaternionMultiplication R (∑ i, x i • Quaternions.basis R i) (∑ i, y i • Quaternions.basis R i)) k =
-      (CayleyDicksonAlgebras.basis 2 R).repr (cayleyDicksonMultiplication 2 R (∑ i, x i • CayleyDicksonAlgebras.basis 2 R i) (∑ i, y i • CayleyDicksonAlgebras.basis 2 R i)) k :=
-  CayleyDicksonAlgebras.R013445.coords_D01 R x y k
+/-- Eight terms of a decomposition of the quaternion structure tensor over the integers. -/
+def terms : List (Term 4 4 4 ℤ) := [
+  ⟨[(3, 1)], [(0, 1), (1, -1), (2, 1), (3, 1)], [(0, -1), (3, 1)]⟩,
+  ⟨[(2, 1)], [(0, 1), (1, 1), (2, -1), (3, 1)], [(1, 1), (2, 1)]⟩,
+  ⟨[(1, 1), (3, 1)], [(1, 1)], [(0, -1), (1, -1), (2, 1), (3, 1)]⟩,
+  ⟨[(1, 1), (2, 1)], [(1, 1), (3, 1)], [(2, -1), (3, -1)]⟩,
+  ⟨[(0, 1), (3, 1)], [(0, 1), (2, 1)], [(0, 1), (1, -1)]⟩,
+  ⟨[(0, 1), (2, 1)], [(2, 1)], [(0, -1), (1, 1), (2, 1), (3, -1)]⟩,
+  ⟨[(0, 1), (1, 1), (2, -1), (3, 1)], [(0, 1), (1, 1)], [(1, 1)]⟩,
+  ⟨[(0, 1), (1, 1), (2, 1), (3, -1)], [(2, 1), (3, 1)], [(3, 1)]⟩]
+
+/-- The sparse checker accepts the terms. -/
+theorem checked : check terms (StructuredMatMul.denseSlices fun i j o =>
+    1 * Tensor.cayleyDickson ℤ 2 i j o) = true := by
+  decide +kernel
+
+theorem main (R : Type) [CommRing R] [StrongRankCondition R] :
+    OpenTanuki.bilinearRank (Catalogue.quaternionMultiplication R) ≤ 8 := by
+  change algebraRank R (Quaternions R) ≤ 8
+  rw [algebraRank_eq (Quaternions.basis R), CayleyDicksonAlgebras.structureTensor_quaternions,
+    cd_cast]
+  exact StructuredMatMul.tensorRank_le_of_check _ 1 terms checked R (by simp)
 
 end Quaternions.R013456
