@@ -4291,10 +4291,6 @@ import Circuits.C012691
 import Circuits.C012692
 import Circuits.C012693
 import Circuits.C012703
-import Circuits.C012708
-import Circuits.C012709
-import Circuits.C012710
-import Circuits.C012711
 import Circuits.Support
 import Circuits.Support.Hypercomplex
 
